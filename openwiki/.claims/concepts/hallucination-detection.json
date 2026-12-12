@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ff83832755ae2cd7ee74cafbcd37aebe3424d7580c5d829b347cf203b19ff593",
+  "pageVersion": "sha256:39f8388657e8e2aea3a6c593f7b69c7ab8d71f6842d2498aa863c2f4c52142ef",
   "claims": [
     {
       "id": "claim_4fa7f1ad2d7241f0b0297b504cf49e2e",
@@ -14,11 +14,19 @@
     },
     {
       "id": "claim_6853091ef9424121a7a63794c9dfc9c3",
-      "statement": "Cite-Right analyzes citation alignment results rather than running a trained detector: answer spans with surviving citations are \"supported\" or \"partial\", spans with no surviving citation are \"unsupported\", and cheap contradiction (negation, number, leftover n-gram slot, entity swap) downgrades to \"partial\" (not \"unsupported\"); the status literal is \"partial\", never \"partially_supported\".",
+      "statement": "Cite-Right analyzes citation alignment results rather than running a trained detector: answer spans with surviving citations are \"supported\" or \"partial\", spans with no surviving citation are \"unsupported\", and cheap contradiction (negation, number, entity swap, temporal/polarity, number-context/leftover n-gram slot, control-target) downgrades to \"partial\" (not \"unsupported\"); the status literal is \"partial\", never \"partially_supported\".",
       "evidence": [
         {
+          "resource": "repo://src/cite_right/contradiction.py",
+          "version": "repo-file-v1:sha256:467dc49e6da911c4739ad2a90da179cc6b101faa0d7886fd1620637a124bdbfd"
+        },
+        {
           "resource": "repo://src/cite_right/core/results.py",
-          "version": "repo-file-v1:sha256:0878d978ab02bc6de9e42153e1eb78a7b907166460550d5ca0563289b106bb2d"
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py",
+          "version": "repo-file-v1:sha256:3dfab2ef463dc5c796ecb573f928b13838f5a45314d99add1dbfb80a228bc148"
         },
         {
           "resource": "repo://src/cite_right/hallucination.py",
@@ -98,11 +106,11 @@
     },
     {
       "id": "claim_2126ded6134f4f709a4049175d644967",
-      "statement": "compute_hallucination_metrics and verify_facts are complementary surfaces over the same align_citations output: compute_hallucination_metrics rolls alignment into a single groundedness score and hallucination rate for quality gates and dashboards, while verify_facts splits the answer into atomic claims and exposes per-claim status for highlighting the specific claim that failed.",
+      "statement": "compute_hallucination_metrics and verify_facts are complementary surfaces that do not share a computed SpanCitations value: compute_hallucination_metrics consumes a prior align_citations result and rolls retained span statuses into groundedness/hallucination rates for quality gates and dashboards, while verify_facts re-runs align_citations per atomic claim, discards span status and retrieval_support, picks the highest-score citation, and recomputes verified/partial/unverified from its answer_coverage, so contradiction checks do not cap a claim at partial under verify_facts.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/convenience.py",
-          "version": "repo-file-v1:sha256:79499da8ef1e0760a185d2aefe5fac4597a790f01a58ab8ca4778e3fb4f2ec8e"
+          "resource": "repo://src/cite_right/fact_verification.py",
+          "version": "repo-file-v1:sha256:d566e17f8de2af6760eb29d769bfa24a29303c3b7634d5584dc40e2954e6a020"
         },
         {
           "resource": "repo://src/cite_right/hallucination.py",
@@ -119,10 +127,70 @@
           "version": "repo-file-v1:sha256:0762e20170b6120c218cf889d91a30a2a6f4717df39f0c44a220debf4c93beeb"
         }
       ]
+    },
+    {
+      "id": "claim_de6e1f7cd6114e2eb76fcc6b05a3f0ed",
+      "statement": "Span status is produced by citation_status_reason in span_support.py against the best-ranked primary citation: no citation maps no_candidate to unsupported, a fired contradiction check maps to partial, otherwise answer_coverage at or above CitationConfig.supported_answer_coverage (default 0.6, plus content_coverage == 1.0 with term_aliases) maps to supported and below it maps below_coverage to partial; contradiction is checked before the coverage gate, secondary citations are re-checked and demoted to retrieval_support when the primary is supported, and status_reason/contradiction_checks/possible_source diagnostics are populated only when CitationConfig.report_possible_source is True (default False, with first-check short-circuit otherwise).",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py",
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py",
+          "version": "repo-file-v1:sha256:2921ae2aae4bef9a92908c584917debc309eae27749093ca5060ee0ab557f017"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py",
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py",
+          "version": "repo-file-v1:sha256:3dfab2ef463dc5c796ecb573f928b13838f5a45314d99add1dbfb80a228bc148"
+        }
+      ]
+    },
+    {
+      "id": "claim_0db14051025b493cb473a324d5b25724",
+      "statement": "Per-span confidence ranks citations by (answer_coverage, score) so coverage leads: a partial citation with zero answer_coverage but high embedding-driven score reports confidence 0.0, counts as a weak citation, and contributes nothing to groundedness even though SpanConfidence.is_grounded is True under the default config; conversely non-empty input whose span texts total zero characters yields groundedness_score 1.0 and supported_ratio 1.0 in build_metrics regardless of recorded statuses.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/hallucination.py",
+          "version": "repo-file-v1:sha256:0762e20170b6120c218cf889d91a30a2a6f4717df39f0c44a220debf4c93beeb"
+        },
+        {
+          "resource": "repo://tests/test_hallucination.py",
+          "version": "repo-file-v1:sha256:15af76a404524d3b029413621f72b3e7cf6d1f335d6c0206eb55b06971e2e0b1"
+        }
+      ]
+    },
+    {
+      "id": "claim_6836e4da448c4ce89c1bbfc897dff936",
+      "statement": "is_grounded and is_hallucinated accept threshold, config, hallucination_config, tokenizer, embedder, and backend but not answer_segmenter/source_segmenter, so they always align with default segmenters; only check_groundedness accepts and forwards answer_segmenter and source_segmenter into align_citations.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/convenience.py",
+          "version": "repo-file-v1:sha256:79499da8ef1e0760a185d2aefe5fac4597a790f01a58ab8ca4778e3fb4f2ec8e"
+        }
+      ]
+    },
+    {
+      "id": "claim_d7891e12ecc14c588245991c470f197c",
+      "statement": "Because each convenience helper re-runs align_citations internally, an empty or span-less alignment yields the degenerate metrics (groundedness 1.0, hallucination_rate 0.0), so is_grounded returns True and is_hallucinated returns False for such answers.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/convenience.py",
+          "version": "repo-file-v1:sha256:79499da8ef1e0760a185d2aefe5fac4597a790f01a58ab8ca4778e3fb4f2ec8e"
+        },
+        {
+          "resource": "repo://src/cite_right/hallucination.py",
+          "version": "repo-file-v1:sha256:0762e20170b6120c218cf889d91a30a2a6f4717df39f0c44a220debf4c93beeb"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T00:56:58.843Z"
   }
 }

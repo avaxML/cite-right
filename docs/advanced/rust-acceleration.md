@@ -1,7 +1,7 @@
 
 # Rust Acceleration
 
-Cite-Right ships an optional internal native extension, `cite_right._core`, that reimplements the prepare phase, the inverted index, and Smith-Waterman alignment in Rust. The extension is published as abi3 wheels (`abi3-py311`), including linux/aarch64, plus an sdist. When the extension is importable, the library uses it automatically. When it is not, the same pipeline runs on a pure-Python fallback path so the public API is unchanged.
+Cite-Right 0.5.0 ships an optional native extension, `cite_right._core`, that reimplements the prepare phase, the inverted index, and Smith-Waterman alignment in Rust. The extension is published as abi3 wheels (`abi3-py311`), including linux/aarch64, plus an sdist. When the extension is importable, the library uses it automatically. When it is not, the same pipeline runs on a pure-Python fallback path so the public API is unchanged.
 
 The hot path stays the same shape either way: prepare tokenizes sources, builds passage windows, computes IDF, and (on the default path) fills an inverted index; per answer span the pipeline picks candidate windows, then Smith-Waterman localizes the citation. The Rust extension accelerates each of those stages; it does not change which stages run. The inverted index only chooses which windows to align. Smith-Waterman still localizes `char_start` / `char_end`.
 
@@ -9,15 +9,27 @@ The hot path stays the same shape either way: prepare tokenizes sources, builds 
 
 The Rust extension exposes three layers over the existing Python API.
 
-The internal binding `rust_tokenize_and_prepare(source_texts, window_size, stride, *, normalize_numbers, normalize_percent, normalize_currency) -> PreparedCorpus` takes three required keyword-only booleans from the Python `SimpleTokenizer`'s `TokenizerConfig`. It tokenizes the source corpus using those flags, generates passage windows, computes IDF, and builds the inverted index in one Rust call. The Python `SimpleTokenizer` vocabulary is then synchronized from the Rust side so the answer-side tokenizer maps tokens to the same IDs. Per-passage `token_ids` and `token_spans` are kept on the Rust `PreparedCorpus` and fetched on demand at alignment time, avoiding the cost of copying large token arrays back to Python after prepare.
+`rust_tokenize_and_prepare(source_texts, window_size, stride, *, normalize_numbers, normalize_percent, normalize_currency) -> PreparedCorpus` tokenizes the source corpus, generates passage windows, computes IDF, and builds the inverted index in one Rust call. Since 0.5.0 the three normalization booleans are required keyword-only arguments: Python passes them from the `SimpleTokenizer`'s `TokenizerConfig` (whose defaults — all `True` — remain owned by Python), and the Rust tokenizer applies the same flag-gated normalization, including compatibility forms of percent and currency symbols. The Python `SimpleTokenizer` vocabulary is then synchronized from the Rust side so the answer-side tokenizer maps tokens to the same IDs. Per-passage `token_ids` and `token_spans` stay on the Rust `PreparedCorpus` and are fetched on demand at alignment time, avoiding the cost of copying large token arrays back to Python after prepare.
 
-`query_index(query_tokens, max_candidates) -> list[int]` and `InvertedIndex.query(query_tokens, max_candidates) -> list[int]` both implement the same conjunctive rare-token intersect: tokens are sorted by posting count, the intersection of the rarest tokens is taken first, and the result is capped at `max_candidates`. The result is a list of candidate global indices that survive to Smith-Waterman.
+`query_index(query_tokens, max_candidates) -> list[int]` and `InvertedIndex.query(query_tokens, max_candidates) -> list[int]` both implement the same rare-token intersect (see [Inverted-index query](#inverted-index-query) below). The result is a list of candidate global indices that survive to Smith-Waterman.
 
 `align_pair`, `align_pair_details`, `align_pair_blocks_details`, `align_batch_details`, `align_batch_blocks_details`, `align_best`, `align_best_details`, and `align_topk_details` are the alignment entry points. `align_pair_blocks_details` and `align_batch_blocks_details` additionally return the per-alignment `match_blocks` needed by `CitationConfig(multi_span_evidence=True)`. The Rust `RustSmithWatermanAligner` selects between these depending on the configuration; the construction-time check requires the relevant entry point to be present, so a mismatched extension fails fast rather than silently producing empty `evidence_spans`.
 
-`cite_right._core` is a private module. Its internal `rust_build_citations_fast` function accepts candidate data from Python and returns citations and retrieval support as JSON. The internal `PreparedCorpus.build_citations` method keeps source texts and offsets in Rust and returns citation and retrieval support structs.
+`cite_right._core` is a private module; its builders are internal, not public API. Per answer span, `citations.py` dispatches in this order:
 
-Both builders require `query_stopword_ids: Sequence[int]` for query token IDs excluded from content coverage. Both accept `alias_remap: AliasRemap | None = None` for equivalent token IDs in alignment and coverage. These arguments are keyword-only for `rust_build_citations_fast`.
+1. `PreparedCorpus.build_citations` on the Rust prepared corpus — tried first when a `rust_corpus` is present and the active aligner is a `RustSmithWatermanAligner`. Source texts and offsets stay in Rust, and only citation/support structs cross back to Python.
+2. The legacy JSON-shaped `rust_build_citations_fast` — tried next when the corpus fast path is unavailable or raised, and the extension exposes it. It returns citations and retrieval support as JSON without round-tripping source text through Python on the way in.
+3. The Python `process_alignment_to_citation` builder (`_build_python_citations`) — if a native builder raises, the exception falls through to the next path rather than failing the call.
+
+Both native builders require `query_stopword_ids: Sequence[int]` — the query token IDs excluded from content coverage, computed per span by `query_stopword_token_ids` (stopwords and separator/punctuation-only tokens, plus alias groups that contain a stopword). Both accept `alias_remap: AliasRemap | None = None` for equivalent token IDs in alignment and coverage. For `rust_build_citations_fast` both arguments are keyword-only; `PreparedCorpus.build_citations` takes `query_stopword_ids` positionally with `alias_remap` defaulting to `None`.
+
+The builders also mirror Python's content-coverage admission rule. Each removes `query_stopword_ids` from the answer and passage tokens, canonicalizes any alias IDs, and computes `content_token_coverage` (fraction of non-stop answer tokens present in the passage, with multiplicity). A candidate is admitted as a citation when `content_coverage > 0` and either sequential answer coverage or content coverage meets `min_answer_coverage` — the same rule as Python's `_should_use_alignment`, so reordered paraphrases are not dropped as unsupported and punctuation-only overlap does not count. `content_coverage` is reported in `Citation.components` on both paths.
+
+`AliasRemap` is a frozen native object wrapping the `dict[int, int]` of canonical token IDs. `PreparedCitationCorpus.align` constructs `AliasRemap(term_aliases.ids)` only when `CitationConfig.term_aliases` is enabled and the resolved aligner is a `RustSmithWatermanAligner`; the builders then remap both answer and candidate token IDs for alignment and coverage. On the Python path the same remapping happens with a plain dict via `remap_ids`. Alias retrieval itself uses `rust_corpus.get_candidate_postings` when a Rust corpus is present, falling back to Python-built postings otherwise.
+
+### Inverted-index query
+
+`InvertedIndex.query_internal` sorts the query tokens that exist in the index by posting count, seeds the candidate set from the rarest token, and intersects with the second-rarest token's candidates. The intersection is accepted when it has at least 3 candidates, or when only two query tokens exist in the index. Otherwise the rarest token's candidates are kept and, if there are fewer than 32 candidates and more than two tokens, the set is OR-expanded with up to five additional rare tokens. Results are sorted by score descending, then candidate index, and capped at `max_candidates`. `PreparedCorpus.query_index` delegates to the same implementation.
 
 ## When Rust Prepare Runs
 
@@ -28,7 +40,7 @@ Both builders require `query_stopword_ids: Sequence[int]` for query token IDs ex
 - The tokenizer is a `SimpleTokenizer`.
 - The source segmenter is a `SimpleSegmenter`.
 
-When any of those is false, the Python prepare path runs: source passages are built, candidates are built from `SimpleTokenizer`, and IDF is computed in Python. The resulting `PreparedCitationCorpus` has `inverted_index=None` and `rust_corpus=None`, and `_select_candidates` falls back to lexical prefilter on each span.
+When any of those is false, the Python prepare path runs: source passages are built, candidates are built from `SimpleTokenizer`, and IDF is computed in Python. The resulting `PreparedCitationCorpus` has `inverted_index=None` and `rust_corpus=None`, and `_select_candidates` falls back to lexical prefilter on each span. Note that even on the Rust path `inverted_index` stays `None`: the index lives inside `rust_corpus` and is queried through `rust_corpus.query_index`, not through a standalone `InvertedIndex` field.
 
 When the Rust prepare path runs, an embedder does not disable it. The 0.3.x skip of Rust prepare on the embedder path is gone. With an embedder set, the embedding index is built on the Rust-prepared candidates; lexical scores are filled only for inverted-index seeds; embedding-only extras keep `lexical_score == 0.0`; and `_add_embedding_candidates` can still add non-index windows to the candidate set before Smith-Waterman runs. Those extras still need Smith-Waterman. `retrieval_support` is not a `Citation` and does not flip status.
 
@@ -62,7 +74,7 @@ If `cite_right._core` is not importable, every step that the extension would do 
 - **Prepare.** `PreparedCitationCorpus.from_sources` skips the Rust `_from_sources_rust` branch and runs the Python prepare path. The corpus has `rust_corpus=None` and `inverted_index=None`. The same `PreparedCitationCorpus` type, the same `align` API.
 - **Inverted index.** `_select_candidates` calls `_add_lexical_candidates` directly. There is no conjunctive rare-token intersect, but the same `max_candidates_lexical` cap applies. For paraphrase-heavy content where the index is the recall win, the Python path is the more likely failure mode.
 - **Alignment.** `_default_aligner` returns a `SmithWatermanAligner` (pure Python). The aligner computes the same alignment matrix and supports `return_match_blocks=True`, so multi-span evidence is still available on the fallback path.
-- **Citation building.** The Python `process_alignment_to_citation` path is used; the Rust `rust_build_citations_fast` and `PreparedCorpus.build_citations` paths are skipped silently.
+- **Citation building.** The Python `process_alignment_to_citation` path is used; the Rust `rust_build_citations_fast` and `PreparedCorpus.build_citations` paths are skipped silently. Term aliases on this path are applied by remapping token IDs in Python.
 
 ```python
 try:
@@ -76,7 +88,7 @@ The library handles the fallback automatically. You do not need to check availab
 
 ## Parallelism And GIL
 
-The Rust entry points use `py.detach(...)` from PyO3 to release the Python GIL while doing work, so other Python threads can run while Rust is computing. The alignment and citation-building paths additionally use `rayon` to parallelize across candidate windows and across candidates, respectively. Combined, this means a `ThreadPoolExecutor` of N workers can use up to N cores for the alignment hot path when the Rust extension is active; the pure-Python aligner is GIL-bound and Python threads overlap but do not parallelize the alignment matrix.
+The Rust entry points use `py.detach(...)` from PyO3 to release the Python GIL while doing work, so other Python threads can run while Rust is computing. This covers alignment, index query, prepare, and both citation builders. The alignment and citation-building paths additionally use `rayon` to parallelize across candidate windows and across candidates, respectively. Combined, this means a `ThreadPoolExecutor` of N workers can use up to N cores for the alignment hot path when the Rust extension is active; the pure-Python aligner is GIL-bound and Python threads overlap but do not parallelize the alignment matrix.
 
 ```python
 from concurrent.futures import ThreadPoolExecutor
@@ -102,6 +114,8 @@ The Rust extension allocates outside Python's managed heap. `tracemalloc` will n
 ## Correctness Guarantees
 
 The Rust implementation is required to match Python outputs exactly. That is enforced by tests, not just aimed for. The same `Citation` struct comes out of either backend: same `status`, same `char_start` / `char_end`, same `evidence`, same `evidence_spans` (when `multi_span_evidence=True`), same `components`, same `retrieval_support` (when present). Deterministic tie-breaking and identical score normalization are part of the contract, not aspirational. Edge cases including empty sequences, single-token sequences, and sequences with no matches are handled identically.
+
+The focused parity tests are `tests/test_alignment_rust_parity.py` (pair, batch, best, and top-k details — with and without match blocks — against the Python aligner, including equal-score tie-breaks) and `tests/test_tokenizer_rust_parity.py` (Rust prepare vocabulary and candidate token IDs against the Python tokenizer across all eight `TokenizerConfig` flag combinations, including grouped numbers and percent/currency compatibility forms).
 
 If a call must match between the two backends (audit, regression check), the simplest pattern is to run both and compare:
 

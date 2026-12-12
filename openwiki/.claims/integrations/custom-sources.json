@@ -1,20 +1,96 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:030c89bfe19ae1aa50f55f33198a0fc65f44fc4eb1ffc43396e0af25454a0638",
+  "pageVersion": "sha256:631dbb769322a35c221c69671cb6ab4ececded6ae0fbb7f8ed290106bbafd694",
   "claims": [
     {
       "id": "claim_d7bb7138ec014b8b975ca1c8f940587c",
-      "statement": "align_citations accepts a sequence that mixes SourceDocument, SourceChunk, and plain str; the pipeline normalizes each into a NormalizedSource with a base_doc_offset (0 for whole documents and strings, doc_char_start for chunks) and a full_text before any segmentation, indexing, or Smith-Waterman runs.",
+      "statement": "align_citations and PreparedCitationCorpus.from_sources accept a Sequence mixing str, SourceDocument, and SourceChunk; normalize_sources runs first and maps strings and whole documents to base_doc_offset 0 with full_text equal to their text, and chunks to base_doc_offset = doc_char_start with full_text = document_text (None when omitted), declared_doc_char_end = doc_char_end, and source_index from the chunk's source_index or its list position, before segmentation, indexing, or alignment.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L399-L435",
-          "version": "repo-lines-v1:sha256:9112fab59b0aff42fa7dcf2901527a6aeebafb3becc7f42d1f80d2d23a32489b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZjQ1MThlNDFhN2FmODVjZTBlN2FiMTE4YjgyYjczMDUzY2ZjYWVlZjdmMDZiZmY0ZmQ5ZmU2OWFkNzdiYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMTI3MTViZWM1OWE0NDFmMTY4MmZmYjUyZTg5YmZhZDk5NzdmNTBmZmY3YWQzZjhhMWQxOTFkZGMzMDhkNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZDA1MDVkYTVkOGJhNDczMWY2MTYxZjQ4ZGM5ZjlkMTczNTBiNTY3Mjk1ZjFiYTU3NTk0YzZkOGIwNzE1OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjMjc4MTAwY2Y0Mzk0MzM2YjE3MzQ0NzI2YzcyZTQyMWEwOWQ5YmVjNTlmZThhOTM2YTI0MjA2MDRiMjZhOGIifQ"
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L128-L145",
+          "version": "repo-lines-v1:sha256:8dfee8cbb3fecc77016dde09d83b4bd69a0f8ae64fd81d4baf3f5a35e10ac276:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjYzVhN2Q0ZTA2ZDk3MjgxZDhkMzVlMWJkMGJjMGE2YTg1ZTdkM2JjNTZhYTAyYjFmMWU3Y2QzYWZmNzJlYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1NTNiOTBiZWViMDkzYTQ0NTUwNjBjOGY0NWFlNjFjMjcyZmE5MGE1ZTM4MWQ3NTU5OWIzNjkyMTQ0YWE0OGQifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L439-L483",
+          "version": "repo-lines-v1:sha256:e89a7aa3050211c822324de5b9e3c411104b5349fcddfe17a3e15a9d6d26f1d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZjQ1MThlNDFhN2FmODVjZTBlN2FiMTE4YjgyYjczMDUzY2ZjYWVlZjdmMDZiZmY0ZmQ5ZmU2OWFkNzdiYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMDQxY2JhMjFmZjUxOTA4YWZmZjc4M2ExY2VmMmEyOWMxMDEwYTZmNWUyYTE4N2ZhNmJmOTkwNGY0NTZjNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZDA1MDVkYTVkOGJhNDczMWY2MTYxZjQ4ZGM5ZjlkMTczNTBiNTY3Mjk1ZjFiYTU3NTk0YzZkOGIwNzE1OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzZjRiZWRlNDFjN2U5ZTc0MmRhNTU0Y2E0ODU1YmNjMTQ5MjYyYzRmNjVlMGIxZGUyMTZlNWM5MWFjMTZmMWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9e1a1a77218441cad455733ed07d55e",
+      "statement": "Both whole documents and SourceChunk text go through the same internal passage generation: build_source_passages segments every normalized source's text with the configured segmenter and window_size_sentences/window_stride_sentences, so a chunk retains its supplied boundaries but its interior is still windowed rather than treated as a single pre-segmented candidate.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L483-L500",
+          "version": "repo-lines-v1:sha256:3f594fb3ca4ef72818de935f957c35e91af610eb681204b1a77811751675e9ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMDQxY2JhMjFmZjUxOTA4YWZmZjc4M2ExY2VmMmEyOWMxMDEwYTZmNWUyYTE4N2ZhNmJmOTkwNGY0NTZjNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MGU1ODk4N2JmNWNkOTEwMTlkNDE3NTFlMzMyZjAwM2FlY2E3MDIxNDVkMWU3OTZiZjVkOTJkNGZkYTE1NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5MTg5Y2Q1YzY3NTA3ZDFjOWFmMjFhZjBmMmYxMjY1MWNmOTU4OThhN2MzY2RjNzRmYWU3NGNiMDY1NjdhOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3ZDlhMWM4NTg1YjM4YjZmMWY3NzExMmIzNzlhMjBiYzc1MTRiMDZlZjE3ZjFmMmY3ZGRmNDVjYjg3MGE4OTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f0884b66d174dc1891c3f6ed2f93298",
+      "statement": "Chunk rebasing adds base_doc_offset plus the passage's chunk-local doc_char_start to passage-relative token character offsets to produce absolute Citation/EvidenceSpan offsets, and _slice_source_text re-slices evidence from full_text at absolute offsets when present, otherwise subtracts base_doc_offset and slices the chunk text, which preserves the evidence equality invariant in and out of multi-span mode.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1469-L1475",
+          "version": "repo-lines-v1:sha256:eaf9fe4b8419d12fda75f5962f221453d31edb1817144b49559aea99ca20e90e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNjM2I3MGM2NTIzNWQxZmVkYzVjODE5Y2VmZGUzZDMwOGU2ZmVmODVjNDliM2UwMTBmZGE5ODlkZmIxODIyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY5NThhZmI0NzdiMTMxOWFmZDU0MmZjNTkxOGFlMDcyNzU4NDdlMzQ0MzczNzhjMmE0OGNlYzFhNzhlMDY2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzdjNDZkNjc2ZjljM2VhYjY5Nzk5MmYzYzUzZmFiZjgzYzM0YWY5OTM0MGQ1NTkzMTlhOWVkZTk0MTg2ZWYwNyJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L1533-L1567",
+          "version": "repo-lines-v1:sha256:18892393bd606f04c24a64a59cd900bccb753aaea8458442ae37882e3cc8816e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmIwYTQ2MjBlZDhjNDY4NGZlZjVhY2FjNjY2NDViZjk1OTkyOGVjMzdlMDM3Njc3NzJlOGIwMzNlZmYwZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVmNTc5ZTZmODE5NWU2YjNhM2Q2MWM0ZmNjNDg0NjcxNzcyYjA0OTRiMzk0ZDM4YzY2NTc5ODZlNDk3NTUxMWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NmU4ZDc1OTJiNTk3YTBlNTU2M2ZhY2E1ZjQ0Njk2ZTNkY2UzODlmMmNmYTM3MjMwNGVjZmMxMTQ1OWYzOTEifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L989-L1002",
+          "version": "repo-lines-v1:sha256:bdaa1d23ae1adafb5f65b77be3ec7549250d82b38a2e0da234e4afa1c8a133e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExZmEzYWVlMDQ5MDNhODBiY2U0NzNlYTQ4MmY2YzE5ZDQ0OGQ5MDUzYTNkMzdmYzNjODIwN2VkMmFiMmE1NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkZTM4NjcxYTVhM2NhZmFkMTYyMTI2NDViOWQ5MGNmYWE2ZDU3NzI4ZWEzZDc4NWYwMGNiMzQzZGM0OGMyMzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_abcdd48782524aaf9780e012edd8b563",
+      "statement": "SourceChunk's document_text validator returns immediately when document_text is None, so negative or inverted doc_char ranges are not rejected at construction unless document_text is supplied; when supplied it requires a non-negative valid range within the parent and an exact slice match to the chunk text.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/results.py#L157-L171",
+          "version": "repo-lines-v1:sha256:77467ce7ecfaac443b11517a69940ac00bb8496d0919a06689cceea45a6c5a67:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlZjFjZGQwZjU3NDMzY2U1MDc3OTA3MjJlMmY1MWQ5NzM1NmNiZmZhN2IyNGRkN2NhMTM0NDgzMmQ0ZTUyNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVhYmQ0OTIzNGFiNTk4NTY4MDBmYTMyMzQyOWYyMGI0OGUwZWRlMzExZmI3Mzk2MDkzNDY4ZGMyYmUxNWJkNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5N2QwMjE5NTRmNGMyZTNhOTQzZjQzNzViMGY1ZGI0YmJlMGQwNjhmNTZhNTIxZjVkMjk5MmE3NGU5NGIwMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7da772577484716ab8976aeea0424fd",
+      "statement": "from_dicts emits only SourceDocuments: it reads a single configured text_key (default 'text', missing -> '') coerced via str(), a configured id_key (default 'id', missing -> str(index)) coerced via str(), and copies every other dict key into metadata; there is no multi-key text fallback and no chunk-producing variant.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/integrations.py#L343-L381",
+          "version": "repo-lines-v1:sha256:da9da1daae10f4cbe752ef02778312400207f16aecf12567c6fa87e9ca99adbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczN2EyYjQ2MGQyNTcwMjY0ZDVjYmNkZWQ3MmM3OTljNmIxMDM0MTNhMWQ3NTU2ODU4ZDRhYzBmZTExYzJhODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_070a6121c88f42b4a495251481a6d0da",
+      "statement": "metadata on SourceDocument/SourceChunk is opaque to alignment: normalize_sources drops it (NormalizedSource has no metadata field), so it is neither indexed, scored, nor emitted on Citation results, and callers must retain the source objects or an id-keyed lookup to round-trip it.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L439-L478",
+          "version": "repo-lines-v1:sha256:6bac122f0e3c34af4f21e98983ff3e84987736c7f073fcfa73cfede4c8c836f7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZjQ1MThlNDFhN2FmODVjZTBlN2FiMTE4YjgyYjczMDUzY2ZjYWVlZjdmMDZiZmY0ZmQ5ZmU2OWFkNzdiYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZDA1MDVkYTVkOGJhNDczMWY2MTYxZjQ4ZGM5ZjlkMTczNTBiNTY3Mjk1ZjFiYTU3NTk0YzZkOGIwNzE1OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzN2M3NjNiOGFlZGYzYTk4MGU2MWNmMWQ4ZGFiMWU3N2U1YjlmZmJlYWZiYTZiOGUxN2MyZTM2MTUxMjY4YjUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L64-L73",
+          "version": "repo-lines-v1:sha256:acdcf101b4c4b5c7163185a4e310432a6956bb76835537e01c2e220d0ac7eaec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3MWIzZDQzOWFhNjQ3Y2RhMTcyMDM2YjUxN2NjY2YwY2Q2NjhlYWVmOGM0ZDEwY2UwYzcyOWU0Y2UwZmI0ODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkYWUzOThlZjhjZWRlM2YwOTM1OTA3ZDgwMDhjMTdiZjUzOWY5ZGFjZmMxMjAwNTE2MTQwZmQ0ODljNDhiZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZWM5YmZjYWI3OTVlMDAzMzY2YzQyNDYwZmI3Y2QwNjA5YzMzNzY3NTViNDNlMDZiZGU1NjlhNjQ5ZTJmMDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb288c1865654663a7856573330ca408",
+      "statement": "Citation ranking limits exact repeats by (source_id, evidence-span ranges) and caps citations per source_id at max_citations_per_source (default 2), so identical evidence from duplicate or overlapping chunks is deduplicated there, while distinct spans from overlapping chunks remain separate.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1678-L1705",
+          "version": "repo-lines-v1:sha256:28f133e323d4e7b31d2809fbc040857dd2361f8287d346575ec0f22dedbdeaef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NDY5NWU2NzI0MjhjZjkxNjg2MzAwYWNmNmZkN2VhM2ZlYjNhMjZlOTA4NTFiOTgwMWE3ZWZhNjMyZWU5OWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyMTI3ZjM3NzA5YWFiODJiNzFhNTYzZTZmNDUxZGJmMmRjOTljODE4Zjk5ODYwNjQxZDFmMTJmNzZmNjU3Y2IifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T00:56:58.843Z"
   }
 }

@@ -2,10 +2,10 @@
 type: getting-started-guide
 title: Quickstart
 description: Build a complete citation pipeline in a few lines — call align_citations on a generated answer plus sources, read per-span status and evidence, handle multiple sources, and reuse a PreparedCitationCorpus for repeated queries.
-tags: [quickstart, getting-started, align-citations, prepared-citation-corpus, source-document, status, supported, partial, unsupported, answer-coverage, evidence, char-offsets]
+tags: [quickstart, getting-started, align-citations, prepared-citation-corpus, source-document, status, supported, partial, unsupported, answer-coverage, evidence, char-offsets, retrieval-support, status-diagnostics, possible-source]
 verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-26T03:32:47.432Z
+  - by: openwiki/0.9.0
+    at: 2026-12-12T00:56:58.843Z
 sources:
   - id: openwiki-source-9420301e9a6eeb80c89f2f99
     resource: repo://src/cite_right/citations.py
@@ -17,7 +17,13 @@ sources:
     resource: repo://src/cite_right/core/prepared_corpus.py
   - id: openwiki-source-32f69dac67cf7ab0d63041c2
     resource: repo://src/cite_right/core/results.py
-generated: {by: "openwiki/0.4.0", at: "2026-08-26T03:32:47.432Z"}
+  - id: openwiki-source-5efe25e83718d5c05dbced26
+    resource: repo://src/cite_right/core/span_support.py
+  - id: openwiki-source-6fc570bfec40572da4df203c
+    resource: repo://src/cite_right/text/answer_segmenter_spacy.py
+  - id: openwiki-source-dac6ef0fde0d1e9a4af0de06
+    resource: repo://src/cite_right/text/answer_segmenter.py
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T00:56:58.843Z" }
 ---
 
 # Quickstart
@@ -50,7 +56,7 @@ print(results[0].status)
 print(results[0].citations[0].evidence)
 ```
 
-`sources` also accepts plain `str` and `SourceChunk` objects; mixing forms in one call is fine. Plain strings are auto-assigned ids like `"source_0"`. Real pipelines should pass named `SourceDocument` or `SourceChunk` so citations carry stable `source_id` values.
+`sources` also accepts plain `str` and `SourceChunk` objects; mixing forms in one call is fine. Plain strings are assigned `source_id` values by position — `"0"`, `"1"`, and so on. Real pipelines should pass named `SourceDocument` or `SourceChunk` so citations carry stable `source_id` values.
 
 ## Reading The Results
 
@@ -69,17 +75,17 @@ for result in results:
         print(f"  Score: {citation.score:.3f}")
 ```
 
-`result.answer_span.char_start` and `result.answer_span.char_end` are the half-open character offsets of the segment inside the full answer string. The same half-open convention applies to `citation.char_start` and `citation.char_end` inside the source document, and the invariant `source.text[citation.char_start:citation.char_end] == citation.evidence` always holds after chunk rebasing. The same applies to `EvidenceSpan` in multi-span mode.
+`result.answer_span.char_start` and `result.answer_span.char_end` are the half-open character offsets of the segment inside the full answer string. The same half-open convention applies to `citation.char_start` and `citation.char_end` inside the source document, and the invariant `source.text[citation.char_start:citation.char_end] == citation.evidence` always holds after chunk rebasing. The same applies to `EvidenceSpan` in multi-span mode, where `citation.evidence` is the enclosing contiguous span and `citation.exact_evidence` / `citation.evidence_spans` give the precisely matched pieces.
 
-`citation.score` is a weighted sum of components (`alignment_score`, `answer_coverage`, `evidence_coverage`, `lexical_score`, `embedding_score`, and others). `citation.components["answer_coverage"]` is the fraction of answer tokens that the alignment matched, and it is the value that drives `status`.
+`citation.score` is a weighted sum of components (`alignment_score`, `normalized_alignment`, `answer_coverage`, `evidence_coverage`, `lexical_score`, `embedding_score`, and others), weighted by `CitationWeights`. `citation.components["answer_coverage"]` is the fraction of answer tokens that the alignment matched, and it is the value that drives `status` (together with the contradiction and content-coverage gates described below).
 
 ## Status Values
 
 `status` is one of three literals: `"supported"`, `"partial"`, or `"unsupported"`. The literal is exactly `"partial"`, never `"partially_supported"`. Status comes from the best exact citation's `answer_coverage` and the contradiction check, not from embedding similarity.
 
-`"supported"` means the top-ranked citation's `answer_coverage` is at least `supported_answer_coverage` (default `0.6`) and the contradiction check did not fire. The claim is well-grounded in sources.
+`"supported"` means the top-ranked citation's `answer_coverage` is at least `supported_answer_coverage` (default `0.6`), the contradiction check did not fire, and — when `term_aliases` are enabled — every content word of the answer matched (`content_coverage == 1.0`). The claim is well-grounded in sources.
 
-`"partial"` means citations exist but coverage is below `supported_answer_coverage`, **or** the contradiction check fired. The literal is `"partial"`, never `"partially_supported"`. The evidence exists; the span just does not clear the supported threshold, or the claim conflicts with what the source actually says. Source `"The vaccine is safe and effective."` paired with answer `"The vaccine is not safe."` resolves to `"partial"` with citations, not to `"unsupported"`.
+`"partial"` means citations exist but coverage is below `supported_answer_coverage` (or full content coverage is missing when aliases are enabled), **or** the contradiction check fired. The literal is `"partial"`, never `"partially_supported"`. The evidence exists; the span just does not clear the supported threshold, or the claim conflicts with what the source actually says. Source `"The vaccine is safe and effective."` paired with answer `"The vaccine is not safe."` resolves to `"partial"` with citations, not to `"unsupported"`.
 
 `"unsupported"` means no citation survived filtering. The span may be hallucinated, paraphrased beyond recognition, or simply outside the provided sources. `"unsupported"` is "no localized citation survived," not a high-precision hallucination label. On RAGTruth test (2,675 answers), unsupported precision is about 14%, so `"unsupported"` overflags relative to gold hallucination labels.
 
@@ -133,11 +139,11 @@ for result in results:
         print(f"  From {citation.source_id}: {citation.evidence!r}")
 ```
 
-By default, up to `top_k` citations are returned per answer span (default `top_k=3`). Use `max_citations_per_source` (default `2`) to cap how many citations any one source can contribute to a single span. `retrieval_support` is the list of passages the index or embedder selected that did not localize into an exact citation; it is informational and does not change the status.
+By default, up to `top_k` citations are returned per answer span (default `top_k=3`). Use `max_citations_per_source` (default `2`) to cap how many citations any one source can contribute to a single span. `retrieval_support` lists selected passages that did not localize into a citation, plus passages from secondary citations demoted after failing the support checks when the top citation is supported. It is informational and does not change the span status.
 
 ## Handling Multi-Sentence Answers
 
-Multi-sentence answers are segmented first, and each segment is processed independently. The default `SimpleAnswerSegmenter` splits on sentence boundaries; `SpacyAnswerSegmenter` can split coordinated clauses further.
+Multi-sentence answers are segmented first, and each segment is processed independently. The default `SimpleAnswerSegmenter` splits on sentence boundaries within paragraphs; `SpacyAnswerSegmenter(split_clauses=True)` can split coordinated clauses further (clause splitting is opt-in — `split_clauses` defaults to `False`).
 
 ```python
 answer = """Acme Corporation reported record revenue in Q4.
@@ -173,7 +179,7 @@ Each segment carries its own `answer_span` with `char_start` and `char_end` back
 
 ## Reusing A Prepared Corpus
 
-`align_citations` rebuilds the inverted index, IDF, and passage windows on every call. When the same source set is queried many times, build a `PreparedCitationCorpus` once and call `corpus.align(answer)` against it.
+`align_citations` builds a fresh `PreparedCitationCorpus` from the sources on every call — passages, candidates, IDF, and (on the Rust path) the prepared corpus, plus an embedding index when an embedder is passed. When the same source set is queried many times, build a `PreparedCitationCorpus` once and call `corpus.align(answer)` against it.
 
 ```python
 from cite_right import (
@@ -214,13 +220,50 @@ for answer in answers:
         print(f"{result.answer_span.text!r} -> {result.status}")
 ```
 
-`PreparedCitationCorpus.from_sources` returns the same corpus whether the optional Rust extension is present or not. On the default / Rust path (with `SimpleTokenizer` and `SimpleSegmenter`), the corpus builds an inverted index and rare-token intersect chooses which source windows are worth aligning. When the Rust extension is missing, or you supply a custom tokenizer or segmenter, `from_sources` leaves `inverted_index=None` and the candidate selector falls back to lexical prefilter. In both cases, `align` returns the same `SpanCitations` shape and the same status values.
+`PreparedCitationCorpus.from_sources` returns the same corpus type whether the optional Rust extension is present or not. On the default / Rust path (with `SimpleTokenizer` and `SimpleSegmenter`), tokenization, passages, candidates, and IDF are prepared in Rust and the index lives inside the Rust corpus object; `inverted_index` stays `None`. When the Rust extension is missing or fails, `use_rust=False`, or you supply a custom tokenizer or segmenter, the Python fallback also leaves `inverted_index=None` (and `rust_corpus=None`), and the candidate selector falls back to lexical prefilter. In both cases, `align` returns the same `SpanCitations` shape and the same status values.
 
 If an embedder is set on `from_sources`, the corpus also builds an embedding index on top of the prepared candidates. `_add_embedding_candidates` can add non-index windows before alignment; those extras still go through Smith-Waterman, and any passage that does not localize into a `Citation` lands in `retrieval_support`. Embedding-only `retrieval_support` still respects `min_embedding_similarity`. The same prepared corpus can be reused for every answer in a session.
 
 ## What Status Comes From
 
-Status is driven by the top-ranked exact `Citation` and the contradiction check, not by embedding similarity. Concretely, the per-span logic in `_span_status` looks at `citations[0].components["answer_coverage"]`. If that coverage meets `supported_answer_coverage` and `check_contradiction` is clean, the status is `"supported"`. If contradiction fires, the status is `"partial"`, never `"unsupported"` — the evidence exists, it just conflicts with the claim. If coverage is below the threshold, the status is `"partial"`. If `citations` is empty, the status is `"unsupported"`. A high embedding score that never localizes is `retrieval_support`, not a `Citation`, and it does not change the status.
+Status comes from the top-ranked exact citation. Coverage at or above
+`supported_answer_coverage` gives `"supported"` when the contradiction checks
+are clear (and, with `term_aliases`, when `content_coverage == 1.0`). Low
+coverage or a filled conflict slot gives `"partial"`: reasons
+`"below_coverage"` and `"contradiction"` both map to `"partial"`, never to
+`"unsupported"` — the evidence exists, it just does not fully support the
+claim or conflicts with it. When no citation survives, the status is
+`"unsupported"` (reason `"no_candidate"`).
+
+The contradiction checks — negation, number, number-context (a shared number
+in a different slot), entity swap, temporal/polarity markers, and
+control-target substitution — run against the full candidate passage, not
+just the truncated Smith-Waterman evidence, so a conflict anywhere in the
+passage downgrades the span to `"partial"`.
+
+Set `CitationConfig(report_possible_source=True)` to see each span's reason
+and which contradiction checks fired. Diagnostics do not change the status,
+citations, or retrieval support:
+
+```python
+results = align_citations(
+    answer,
+    sources,
+    config=CitationConfig(report_possible_source=True),
+)
+
+span = results[0]
+print(span.status_reason)         # "supported" | "below_coverage" | "contradiction" | "no_candidate"
+print(span.contradiction_checks)  # e.g. ["has_negation_mismatch"], or [] when none fired
+print(span.possible_source)       # PossibleSourceMatch | None
+```
+
+With diagnostics off (the default), `status_reason` and
+`contradiction_checks` are `None` and all three diagnostic fields are omitted
+from serialized results. Partial and unsupported spans can also return a
+`possible_source` — the location and retrieval score of the top-ranked
+qualifying passage — for inspection; it does not establish support. See
+[Status diagnostics](../configuration/citation-config.md#status-diagnostics).
 
 ## Next Steps
 

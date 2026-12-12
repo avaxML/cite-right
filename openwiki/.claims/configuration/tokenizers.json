@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:e98c74e73b7c86dbe210c6f48a1a332a740e5e1fdc69c371b542ae6c56b4a967",
+  "pageVersion": "sha256:6a7142b40dcd603af2452784fc27eae6f74d97b90ea2e7eec754e6655ce67025",
   "claims": [
     {
       "id": "claim_2649e1d1dd774de583cc38df96dc94de",
       "statement": "Cite-Right's tokenizer surface is a single `Tokenizer` protocol in `src/cite_right/core/interfaces.py` that exposes `tokenize(text) -> TokenizedText`, is `@runtime_checkable`, and is implemented by `SimpleTokenizer` (default), `HuggingFaceTokenizer`, and `TiktokenTokenizer`.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/__init__.py#L65-L67",
+          "resource": "repo://src/cite_right/__init__.py#L66-L68",
           "version": "repo-lines-v1:sha256:c312a5eb8ff3088a04948d2dc89c7cb4c8a6aab7731a54ca0bc7db1cf5a052ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY5OTlhNzM4YThkMDQzN2M1NmVmMGZkMGJhOGFiODEyMmIyMjA5ZWRlYzYzMmZjMWNkN2E3YmE1MDEwZDk1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTUxYzk5ZTg2ZGNmMDljYzU2YmRhODI2ZTY5NDA1N2ZiYTZmMDg3OTA0Zjc5NTk2MzhkMTMzYjkwZTFiNGQ2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzkyM2ZkZmU4ZWY4ODg4NmY5N2Y2YmIzNjQ2ODE2YTlhNzU5YTg4ZWIxZWU2ZWQzOGNlNzU5MDUwYjU1YzQ4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTQzMWUyZjVmYzgyN2ZlMDlmNWZhZTI4MDJjMzZhOWE0NDc2ZWQ2NDU0N2FkMjIwZjhkN2NmOGE3ZDEwMjgxYyJ9"
         },
         {
@@ -21,22 +21,26 @@
       "statement": "The `TokenizedText` Pydantic model in `src/cite_right/core/results.py` validates, via `_validate_token_spans`, that `token_ids` and `token_spans` have equal length, that every span stays within `text` bounds with `start < end`, and that spans are monotonic and non-overlapping.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/results.py#L10-L45",
+          "resource": "repo://src/cite_right/core/results.py#L18-L53",
           "version": "repo-lines-v1:sha256:51a2336af6eab8886895cc657834fb67ae818a3d597450d23eec8a567cf1ac90:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3YjcyNWY2NjBkMjE0YzRjMWE1ZDhhNjJiMDE0NDQ2MjQxMjI4MDk5OGY0MjFkYjQ5ODhjZTg4YTc4Y2M3MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYWIwOTBiY2QxNjIwZmE2MmVhZWUxNTdhNzRmY2E2MzVhYTI5ZTEyY2JmZmQ2MThiNTc5MmQ4N2JjMDNhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyYmUwZWQwNmVkODZhMWJiZWZlOTRkZjk2MWIxNzQzYTFkZTgwODAwYzE1MjA3NzY5OTdmMTUxZmM3YjIyMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1YzMzM2U2OThlZWI2YTg5MGQzYjAzYTkzYjFkMWRjZjBkZjY5Y2JkNTBhZGZlMTE5MTQ4YzVjZjcxNjliM2IifQ"
         }
       ]
     },
     {
       "id": "claim_ab5b6e2208754e4f8aa1499982963e7e",
-      "statement": "`SimpleTokenizer` in `src/cite_right/text/tokenizer.py` is a dependency-free, rule-based default tokenizer that tokenizes by walking the text once, applies Unicode NFKC and case-folding, folds curly-quote and dash variants to ASCII, and returns `TokenizedText` with `token_spans` pointing into the original (unnormalized) text so the citation rebase stays correct.",
+      "statement": "`SimpleTokenizer` in `src/cite_right/text/tokenizer.py` is a dependency-free, rule-based default tokenizer that walks the text once, classifies boundaries on NFKC/case-folded/punctuation-folded characters, normalizes tokens with Unicode NFKC, case-folding, and curly-quote/dash folds to ASCII, and returns `TokenizedText` with `token_spans` pointing into the original (unnormalized) text so the citation rebase stays correct.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/text/tokenizer.py#L231-L298",
-          "version": "repo-lines-v1:sha256:003848b9b073650a9ce3b8407ab467b3e028bf2c472bafff0d259e232b31b5fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljZWFlMTU3YmQ1YjU4NzllNjFlMzUwZjVkZjgwZDc3NjkzMzZkNGVhMWYwM2JiYjFlNGZjNjhlY2M5MTM5YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMTI3MTViZWM1OWE0NDFmMTY4MmZmYjUyZTg5YmZhZDk5NzdmNTBmZmY3YWQzZjhhMWQxOTFkZGMzMDhkNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwMmVhNTQ4MjNlYTk1OGJlZmFmZjc0ZTdmNDcyN2JjZmRjYzM0YzQ3NTQ3MGZiMDY2OTkzNmRmNTIxNDMyNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/cite_right/text/tokenizer.py#L127-L150",
+          "version": "repo-lines-v1:sha256:47f812b3916fa3ca2c625207cbc015f60eb539b9a85c458298eeabb330dc8586:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1Yzg4MTUzNzgyY2QwMTNmOWQzNzkyNjgxNzAyZDA1YjZhYmY5MTg0OGVmY2RiYTcxYzQ5NGJjNGZlYjE4ODUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzMzdjOWI5NmIxMjEwNDNhYjBhZGQ0NzIzYTkzMzBmNDM1M2RkOTc0MTJlYzc5NTFiZjgxYzBlYTQ4YTI4ZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NmM2ZjI2NzRhZmVjMzRkNjZlZDgxMTExNjYyNmI5Y2NlMzA1Y2M0Y2ZmYWNlZjI3MzU4YzZhNmE4NjZkM2QifQ"
         },
         {
-          "resource": "repo://src/cite_right/text/tokenizer.py#L66-L147",
-          "version": "repo-lines-v1:sha256:988594c206b140dd71c4fa2933d4e50b614bd3f884b224e3ee67c7c686fe5d55:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NTFiZWZjMzEyODQ4ZDViMDU2ODg1MmU4Yjc3MjNmYzdjMjI1YzJlODJhM2NlYmFlY2ExZGE1ZTMwYTA4MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZjA4ZDczNmE5ZjJjYmFiYmRhM2RjYjQ1ZDRmOTVjOGY0Y2RhNzI1M2Y3MzZiNjIyMTFkYmU1ODE0ZWIzZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0OTc4MTdiYzBiNDRmZTJiZjAyMDJhNzg1ZjZlMjY5MmNlOTlkYTQ2MGYyYjg4Zjg2ZDRhY2Q5ZDQ3NGZlZDMifQ"
+          "resource": "repo://src/cite_right/text/tokenizer.py#L225-L260",
+          "version": "repo-lines-v1:sha256:73c83d79f2a22466d48fefb9acebea7d2523cdacf7dd3a452e1c6484f4d27f83:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwOTAxMTE4ZmViMDU5ZTU1OWVlMjFlYmFmZGM4YmEyZDdhYjA3ZjQ3OGEyMGU4NDQ5N2ZkYzNkZjIyYzI0YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/text/tokenizer.py#L290-L310",
+          "version": "repo-lines-v1:sha256:61e572bb5d08a79bb85834b9c23aaed296c9a8da27c3e30086e2d7383426d578:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxODVmZTEyYWY5ZGQ4NWRkOTk2OTRlMzc2ODViYWFmYzIwN2UzN2U3ZTQ5NTA0NzFhMWNmNTQyZGMwMDA1YjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YzVlZTlmOGVhOTcyN2IwNTkzNWFmYjM4NTczNTFkNDRmYjZlMmNmNDZjMjc1ZmUyYmM3NDRiNmZmYzk2MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWYwMGY3ZDAzZTAyMjZjNjNkMTM4NTE4ZDhkYTE4YmIxMzI4YWQ3ZWY0NjBhMjhiOTNjMTI1MGQxNjcwNmEifQ"
         }
       ]
     },
@@ -45,26 +49,30 @@
       "statement": "`TokenizerConfig` in `src/cite_right/text/tokenizer.py` provides three optional normalization knobs on top of `SimpleTokenizer`: `normalize_numbers` (strip `,` from number tokens), `normalize_percent` (map standalone `%` to the word `percent`), and `normalize_currency` (map `$`, `€`, `£` to `dollar`, `euro`, `pound`); all three default to `True`.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/text/tokenizer.py#L11-L63",
+          "resource": "repo://src/cite_right/text/tokenizer.py#L14-L66",
           "version": "repo-lines-v1:sha256:46094847b2ba3ce4f5bb14f66c94063ccb4b9ca99477ce39b56e192c3b32cb60:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzMDRmMDM5N2RlZDE0ZDc1MDQ0YjFmYWJlYTRkMWFmZjNjMmRmNjIzZTgwYzE4YjQ1Nzg3MzMwZThmNmNhMjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YWU3N2ZmNzExMjg3OGY4NGNhNjAxMWE5NjY1YzQ0MDMzNWIwZTFkMjkwNjQxMDZmOGZhODBmNTc3OGE4YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyNzAyYTc1YTBlYzA4OGVkZjAzMjcyMGNlNDU4MGMwZDNkMjdjOWFhZGIzZWE5ZjI0MzY3NjFlZmQzNGU5MjYifQ"
         },
         {
-          "resource": "repo://src/cite_right/text/tokenizer.py#L268-L298",
+          "resource": "repo://src/cite_right/text/tokenizer.py#L288-L318",
           "version": "repo-lines-v1:sha256:36cde12652dea2fffa0dbc5c42da7e311d15af01ca7c3691d1e1e258d1f8447f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2YWE0MjhiMWFlYjU1ODFmOWZhY2IwMzk1MDlkNTViNmJmNDhmMDdkNzY2ZmNjZTljMmI1YzIzMDkzZTRiNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMTI3MTViZWM1OWE0NDFmMTY4MmZmYjUyZTg5YmZhZDk5NzdmNTBmZmY3YWQzZjhhMWQxOTFkZGMzMDhkNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzNzhmNmI2NTQyMTZkMWRjMjZlMzNkZDEwYTNmY2FhNTZmMjgyMDMzM2U2M2RiNDk2NDliZGRkZmJhZDdiMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_11a6fbd650cb412c8a4e759c57cffdb7",
-      "statement": "`SimpleTokenizer` builds its vocabulary lazily in `_vocab` and assigns each new normalized token the next `_next_id`; the Rust prepare path overwrites `_vocab` and `_next_id` from `rust_corpus.get_vocab()` so the Python tokenizer's IDs match the inverted index that prepared the corpus.",
+      "statement": "`SimpleTokenizer` builds its vocabulary lazily in `_vocab` assigning each new normalized token the next `_next_id`; `vocabulary()` exposes it read-only via `MappingProxyType` and `fork()` copies the tokenizer with an independent `_vocab`; the Rust prepare path overwrites `_vocab` and `_next_id` from `rust_corpus.get_vocab()` so Python token IDs match the Rust-prepared index.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L198-L217",
-          "version": "repo-lines-v1:sha256:c1bea82c400b56317c5f3a0e9b93db7164e3ac0581e7fab475e625127e30552c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0MmMzNWZjOGIzM2ZhNTAzOWEzYjI3YWVjNTA0ZTVjYzYyOTNkZWE5ZDBkOGYyNmRjNjc4NTAyOGRjNjk3ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNWJiZTkzYzFlOTY1N2UxNmM1ZDM1OTBlNGVhMGNlMjMwOWNmMTQyYTk3OGMwNTU3YjJiMmYzNGI0ZGRkZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwZDA0NzdkZjY1MTAwMWQ2YzRjZGY5MGIxMDRlYjM1ZWI3ZWNlMzY1MTM0MGRiMWYwZjM1OGJmNzk2NzdkMzMifQ"
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L213-L221",
+          "version": "repo-lines-v1:sha256:540a730c3d7cdbc94722e1dc9f76028d32cbbbe45f557460bbc8c402b065c329:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJiYzc4NjdiNWQyMmY0NmJjNTU4NTQ2NjNiZmJhMjMxZTI2NzExNzUzMzJkZDM4OGM2NTQzMWQ0ZTc3YjNlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY1MmYwYTE5NjE0N2RkZjU2MjViZmZmMTY4ZDRjZmI3ZGFiNzhmZDA3OTQ3OTJiYzk5MDkyYjM4MDUxMzhmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGRkZmQ2ZDY1ZTdhYTZjNTAwMTZjNjBlYTQzODU5ZWQ2OWJiZjJjZGJlNDIzYTNhMjllMjgyM2Q3ZmE5YTI1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTEyMmZmN2I0NTAwMTAxMmIwNzY0MDhlNTJmOWI3MTk0NDFkZjRlOTFkNWEwNjBjYmI4YmQwODNkNGE4ODVkOSJ9"
         },
         {
-          "resource": "repo://src/cite_right/text/tokenizer.py#L75-L112",
-          "version": "repo-lines-v1:sha256:d8d451aded5daaa858f15f38943bfd0d63f82345fda90d3ccd340598c42a036a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxZDA5YTFhZmQ1NTU1Njg0MzNmY2ZlNGRhYjE1ZDg3NTkxM2UzYjEyNmMwMGFmMDJlN2EzYmY0OGM5MDEwNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMjVkZTUxMzEyMWUwODljNDVhZGRlNzE3NDRhMzI5YWYwZDEyN2EwZmVjZWU2NzdmZmM3ZmUwYTM5MzBlNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhNzhhZWExNzkxMjcxOTg1ZDhmMjYwNjVlOTgxNTE0NTk3ZTVlNjBkZjdjYzBiYWY5ZjMwMmM0MzY0NmM0NGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiMzFlNTc1MzA4ODU3MmI4YWEyN2E1OWRlY2NhYTJlNzgwY2UxOWVjOTJiMDJjNmE5MzFlMzliYTFhZDkxMTQifQ"
+          "resource": "repo://src/cite_right/text/tokenizer.py#L112-L126",
+          "version": "repo-lines-v1:sha256:15cebbb3c6214d56ce1aed53236574674bfda9cdaefe3030edecf2b45aeef963:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNjRjYjQ4OGQxMWY2N2M1OWI2ZGRmYTJjMmVjNjMwMmQ2OGNjZmYyZDc0MjgwNGExMGM3ZjEzY2ZkZDRhZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZDBjNDg4ZGZjNzU5ZjVhZDgzYmViMjcyODVjOWNlOWFlZmJmZjA3NDM5NWUxNzRlMzFjMTkyOTU2M2VjYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjMjllOGU5OTZkMzhkZTFkMDE0NjRhOTI0ZDczYjc3Y2IwNGY4YjcwZGNlNDE2Y2FiODI0N2VjMTNjODVmNTcifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/text/tokenizer.py#L85-L100",
+          "version": "repo-lines-v1:sha256:0bbd045fbeb67c481980cb1ab65159111f6627f11ce3d8f49d7579b63510288c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiZGYyYWJjOGJmYTdmZmExMDY4Mzc2MzNlNTNjOGNiMTMyYWIyYmFiOWU2MzUxOWM1ZDFlMjFlYzRhYmI2NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYmIwZmMzMzllOWQzZDRiY2FmN2I0NTZmZjBiMGIwZGNmMmI2NWE5ZDYzN2FhYzY4OGZmNGJiOWQyNDMwMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjYzAxZDg2MWYyNWJlNjk0M2MyOGQyOTI4NzhlYzU3MzcyMDJiZGVjYWZkMTYyMTU2MGEwOTM5ODdlNjg5NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2ZDFmMTA3YzE0Yjg1YmUzOWY5MTA3NmEwMjUwM2M5MjIwYmE1MTdmNGFiZGY1ODFmNmYxNmM2YTVmMDhhNDIifQ"
         }
       ]
     },
@@ -121,11 +129,11 @@
       "statement": "A custom tokenizer (anything other than `SimpleTokenizer`) forces the lexical fallback path: in `PreparedCitationCorpus.from_sources`, the Rust prepare path is skipped, `inverted_index` and `rust_corpus` are left as `None`, and `_select_candidates` uses the lexical prefilter over `Candidate.token_set` plus optional embedding extras; Smith-Waterman still localizes on the chosen candidates.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L126-L190",
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L129-L193",
           "version": "repo-lines-v1:sha256:8d2c530df4ff885b3461ca48d574ae56bbd77f733a5f5968df48af05ab689192:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmQ3YzAwZTMwY2RkNTg3MjA0MWE3NTEwYWY3MDJiMTIzZWJkYTFjMjQ2NGU0YTRlYjlmOWZiZjY2NjRlZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3Nzg2NTgzZGMwMWNiN2U2OWJjMDVjNmEzMjZjY2VkY2VhMjMzNzc2MWI0MzBiZTY2Y2VlYzQwZTgyNDc3MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiOWVjNjIzMGJhMjc4NWIxMmQ4YzJjZDE4ZWI2OTM5MzY2Y2JmNGNjMjJmMjA2N2NlZDk2MTgzYzAxZjJjYzQifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L187-L187",
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L190-L190",
           "version": "repo-lines-v1:sha256:ebc8b2396396a57f50ce1bbb5c2c56dd456c4fd04fc5fc1c2c74f75a980f1743:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJjOGIyMzk2Mzk2YTU3ZjUwY2UxYmJiNWMyYzU2ZGQ0NTZjNGZkMDRmYzVmYzFjMmM3NGY3NWE5ODBmMTc0MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJjOGIyMzk2Mzk2YTU3ZjUwY2UxYmJiNWMyYzU2ZGQ0NTZjNGZkMDRmYzVmYzFjMmM3NGY3NWE5ODBmMTc0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjI4ZWZmMmQ1ZTFjOTBhNDVjOWMwOWExMDQ3OTQ5NmZhMDdkNDBiNWUzMDMyNjUwYjkwNTYxMWFiNDI0ODgyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTFkODc0ZWJkZTRhNDQ2ZjA3MDkyODdiOGUzNTkzNzVkNGI2NWUwNDAyNTJlNmYzMTYxOGRlNjJkYjUxMjkwOSJ9"
         }
       ]
@@ -135,32 +143,116 @@
       "statement": "`PreparedCitationCorpus.from_sources` and `align_citations` accept a `tokenizer` keyword argument in the same place; `align_citations` forwards the tokenizer to `PreparedCitationCorpus.from_sources`, so a non-default tokenizer in `align_citations` triggers the same lexical fallback.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L72-L160",
+          "resource": "repo://src/cite_right/citations.py#L77-L165",
           "version": "repo-lines-v1:sha256:8f18addfd72cfa7d4e34677f5e3f485ed2b217e6f119ed2239a42099a3cbbba7:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYjI4NWNiODZjYjMwNjUwMTRlZWQxNzk5ZWZlZTI5MGY4ZjczZWM3Mzc1ZTU5YmRhNGJmMTY3OTMyM2JmZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MGM2MmMxYzAxZGIyMzk0ZjQ0YTYwMGY0MTQxODdiZGNiMTQ1MmZhZDMwNzgwNjM1Mzg4Y2M3NTNiNTlkMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNTNhOTVkOTBhZjBmZjlhZjcxYjY4OTFmMmE3ZmZjNjNjY2FjYzAwN2U0ODdlMTUwZDczNGRkNzcxMTVlNmYifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L126-L190",
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L129-L193",
           "version": "repo-lines-v1:sha256:8d2c530df4ff885b3461ca48d574ae56bbd77f733a5f5968df48af05ab689192:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmQ3YzAwZTMwY2RkNTg3MjA0MWE3NTEwYWY3MDJiMTIzZWJkYTFjMjQ2NGU0YTRlYjlmOWZiZjY2NjRlZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3Nzg2NTgzZGMwMWNiN2U2OWJjMDVjNmEzMjZjY2VkY2VhMjMzNzc2MWI0MzBiZTY2Y2VlYzQwZTgyNDc3MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiOWVjNjIzMGJhMjc4NWIxMmQ4YzJjZDE4ZWI2OTM5MzY2Y2JmNGNjMjJmMjA2N2NlZDk2MTgzYzAxZjJjYzQifQ"
         }
       ]
     },
     {
-      "id": "claim_0babe4845b7c4ef981a5c37168a230f3",
-      "statement": "The HuggingFace and Tiktoken tokenizers require their respective extras: `pip install \"cite-right[huggingface]==0.4.0\"` and `pip install \"cite-right[tiktoken]==0.4.0\"`.",
+      "id": "claim_14b18d208a234e3ba3ea1557b47ed0a2",
+      "statement": "`HuggingFaceTokenizer`'s two paths filter empty spans asymmetrically: the `transformers` path drops a `(0, 0)` token only when `add_special_tokens=True` and its ID is in `all_special_ids` (other zero-width spans reach `TokenizedText` and raise `ValueError`), while the `tokenizers` path drops every `start == end` token.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/text/tokenizer_huggingface.py#L124-L140",
-          "version": "repo-lines-v1:sha256:a91236a6d79b5ede7a1a9d43606b72f72a69f245cccaa49b082333db1492da7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4N2JmNjUxNzViZjVhMTQ0ODI3NzY0M2U5OGYxNjBhM2IyZTRiMGNiMDc0ZmJmODA1MDU0NWQwNDM3OTExZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMmVmZTk1NTcxNWVjNzVmMWVlYjUzM2RjZmJhMmM2Njk4NDFiN2U0Mjc4ZDA5ZjY2MTMwZGU0YWE1ZjAyMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5YTM4NGFlMmFkODUwYTgxNTgyOTA5YjM1MjVlODA2Y2E5OWM5MWI4YTc1YzY3MTM3YTNjOTVkMTMwODAyNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NjVlODcwYzY5NTAyODc3MWNlNmJhNmUzNmNjYTJhYjFlYWQwMTY3Yzc1YjhjZTNhZWIzNjJlNTdmMWE4MjQifQ"
+          "resource": "repo://src/cite_right/text/tokenizer_huggingface.py#L167-L195",
+          "version": "repo-lines-v1:sha256:50aaef187a2a1a3ed3f7e3984f8519115332e9459e8c009741d1137e39d1e46c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMDhkMDc4ZDZmZTgyZDFiYjc4Mjg4NDZiMWM1ZmQyNjk2NTZmYjBmYmRjMGEzMjNmYjVlMTU1MWEwZDg1ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhY2VkNWU3YzdjMDgzMjZiNWEyMTc0NGNlMzNlMjRmNWEyMTU2YmM4NTE2M2IyMTNkNTIzNGQ4YmZkMzJkMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlZWZkZDI4ODE4OWE3ZWU1ZWU5ZWQyZTkzYWNjODVjNTQ3NDk0OWFjMGQ1ZDhlYmNjODNiYjU4OTA2OWQ4MDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjZWQxZWY2ZWEyZDkxNmYyZWFiMzIwNzhiMGEzYTE2OTJkZDc3N2E3MWFiODA0ODlmZjBjYjdkZmFlMWExZTAifQ"
         },
         {
-          "resource": "repo://src/cite_right/text/tokenizer_tiktoken.py#L60-L70",
-          "version": "repo-lines-v1:sha256:87b9ffe84af3b9c7d8e85f99c0a805c9151dc67fd56a42faa806b07f99aa1187:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYTYyOTZiZmNkMDJmMGU5ODJiOWUwODQ3MzUzM2VkZDczODczMzEwNTVlYWIwYjkyZGQxNmE0ZmI3YzA3YjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NjE1OTBmMDQ3MzQyODQ1YmJkZGEyYzUxMjQ0MmNhNDRkMTg4OTY0YjM4YWZjMzllMzM1OWVmYjdjNzMxNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxZGUzOWU1MzQxZjYwYzYzMWYxZmY2OTQxODRkMDdhYWY4ZDA2N2Q1OWQzNGM0ZTBlOTQ5ODFjMGU1MDAyNGMifQ"
+          "resource": "repo://src/cite_right/text/tokenizer_huggingface.py#L211-L231",
+          "version": "repo-lines-v1:sha256:1a15d07eb8ed32aebe3c47a72085b5341e3ea8cb19562a0fd28ee0fbae407018:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYzM3NWM1NDJjMjZjNTllOTBlNGQ4MmFlZmQwM2M5MjhlNGFiMmVjZGUyYmM4ZDQyNjE5OTEyYTk1NzU4MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlODYxYWFkNTE5MmVmOTFmZmQ5ZGQ3NDdlNjIzMDliZmY3MDM5ODQzMGM0OTdkZjRkOTNmYTYxZmQ5M2I1YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3YmM4NTFjMDAxNTcwNDljYjkxZjNlYjBlMTY2ZTBjYjE1YTQwZjUxZDkyY2RkM2QyNjU4ZmUyZjJlYTU0NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NGIyMDhlNjBhY2NjZTFlZWI0ZmNjZmYwODRhMWQ2MDcwYjcwZjllOTQwYWJmYzQ2NTE0M2YyMmQ5MTIxNjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_647de0b9dbc74ba59bda57f64df4cb31",
+      "statement": "`CitationConfig.term_aliases` requires `SimpleTokenizer`: `PreparedCitationCorpus.align()` raises `ValueError` via `_alias_context()` for any other tokenizer, otherwise compiles aliases against a `fork()`ed tokenizer (interning alias terms in the fork, resolving via its `vocabulary()`, posting via Rust postings or Python `token_set` postings) whose alias scores replace index seeding in `_select_candidates`.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1273-L1293",
+          "version": "repo-lines-v1:sha256:54cac8911d10578d7ef36522d654292a8e319049393a1b3373714748cde21d3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZTgyYWQ5OTE1OThmZjczOWMwMWFmZTMxYzRiMzQ3ZmZmZWUwYzdmOWM2OTQ2MGZhODRjYTEwZjI1NDZkMWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3ODZiNWRmZDE1OTA4NDJlNjQyMjFiYTdlY2UzMzIyYzViYTkyMjQ1MWFiNmUzYTIyY2ZiY2NhYWQ0NzJlZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiNTVlZGU1MThkYzUxZjJlYzc1YjIwMjM2NTgzZmYwM2E5NWJlN2UyYzk5N2ZlMjM3MDQ4ZjgwY2RkY2E4ZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlZGE4NTZiOWNiMzVkNDFiYjRiYzY2MmExMzZlZjM0MWQ0YTEwYjEyMWJlOGRkOWRjZThhMjE4MzgzODE4N2YifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L384-L405",
+          "version": "repo-lines-v1:sha256:2bc4f8033fc6d7a84bf50d11b61092fd88c34f1cbe3b4dc26a5628ac5507e3b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZmE0ZDIzMTgyNzA0ZmQyNzExNWI0MmVjMjAwMTE5ZjdmODhkYzQxZDVmYmU0NGQ2MjZlNWM4YmMxZWI1OGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyMGQxODI1OWRmZWRkMDhjM2I1Yjk4YWQyZjk0NzRhMzMxMDhlNzkyMTE3NzdkZDU5MmFiOGEwYjgzY2QwMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkMDM2OTk4ZGM1ZWY5ZjVkZjk0ZTkzMDQ4MmVlYjcwYmZmM2Y3ZDIxNTgyMDUwNDBjNmIzYjE0M2U3YWNlMTcifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/text/term_aliases.py#L47-L75",
+          "version": "repo-lines-v1:sha256:57176afdb240dd5d5c44bf41204f95aebac935ef2eb888faa6d4e3a9888f501c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NDJjYjljNTdhZjA3ODI0OTAzNzA2Yzg2YjVlNWI3NDhiYmE3YzdjOGU2YjAzZjc4YzExNzdhODM5NmRhMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMjQ4OTQyOTAxMTgyODc4NDFlZjNhOWJjNzQxNTgwZThlNGJkMjQ1OGFhMjgzMjUyYmI4ODNjYTUwMDRlMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmNWViNmM0NjY3NGEwMmRmM2U0ODY0OTg2M2E5YmFlZDI1NDBmZjk4YmEwY2FmMjAxNjhjYmE2NDY4MzllNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNGM1YWMyZjgwYzQzYzI1YjM0NTZiMGEyZjEwMzMyMzVjNjkwOWUzNDZhOGM2MzU5MmY1NDg4YzVlZTcxNTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8e755c2bbe134c34bfcd56a47a73dbd4",
+      "statement": "`TiktokenTokenizer` encodes with `allowed_special=\"all\"` so spans tile the input, and raises `ValueError` when a BPE token's bytes fall strictly inside one multi-byte character (both byte boundaries map to one char index) — which occurs for real CJK/emoji text, not only synthetic inputs, with no partial-span fallback.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/text/tokenizer_tiktoken.py#L93-L135",
+          "version": "repo-lines-v1:sha256:da3d40994c646e196def31bc4561c6bfac1cf3492bbb081c55ad5409dc566038:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhNGIwMTM3ZTZiOTY2NWRjYzdjMDY0YmRhZGM3NTViZjkzOTA2MTg0MTIxMWFmZmRlNTdlNDFmNzc3NDI3YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMWQ3YWNkMWJjMzhhNDcyZjE3NmYxZjUyYzJjNzUxMTY5OTBiZjkyZDkxMGNmZmRhOWY2N2VmNTRiMTg0NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMmIwMDU3M2U3NzQ2OGJiODVmMTI4MjE2M2FiMDQ2NGFhOWEzZDJlNGFiOTg2MzkwODc3NzE3OGZlMDc2MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYzVmMjNlZDhiOTE1ZjVhNzE0ZjM0ZGYwM2ZlOTQ2ODAxMzJjMzc2YmZlYzY0ZDY5ZTc5M2IzN2M1OWQzMGYifQ"
+        },
+        {
+          "resource": "repo://tests/test_tokenizer_tiktoken.py#L79-L99",
+          "version": "repo-lines-v1:sha256:13a83c4c32ef1d1b786973d8032cffc586c7329fe9ac044a82c90feac9922791:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwZGUyNTg3MTk2MTQ5MjYwNzFjOGZiMTlmZDg2NjE1MDU1NWYxYjAxMzU0ZjhjZDE2MDNhMTA5YTdkZGFlNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNTcxZDljOTU2NzkwNzA5Y2QyZWYyMzE1YjE0YzAyMzVjYWFjMmMyMWMyZDllNWIyM2IzMDBkMzE4MWY4YzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MTkwMzAxNzBjODU1Njk5YjAyZTg2NzA1OTc1OTA2M2RkMTk1N2IwMWE1NWU3NGU1NWQ2ZTNlOWEyZTI1NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebfc0b61638e4602bf707c7df9231680",
+      "statement": "The Rust prepare path in `PreparedCitationCorpus.from_sources` requires `use_rust`, an available Rust extension, `SimpleTokenizer`, and `SimpleSegmenter`; it stores the index in `rust_corpus` with `inverted_index` still `None`, and on exception warns to stderr and falls back to Python prepare.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L145-L165",
+          "version": "repo-lines-v1:sha256:e9ea9816ca44564779334c6d625b08ab89a851ada78e39b7dd70ee094ddfe306:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZWM1MGM5NjU0NDFlMGUxNWQ3ZjI3ZDc5M2QxZTg0NjhjY2M5MzczMWI5OGJiNDFhOWEwYzY2MDUxMDhjNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzNzhkMzFhYzA5Mzk4MTY0NDhiZWRkYmQ0MzI0OWFhMTViMDE5OGM1NDE1ZDI4NmU4MjUxZWVkOGY4NDUxZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYjk1ZjhhYzQ4ZjAyYjgzZTA3MzAzYzU3MTU5ZDljNDEyMzQ1MzdiOWY5ZmQ5ZTgxNjNjYWFkYjc0OTVkNzEifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L290-L300",
+          "version": "repo-lines-v1:sha256:438f35ac65b567076e5063f010ace45f815d8781b996560f2b4f30d65e887344:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNGE3ZGQ2NmU3ZmVmZTAyNzYwYmJjZThiNzkxZjExOWJjYWI2NzliZjBiYzZkNDQ2MDc5ZGFkOGQ0M2Y4MDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiYmRiMTdjODI5NGMxMDRhZjEwMzc5MmEyN2M1ZjUwN2ZhOWZjMzBiMGY4ZTc4MzQ2YzlkYWZlOTQ2Y2I0OTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2ODAyNDRiMjQ0MDBlNGRjYjI2OGQ3OWY2N2M4OWQwZjJhZGEyNTI1NGVjY2VlOTE5MTQ2ZDcyNDQzOTFlNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzYjFjYzk1Yjg1MTZkNzA1ZDQxNTMxYzBlYmZmODk3YjZhNWQ4NmU4ZGFlZGM4N2JmYzQ3YWJiNjhlNTBiN2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fef5db965b8d4b2c90662d77b6440ac2",
+      "statement": "`PreparedCitationCorpus.align()` takes no `tokenizer` argument and reuses the tokenizer bound at `from_sources` time; `align_citations` forwards its `tokenizer` into `from_sources`.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L77-L94",
+          "version": "repo-lines-v1:sha256:3ef34c9273a2e454c651da35d2016206b60c0de3ed10396244745dbeb99f42bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYjI4NWNiODZjYjMwNjUwMTRlZWQxNzk5ZWZlZTI5MGY4ZjczZWM3Mzc1ZTU5YmRhNGJmMTY3OTMyM2JmZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMzc0Y2JjY2E2MDAyZDI0ZGEwYTRjMGVjNzgzMTNmNDNmMzRjZWNmOWMxZjU0NzU0YWIzOTE2MzZlYWNjZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MGM2MmMxYzAxZGIyMzk0ZjQ0YTYwMGY0MTQxODdiZGNiMTQ1MmZhZDMwNzgwNjM1Mzg4Y2M3NTNiNTlkMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFjMmExMjNmYmU3MDVkMTk4MWU2YjNlOGQ2NTlmNzkzMzYzMTE3NGM1Zjc5ZGQzYWM3MGNjMjc4YTNlZGQwN2UifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L303-L315",
+          "version": "repo-lines-v1:sha256:b442aff618bfe1692e0edcaa6dd099bd720cf41247f362b33c44b4e896aab078:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjODcyYzgzMmZhZjQ1N2UwMGVjODYyODZkOWI2OTU3OWZiMDc5ZWU0N2I3ZmU2Mjg0ZTNjNTI2YjA2OTRjYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MDgyMjhjOWVlZWMzOWJhM2NjNzkzZTMzMWVlMzY0YTUxYTJjMTRlZjQyMTg3ZjcyMWJjNDFjNjQ4ZWQ5OTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkNDA2NmExMjBmZjk0MDJhNjA0ZmQyYmQ5NmUyM2Q0MGNlOTdlZjhjOWY2Njc3NDgyYmEzNzdiMmJjMmQ3OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmNzZkNzMwOWE1YWZmYzFkMDc1ZTZkODFlODFlNzI3ZGM4YzMzMDZhMjk2OTM1MWUxMDE4ZWFiNGViMWVlZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95e8b9dcf6a84577bd462a8c856d065e",
+      "statement": "The package version is `0.5.0`; the `huggingface` extra installs `transformers>=4.30` and `tokenizers>=0.15`, and the `tiktoken` extra installs `tiktoken>=0.5`.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L4-L20",
+          "version": "repo-lines-v1:sha256:a91bf271e9539b1e8b1c51350b7ee6db5a5f0868849d1d3f92c9721b3b4ae4aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NGNjN2RhNTc2ZjA2MzUyZWU4Y2IzOTU2N2YxNWYyNGQ1ZjVkY2I3ZmQ4MGYxOWQ2OGZkODNiMjg5NDZmZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MWI5ZTRlYTRhNjFjNDNlYTAyMDY2YzA4OTcyZjBiY2QxNTMyMTBlNmYyZWRhMzQ1YTc5Y2NiNjE3Y2U5NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMjkxMWM0YmE2MWQ1Nzc4YTU1NDliNDVjYzA1MWM2M2RmM2E5MTMxNTM1Zjk4NzRlZTkyMTQ4NjUwMjliMTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkZWE3MWRjYWMzM2YxMTdkOGNiZjg1M2NlZGFkNDVkOWIzN2JkMWI3ZTkyN2RmMzFhMTUzYjM0NjkyOGY4MmQifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/__init__.py#L66-L67",
+          "version": "repo-lines-v1:sha256:fd790f01c04dc324336c986df22aa0bf9071664e806d91c934f82f6c0eb06dd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY5OTlhNzM4YThkMDQzN2M1NmVmMGZkMGJhOGFiODEyMmIyMjA5ZWRlYzYzMmZjMWNkN2E3YmE1MDEwZDk1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNlNTdiMWE0MDFkY2E3ZDhlMDhhOTZjMjdhMTNiNWNjZjc0ZTRhYzhkN2QzM2EyMTYzY2I0NzU4Mzk1MjEyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzkyM2ZkZmU4ZWY4ODg4NmY5N2Y2YmIzNjQ2ODE2YTlhNzU5YTg4ZWIxZWU2ZWQzOGNlNzU5MDUwYjU1YzQ4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTJiN2E2MGMyYTc2MDNiNzUxNGFiM2E3MWE3NWIzMTRhMTk3MmVmMjlhODY0OWI2OTk1MGExZmViYTUwOGE2MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9b254b5c738431cabdc85dde4854b08",
+      "statement": "`_select_candidates` branch order is: term-alias lexical scores when alias retrieval is active, else `rust_corpus` index seeding (lexical fallback if it seeds nothing), else a legacy `inverted_index`, else the lexical prefilter; embedding candidates are added afterwards in all cases.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1295-L1325",
+          "version": "repo-lines-v1:sha256:e69822c03b2ae2df4f797390353628decb7f0e143962ef28f4fa355b695c8dc2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1ZTAwNTA5Mzc5Yjc2MmM3OWJjZTQyNGNhODNmYjExMDEzMDQyYmUxMDUxY2FkNzQ3MDNjZjU4OTQ4NmI4YzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NjYzZjIxZjVjOTNiNTU3MTZjOGYwODhlYmU3OTQyNzYxMTlhZmVmODhmZjQ1NjhkZjk5MTc3NjkzNmFiOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhMWRkYmM0NTYzZDBhZTY2NGRiYjdhNDE1YjI1ZGYzMWQ2ZDA5NTY1NTczNzMyZmRjZDBkNWExYTNjYjU5MTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNTg2ZmYxNDM3ZjgyMGEzOTI2NzBjZjc2YzU5YmFiMjhiNjhjOWMwMGRkY2M5ZGI0NDViNTc5YWIyODk5OTYifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T00:56:58.843Z"
   }
 }
