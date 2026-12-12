@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:293b9fbdcdc6cd15b31afad6e56823ed98b82d1faccbcbe815c13b250c174a63",
+  "pageVersion": "sha256:c1666d64923fc93531078bd5e2a1ff3054ac0e5c76b441ac63eda299603eff8e",
   "claims": [
     {
       "id": "claim_e276ff9ee6774bf29eec5cf54a762b54",
       "statement": "CitationConfig exposes four preset class methods in src/cite_right/core/citation_config.py: balanced(), strict(), permissive(), and fast(); CitationConfig.balanced() returns the same configuration as the default CitationConfig() constructor.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L99-L198",
+          "resource": "repo://src/cite_right/core/citation_config.py#L174-L273",
           "version": "repo-lines-v1:sha256:52447c725b8f738a8dc05b80542be95495f09ba2c85ace76200393eb239fe582:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MjBiNDUzZjVlMGM5MmQ1ZjZjMjUxYTVlYTE5NjBkNzJmM2JkMDc5NTZhZTg1N2RhMjBlMzFhODhjNTU5NjlmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1OTUzOTU5MThlMDE1YzliYmI2Yzc0NGU2MDYzN2M3MTAyOWE1ZWNiNzk4NTQyM2M2ZmZmODI4MzM1NjU3OTIxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2YTViNTZhZWI3YjdmYmEwM2M2YmI0NmI2YTc5NDFhZDg1MTI3MWJlYzBkZDNhODMyMjMwNjgzMjQ1YWM5NjI3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
@@ -17,7 +17,7 @@
       "statement": "CitationConfig.strict() tightens precision by setting top_k=2, min_answer_coverage=0.4, supported_answer_coverage=0.7, min_final_score=0.3, max_citations_per_source=1, max_retrieval_support=2, and require_all_answer_tokens_in_evidence=True; it does not change the candidate caps or the embedder similarity threshold.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L99-L126",
+          "resource": "repo://src/cite_right/core/citation_config.py#L174-L201",
           "version": "repo-lines-v1:sha256:a95d6143cada5ea1360d0f4f967d77ccd528ee86f94b407214a3463ec9f9eb20:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNWI1NmFlYjdiN2ZiYTAzYzZiYjQ2YjZhNzk0MWFkODUxMjcxYmVjMGRkM2E4MzIyMzA2ODMyNDVhYzk2MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNjgwY2ZmZWE3YjJlYWRlNDRmZDBmZWFlMzAzNzMyMDk5ODY4YWZjYzYzOWExYTZhNzgzNThjYWU0ZGIzMmIifQ"
         }
       ]
@@ -27,36 +27,64 @@
       "statement": "CitationConfig.permissive() widens recall by setting top_k=5, min_answer_coverage=0.15, supported_answer_coverage=0.4, min_embedding_similarity=0.25, max_citations_per_source=3, and max_retrieval_support=5; it leaves min_final_score at 0.0 and does not change the candidate caps.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L128-L155",
+          "resource": "repo://src/cite_right/core/citation_config.py#L203-L230",
           "version": "repo-lines-v1:sha256:f6aba99e218b5c4e0c766b722171c22d54b9eb152827057b61d4fa72aa6894a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZmMxZjI0OTlhNjQ4MWM3YWM1ZWJlMTI4YTJkNjlkNTdkNDAxOWM4MDIyODRmYTM3ODA4NzhmMTVlZmY0NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkM2E1NjEzY2E3MWMwZDdlMTEwNTA2YzQzOGQ3ZmVmZmE3Y2FkNWU2ODViNjc4ZjUxYWFhNGMzY2ZhYTE0NjQifQ"
         }
       ]
     },
     {
       "id": "claim_2bb5f9a183e2417f8f1ecfdd1f818089",
-      "statement": "CitationConfig.permissive() does not change the requirement that emitted Citation objects carry Smith-Waterman-localized char_start/char_end evidence; the lower thresholds let more candidates through, but every surviving candidate still goes through the same alignment step.",
+      "statement": "CitationConfig.permissive() does not change the requirement that emitted Citation objects carry Smith-Waterman-localized char_start/char_end evidence (via evidence_spans); the lower thresholds let more candidates through, but every surviving candidate still goes through the same alignment step and the exact-citation gates in _build_exact_citation before evidence extraction.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L695-L710",
-          "version": "repo-lines-v1:sha256:2b1b9cb2e16522cd0800803f2a7ca5255e1232ff4745eba2171eeb2ce8640a8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNzkwODMxM2MwN2M0MDg0NjkyN2EzMTQ3MjQ5NDFiNWUxNWQ5NTY1NjU3NzdhMzMzMDcwNTNiMzgzMzIxN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMzc1YmI1Y2VkNzhkZmNlOTg5NWM1MTA5OTU4YTcxMjJhYTFiMTFiM2IyMzE0OTNjYmYyZDljNzdmMGFjMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YThjZjg5NjMxMzY4OTNmYjA4NmNlM2U3YjJjZDZlNzExMTQ2ODJiMmI3ZTYzMjc0NzkzZTc3OGI5YjRlMjQifQ"
+          "resource": "repo://src/cite_right/citations.py#L751-L793",
+          "version": "repo-lines-v1:sha256:d8197cc31448cc9915075a1eb6e6fdf9371f2b1a78a756e2a47a6dc9f364428a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NjliM2IwMjI3NGUyMzUwZmFiNGYwODI4NWZmZTJiYzEyYjNlNzAxYjFjYzJmNmUxNDJkMTEzZjAyNjNhMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ZTY1NDAwYzgxODczMGJjMmYxMTY5ZDQ2NmRiNzdlYjMxZWYxOTk5ODU5ZTEzZjdhOTI4MmE4YjBmYTA4ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMWRjMDdiMjM4NjY4ODJiYmNjMjRkZWFlYjE0MjcxMjIzYzI3MzMzZTA5ZmRhMDdlNGFlYTMwMzdmZDI1OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkNTM5ZDliNjk3YzZkNDQ2YzA3ODhhZDQwNzc3MGJiZTM0NTExYzI2OTBjMTVkMzg2NjJjYmIzY2MxYTY4NTYifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L128-L155",
-          "version": "repo-lines-v1:sha256:f6aba99e218b5c4e0c766b722171c22d54b9eb152827057b61d4fa72aa6894a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZmMxZjI0OTlhNjQ4MWM3YWM1ZWJlMTI4YTJkNjlkNTdkNDAxOWM4MDIyODRmYTM3ODA4NzhmMTVlZmY0NjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkM2E1NjEzY2E3MWMwZDdlMTEwNTA2YzQzOGQ3ZmVmZmE3Y2FkNWU2ODViNjc4ZjUxYWFhNGMzY2ZhYTE0NjQifQ"
+          "resource": "repo://src/cite_right/core/citation_config.py#L204-L230",
+          "version": "repo-lines-v1:sha256:131cf7fef0e3ca6906702fea9a617bedfa8c12f9735e284dbed371372b790dea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYTAzMmNjNGQ4NTU2MDVlY2VhMGQxYTFiNTk1OWZiZjY5YTAwY2VlZWNiNDllMDc2MDlmNjRhZDllMjQ3YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjY2Q0YTg3N2RhZjEzOTQ1N2IwYTY0MGJjY2RhNjkzMzk2MmY5MjMwYmEzZWU1NzJhMmFjMjU1NDdkNjgyY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkM2E1NjEzY2E3MWMwZDdlMTEwNTA2YzQzOGQ3ZmVmZmE3Y2FkNWU2ODViNjc4ZjUxYWFhNGMzY2ZhYTE0NjQifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py#L268-L285",
+          "version": "repo-lines-v1:sha256:b5c2761e28ec2dd8507ffaa9d977d27c6c8db712bbe33b481b90acba49f3c40d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjOWVjYjlhMzNiN2U3ZGUxNTVkMzlhMDJhZTZmNjNiYjEyNTVkMTYzYjYxOTAxN2EwNmVlNGJhMWYyODZiMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhODg1MzlmZTU3OGNkNjk0OGQ4MTc5OWE3ZWM0YWM5MjEyYjE3ZWEwMDI5ZTVjNjZkZDUyMmIxNDdmYWU1ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwMjJiZjNiMDRmOGVkMjliMTEyYjNlNTExOTIyOWRlYjBkYTAzMGU2MGM3MzJkY2MyZTJmNjU3ZmEzNGZjMmUifQ"
         }
       ]
     },
     {
       "id": "claim_6bfaa82c56c648808caadacd79587ded",
-      "statement": "CitationConfig.permissive() does not emit embedding-only citations; the removed allow_embedding_only and supported_embedding_similarity options are still rejected at construction, and the only supported path for embedding-driven signals that Smith-Waterman could not localize is SpanCitations.retrieval_support, which is not a Citation and never flips status.",
+      "statement": "CitationConfig.permissive() does not emit embedding-only citations; the removed allow_embedding_only and supported_embedding_similarity options are still rejected at construction with a ValueError pointing to SpanCitations.retrieval_support, a separate RetrievalSupport model whose entries never flip status (SpanCitations validates status from citations alone). Its lowered min_embedding_similarity=0.25 widens only the Python retrieval-support gate and the possible-source hint, not candidate selection, and the Rust builders never receive the threshold (their config tuples omit it and their support builders hard-code 0.3), so on the default Rust path permissive does not widen embedding-only support admission.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L85-L97",
-          "version": "repo-lines-v1:sha256:d1b7e8c479b76b6466bb32646c345bb8514993301fa097043ce924e509150e27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NWQzZjRmNmJlNzRjOTY4MjViZmUxZTVkZGZjMTk2MjI1ZWRlZTBiM2FkZDU4YzYzMjhjMTQ4YWNiNmUyMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMjVlM2FlYzFiMTNmOTBhMzhjYjJjY2NiZjlkZjgzYmM1ZmU2NjAyODE3OTJlYzczMDc0MjcwMjMwYzcyYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMTNlZjgzZDExNGUxNTRhNzhiZDkzODcxZjQ3ZWNiMmZkYWUwZWE0ZDUwMTM2ZGU4MzkwZjc5OGEwODg2MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0ZjI0NDkxNGQwNDgyMzBhM2I3NWU3MTk1NDliZjdhZjk0NDJkYTY2MGY1OWQwYjkwODAxZjNmOGMyOTM2NjAifQ"
+          "resource": "repo://rust_core/src/citation_fast.rs#L381-L410",
+          "version": "repo-lines-v1:sha256:720c8c3efd6bb606cb4037131d3f03118f222d7120f40c0bd96c347c23d90365:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjNDQwZDIyZGE5OThhZWI0OGZhYWI1ZTkwMzdmMTRkYzhhZTZhNzE5N2Q5YjE3YzcwZGEyOTAzMTlhYTZlMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxZTdlNzkxNTQ5OTFlMTY1ZDQ3MmU4ZTIzNjMyYTI3ZWJhOTQ2YjQ4YmFlMjRkZjk4ZjUxOGQ2OWMwYjZmMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmYjZmZGRkM2I3NTc3Mzk2ZGM2MWQ3Y2Q0MWI3OTBiYzlhZGRlMWI4MzM5YmQ2YWJhNzU2ODYxZTI4MjY1MWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4OWVhMGE4OTFkYjgyYjFkY2IwZTU1YTE2ODViZDIyYzk2NzQ2YjJkYTRkYmIyMTNhZjQwOTg5NmE0YTQ5MzkifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/results.py#L300-L336",
-          "version": "repo-lines-v1:sha256:696169d7f2130f1e8937ffd0d508a2e961d83193da1c53f6555e31ffd9b9c30b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTQ1OGE5YmUwYTQzMWJmZDllMDE5MmVlNmUyNWYzMDNlOGQ4NzI2MmQyZWE4YTMzMmMwOTJiYzFjOGY1NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYjc4MzcxMGJjNjJjZGNjNzcyOTA1YWQxZWU0NWZjYTdiYzEwZTY0MzJiMzQ5YmM5NGE0NzdkNDk5ZTA2NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyYWZkODQ1YzY5ZmNlNDMwMTViMjFiMGQxODRjMGIwMjVhZWEwYzE2ODI3Yzg5OTUyMDQ4ZGY2MzhmMWMyMmMifQ"
+          "resource": "repo://rust_core/src/prepared_corpus.rs#L590-L640",
+          "version": "repo-lines-v1:sha256:31c60239d7534a9e459edead6637ea36b95be3bb4017a2e6c5b7cdec0aa6e322:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMGEzYTQ4YzFjMDE0MzAwYThlODFkOGVlZjczN2Y0ZmU0MDAzOGZiMDhkZjA3MGVhYzBiMGQwZjE2NGFkZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhM2ZiMzM3ZDE0NzAxZmIyNTRiZTJjNmM3MmUxMzE4MmY1MmMzMDZjMDRmZGNmNjI1ZTFlY2Q2MGI4YWM0MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NzMyM2NkMGMzNzNkOGJkZmQ1Zjk3YWU5Y2JjYjI0ZDU4NjJhZTM3ODVjZWE2NTk3NjJmNzcyY2I2ZDExNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZTdjMzNhMzYwMTZhYTA1N2IyNjcyNGM1MTMyMWQ0ZWM5NzlmMDAzYzA0MTAzZmIwNDQyMjg4ZTFjMzE4NjUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L803-L820",
+          "version": "repo-lines-v1:sha256:76a6a5f6653c42d3d94a2aceb9452adc6739f8d7df5f3e7ad842c8f7715b55d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzM5YTM0YjIwM2MwYjc4NWMwZWRlZWU2M2RkNWFmYWFlNDE0YjI5NjJkZDY2ZjIwYmY0NzNjZDE0MjJhNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyODE5MzAwMDg0MWFjOTI0ZGUzNzkxNzJiOGM2ODkyYWRmM2I3MWEwNzg2NzE4ZGNkZjAzNGRiZDkyZWRkZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L162-L175",
+          "version": "repo-lines-v1:sha256:b61ad5acafc057ece50084bec91b208d5562a33a6a8a4b50d87af30ac97b211a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMjkzYzM4ZTVhNDVmMjk3YTcxYTZmNWViYWM4OTkxYjZhNzY5NjM3ODM2YzA1OGM1OTBhNTAyNzBlZWJjMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzM1N2ZjYWI3ODE4MzBmYzU0MGJjNGVjZjA3ZWU0MTFlOGJmNmRkNTJhYjEzYzVkOGQ1YjdmMWRhODcxYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmMGQ5MjMzM2ExNDBiZDU0NTQ3MDhiYjRkOTA2MzZmZTc4Y2RhYTMyOTAwODA3NzQxM2I5NDlmMWVlMmU4OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZWYzZTgyZjdkNzA3OWIzOGQ5ZmQ1OWM2ZmM2MGVhYjFjMzQ3YjE3YmM2ZTQzNjU3NTg1OGUzNTMzYTlhYjkifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L204-L230",
+          "version": "repo-lines-v1:sha256:131cf7fef0e3ca6906702fea9a617bedfa8c12f9735e284dbed371372b790dea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYTAzMmNjNGQ4NTU2MDVlY2VhMGQxYTFiNTk1OWZiZjY5YTAwY2VlZWNiNDllMDc2MDlmNjRhZDllMjQ3YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjY2Q0YTg3N2RhZjEzOTQ1N2IwYTY0MGJjY2RhNjkzMzk2MmY5MjMwYmEzZWU1NzJhMmFjMjU1NDdkNjgyY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkM2E1NjEzY2E3MWMwZDdlMTEwNTA2YzQzOGQ3ZmVmZmE3Y2FkNWU2ODViNjc4ZjUxYWFhNGMzY2ZhYTE0NjQifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py#L288-L305",
+          "version": "repo-lines-v1:sha256:2d7245fb91dd21f1e9a789ff14864b02696dfee17af368b7bc0b5511e5609e42:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NDdiOWQyNzExYjI0YzI2NjdhNmNjMTFiMTA4YmQxYmY0OGU3NTEyYzZjOGNkNWM0MDM0OWFhZGM5YTViNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxYzcxNGIxOWY2NzYzZjE1M2E3ODMwYzVjMTQxZmVlMTQ1YTVlNWJjNTczZjg0NmRmY2M4NGNmZWI5N2VkODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhhOWZiNDY1Y2E0MDQ0NGM3ZTVlZWQ0MzBhMGJhYzgwMzk1NTA2ZjdjNzkzZWUwZDEyZTMxYmQyMWJjNjhkZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjZmEwMTE5NDg2NDRhMDY2MGEzZDc2YTViNmNmZmNjZmU3ZDIzZGMwZTg3MmI1Y2E1NmI2Nzc3NzZmNDQ1MTQifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py#L388-L398",
+          "version": "repo-lines-v1:sha256:b89717c6a671fa177ce56dfb2361dc33b2d70715140d55f933b8b6991841741b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYWIwOTBiY2QxNjIwZmE2MmVhZWUxNTdhNzRmY2E2MzVhYTI5ZTEyY2JmZmQ2MThiNTc5MmQ4N2JjMDNhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVjMmY5ZTMyYzdmNTNlZWZlNGQ1YmZmNWMwOWRjNjAzMzNlNWYyNjk1YTkwYjA5YTdkYjA1Njg0NTAxMzkwNDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L140-L175",
+          "version": "repo-lines-v1:sha256:fa9147f211670334b7269c59256e0c3c35a4e29424f21ed0840f7226783ba234:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYTU0ODBiYzBiYWE3ODI4MzlhZDk4OTZlNGFlYWQxZDYyNzMwYjlkMTBiNTkwMjBmMTQwN2M5MDRmMmRjMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YjEzZDViYWNjNDc0MDRmNTc0NDhmZDFlYTFkZWQ2YmQ0YzkxNTQ0MmFmNjQzZDVkYTNmZTU2MDFmNjU0YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiNzE1OTU5NTZlNTdkZTNhNDA4ODA4ZmZmM2YzYzQ4ODVmZDk3M2U0YzFkNTU2YWI0ZWFlYzk3OWY1NTRiYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxZGZiZGMzNDM1ZGMyZmJhNjU2YjkxZGMyOGFmOWQzNTk3OWEzYjRjY2RlM2M2ZjYxYWIxNTkyMzYzMjg0Y2IifQ"
         }
       ]
     },
@@ -65,22 +93,22 @@
       "statement": "CitationConfig.fast() reduces latency by setting top_k=1, max_candidates_lexical=50, max_candidates_embedding=50, max_candidates_total=100, max_citations_per_source=1, and max_retrieval_support=1; coverage thresholds and the embedder similarity threshold stay at the balanced defaults.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L157-L182",
+          "resource": "repo://src/cite_right/core/citation_config.py#L232-L257",
           "version": "repo-lines-v1:sha256:dbe360a25817970ddd50a083b5dcbc6eb679b6418c6dfc76414434f3bb38c11a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZmI4NTZjNTMxNmQxOTMxZTQxYjI2NTkwZmI3N2RmYjc1ZjcwNjhkYWI5ZmRhZGEwZjNkM2FlYzQ3OTBmMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxODM4ZDUzYjhiMjRlYzdiYmNlMTY4NDhlNTA3NjA0OGMxYmNmNTVkOGNhNTY5MmRhNmUzNjdkYmMwYWE1NzUifQ"
         }
       ]
     },
     {
       "id": "claim_e74a065ec1b84351bfbe07da62742dd9",
-      "statement": "CitationConfig is a frozen Pydantic model, so a preset cannot be mutated in place; customization is done by returning a new config with model_copy(update={...}), which preserves every other field of the source preset.",
+      "statement": "CitationConfig is a frozen Pydantic model (ConfigDict(frozen=True)), so a preset cannot be mutated in place; customization returns a new config via model_copy(update={...}) preserving every other field, and CitationConfig's model_copy override first validates/normalizes any term_aliases update through normal construction before copying.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L25-L83",
-          "version": "repo-lines-v1:sha256:d0efb8731a7c4f15466c007a885166c612ef2e964877a33c8ac488efbdc366f0:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZDBlOWZlYmIzOWJhYmUwNjJjOTViY2ViZTdlMTMzNzhjNjJjMjZkMmY2YjhhODMwZDc5OGM3Y2Y5NDIxNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MzQ5MzkxM2MxZWMxYmFkZmRmNDBhOTIzYWY5YjNlMmM4N2JjZmZhMDM0OWZhNGYzYzlkY2M4MmE3YzUyMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1NzRkOWM3MmIyNWYyYjVkOGIyM2VjNmRmZDM5ZDJjZWY0MTgxNTVlODBiNGFhNGFmMjI4ODE3NGIyNmZiY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmMGQ5MjMzM2ExNDBiZDU0NTQ3MDhiYjRkOTA2MzZmZTc4Y2RhYTMyOTAwODA3NzQxM2I5NDlmMWVlMmU4OGUifQ"
+          "resource": "repo://src/cite_right/core/citation_config.py#L140-L152",
+          "version": "repo-lines-v1:sha256:06837d2f493039d0f7f5af8ee9bf3f7e76d7625ccfaa5d23653d6f807d1fb483:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NWIyZjY5ZDA3ZGU3MjgwOWE2YmJlZGVhYWQ5OTRhOTE0YTUzMDZiZDU1NmI2MGNmYzgyZGZhNjU2MTRjOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYTk0Nzc1MWUxZjE2ZTYyODViYjdmMTNjNTExNjVhYWMyMTMyNmEzNWJhOGM4OGJhNTk2ZjllNDI2MTJmMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljMmRlMjAwNzhjYWI4ODcyZDMyZWVlNTkxMWIyMjA1NzJhNjUwOWYwYTkwNGYxMjczZThlN2I5ZmY1MTM0YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZTcxZWEyM2IwZjQyZjViMTk5OTZmMWRhNzIxY2NhYjUxMDljMGY0ZTUyZWZmNzk1YmU4NjgxNWFiNWNmNDcifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L99-L198",
-          "version": "repo-lines-v1:sha256:52447c725b8f738a8dc05b80542be95495f09ba2c85ace76200393eb239fe582:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MjBiNDUzZjVlMGM5MmQ1ZjZjMjUxYTVlYTE5NjBkNzJmM2JkMDc5NTZhZTg1N2RhMjBlMzFhODhjNTU5NjlmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1OTUzOTU5MThlMDE1YzliYmI2Yzc0NGU2MDYzN2M3MTAyOWE1ZWNiNzk4NTQyM2M2ZmZmODI4MzM1NjU3OTIxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2YTViNTZhZWI3YjdmYmEwM2M2YmI0NmI2YTc5NDFhZDg1MTI3MWJlYzBkZDNhODMyMjMwNjgzMjQ1YWM5NjI3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://src/cite_right/core/citation_config.py#L64-L66",
+          "version": "repo-lines-v1:sha256:8797796675ac3173f464428c441f6ee6ceb7560fcd32f97492e6798fcdaf2e07:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDllODg0YTI2MzUyMmUyODJhNDc2Mjg1Mzg5ZTE4OTA5NDFiMTk2MTFlNWFhZmM5NjgxNjBlODliYzQ5MGNhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM1MjRmNDc0YTA5NWVlZTc2N2QwZTI1ZTE1ZmQwNTAzNTE3ZTQzYzgwYjBjODIzNmZlMTAxMWIxNzdiM2E4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTVlNGFkNTI1NGRiNGJhMDdiZGNhMmE1NDgwNWEzNDc4ZDhjYWNiMzk3ZDNkOGIyYTk0Y2M3MzdlODg2MjcwMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVjZDE3NTBhZDBkOGRkMGY1YTdmNGI4OGYwNTBlYTIzOWE1MmY0ODZlM2I0NmNlMGM2MGZlZjA4ZGFkNmJhZCJ9"
         }
       ]
     },
@@ -89,28 +117,96 @@
       "statement": "CitationConfig rejects the removed options allow_embedding_only and supported_embedding_similarity at construction with a ValueError that points users to SpanCitations.retrieval_support as the supported semantic-retrieval path.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L85-L97",
+          "resource": "repo://src/cite_right/core/citation_config.py#L160-L172",
           "version": "repo-lines-v1:sha256:d1b7e8c479b76b6466bb32646c345bb8514993301fa097043ce924e509150e27:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1NWQzZjRmNmJlNzRjOTY4MjViZmUxZTVkZGZjMTk2MjI1ZWRlZTBiM2FkZDU4YzYzMjhjMTQ4YWNiNmUyMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjMjVlM2FlYzFiMTNmOTBhMzhjYjJjY2NiZjlkZjgzYmM1ZmU2NjAyODE3OTJlYzczMDc0MjcwMjMwYzcyYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMTNlZjgzZDExNGUxNTRhNzhiZDkzODcxZjQ3ZWNiMmZkYWUwZWE0ZDUwMTM2ZGU4MzkwZjc5OGEwODg2MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0ZjI0NDkxNGQwNDgyMzBhM2I3NWU3MTk1NDliZjdhZjk0NDJkYTY2MGY1OWQwYjkwODAxZjNmOGMyOTM2NjAifQ"
         }
       ]
     },
     {
       "id": "claim_2a95a5a7e7cf486fb50ab909e168de2c",
-      "statement": "require_all_answer_tokens_in_evidence=True (turned on only by the strict preset) drops a citation unless every answer token is reachable in the evidence; this is the strictest single field in the strict preset and is what makes it a precision tool rather than a recall-balanced tightening.",
+      "statement": "require_all_answer_tokens_in_evidence=True (turned on only by the strict preset) drops an exact citation unless every answer token appears in the Smith-Waterman slice token_start..token_end as a multiset (order-free; a trusted aligner already reporting full matches skips the rescan); in the Python builder the candidate then falls through to retrieval-support admission, while the Rust builders return a support entry directly subject to their hard-coded 0.3 embedding gate. Focused tests pin rejection on numeric substitution, negation substitution, and abbreviation splitting.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L695-L710",
-          "version": "repo-lines-v1:sha256:2b1b9cb2e16522cd0800803f2a7ca5255e1232ff4745eba2171eeb2ce8640a8e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyNzkwODMxM2MwN2M0MDg0NjkyN2EzMTQ3MjQ5NDFiNWUxNWQ5NTY1NjU3NzdhMzMzMDcwNTNiMzgzMzIxN2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMzc1YmI1Y2VkNzhkZmNlOTg5NWM1MTA5OTU4YTcxMjJhYTFiMTFiM2IyMzE0OTNjYmYyZDljNzdmMGFjMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0YThjZjg5NjMxMzY4OTNmYjA4NmNlM2U3YjJjZDZlNzExMTQ2ODJiMmI3ZTYzMjc0NzkzZTc3OGI5YjRlMjQifQ"
+          "resource": "repo://rust_core/src/citation_fast.rs#L185-L212",
+          "version": "repo-lines-v1:sha256:29371ace65ec26295fcc1a8b9f0b1df2a8526af370de8030c1edc519266cf281:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmOTJkNTcwNjBjZTFmNmQwOWQzMTliZTUzYjNjOWNlMTIwMDNiY2U0N2NlMTA0M2VmZGFkM2MwZGFkYjRkZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OGI0MDA2ODUxYzMwNDE4MWU2MjNmMDc3NWVlZjNkMWFiODk4MDc0MTg1Mzc3ZDhjOWViOTA4OWUzZTg0OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3NDRkMjYzYTU0MmRjMDAxMDYzNTgxOGJiNWJmY2YwYzM5NDEzNzE0YWIwY2QxNDY1Njk0MmEzNGJkZTAwNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmNzFhN2NiNmQwOTFjOWY0YTJiMGYzZTgzOGEyYWNiYmRmMGI0ZGY0ZjA1MGFlZTg4M2ZiNDEzOGU0MjhkYWEifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L71-L71",
-          "version": "repo-lines-v1:sha256:1dbc000d8cfdf1454716926a7a9dc8fd5721b672f8ae07cad60bb5e8861823a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRiYzAwMGQ4Y2ZkZjE0NTQ3MTY5MjZhN2E5ZGM4ZmQ1NzIxYjY3MmY4YWUwN2NhZDYwYmI1ZTg4NjE4MjNhMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRiYzAwMGQ4Y2ZkZjE0NTQ3MTY5MjZhN2E5ZGM4ZmQ1NzIxYjY3MmY4YWUwN2NhZDYwYmI1ZTg4NjE4MjNhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDZmNzE1NmU4ZDQ3MThmN2U0NzdmM2NiMTRlMGU5NDFiNjZiMmZkNDRiZDU0NzQwZDE5NjVmNGJlMDA4YzBjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTlhZTViODNjNjMxZGY2ODc3NDkzMjhhNDQwMzBhMTU5NTAzMzMyOTIzOTU1NzczYjk1MGJjNWZhY2QyOGM2OCJ9"
+          "resource": "repo://src/cite_right/citations.py#L751-L820",
+          "version": "repo-lines-v1:sha256:6570cbdbaad156364e8a1e0d7c084b4f5fadbedeffab005e4dccc7963d24bb8f:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NjliM2IwMjI3NGUyMzUwZmFiNGYwODI4NWZmZTJiYzEyYjNlNzAxYjFjYzJmNmUxNDJkMTEzZjAyNjNhMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyODE5MzAwMDg0MWFjOTI0ZGUzNzkxNzJiOGM2ODkyYWRmM2I3MWEwNzg2NzE4ZGNkZjAzNGRiZDkyZWRkZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMWRjMDdiMjM4NjY4ODJiYmNjMjRkZWFlYjE0MjcxMjIzYzI3MzMzZTA5ZmRhMDdlNGFlYTMwMzdmZDI1OWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L175-L202",
+          "version": "repo-lines-v1:sha256:5dd88ad90c17e6c1a9e1f8e4d1d7c417c0a74556969f8be466123111b778ea03:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzM1N2ZjYWI3ODE4MzBmYzU0MGJjNGVjZjA3ZWU0MTFlOGJmNmRkNTJhYjEzYzVkOGQ1YjdmMWRhODcxYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiM2U3Yzg2ZTQ3ZTgyMjllOTU1NDBiZTg3YTI3ZmVhZTYxZTZkM2Y3MzQzY2VlNWEzZGJjMjgzYTNjZjdjZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0YmE3ZWFkNmM5M2U4NTc5MjA2Yzc0YTkzODE1ZGIwZDU2ZDBmYzNhN2FiMzAxM2UyYWM1YzY0NGEyMDU2ZmYifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L66-L98",
+          "version": "repo-lines-v1:sha256:6bd1a74cc16bc529003cd9d0c45d0eee18f87159f78bac390df15b7b0d555a63:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNTI0ZjQ3NGEwOTVlZWU3NjdkMGUyNWUxNWZkMDUwMzUxN2U0M2M4MGIwYzgyMzZmZTEwMTFiMTc3YjNhODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MDQ1MzM0NWQwMTQxZTY3NWZjY2VkZjI5ZTljNTc5NGI5ZGEwMzVkZDg5ODYxOWY3NzhhZmVmNGQ2ZDY0ZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZGMxMjM1MTg0MWM4YWIwMGZiNjAwZWU5M2EwMmExMmQxM2Y2MjcyMjEwYTMyM2RmYmNjZWQxNDdkYzEyZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyYmUwYjBkNThhZWRlOTkyOTNjMWY0YTgxM2Q4ZjcwNmNiNWY2Yjg0M2NmNjE1NmQxYjFiOTA5MjIyODY3MTQifQ"
+        },
+        {
+          "resource": "repo://tests/test_citations_retrieval_support.py#L140-L210",
+          "version": "repo-lines-v1:sha256:9118a053a284e002b914f46a55de7de8b9916593693afdb7c584c16e2f148f87:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyOWVjMTkyZjFmMDViOGYwYzM5ZGI4MzlmZTlhNmIyMzQwY2RmNGUyN2E4NmVhOWNlMDM1YTk4NTkyZmEyYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkNDU2MDE5YzI3MTMyYTQyNWY0ZmVjYjhmOTY2MGMyMzYzZDE2YWI5ZDE0ZDJjZDM0YzQ5MTJhNGZkMGExNGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVmY2ExNGZlYzBjNGZkYWJiMDcxOGEwNzc1OTk4OGI4YTA2NjJkZDFlYmE2ZWE3ODk1MmM1OGJjZjgyMWZlMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7f8a108cd184155b703793a69a24cce",
+      "statement": "min_embedding_similarity does not gate candidate expansion: embedding candidates are the top max_candidates_embedding passages by cosine score with no threshold filter at selection time, after which merged ranking caps the pool by max_candidates_total. The three candidate caps therefore act at selection/merging time for every preset (lexical cap feeds the index query or top lexical candidates, embedding cap is the top-k k, total cap truncates the merged ranking), which is the mechanism fast() uses to align fewer candidates per span.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1270-L1325",
+          "version": "repo-lines-v1:sha256:6ff7bbe71b004e1997ee8c1e5295e428655fa1a653b721c86c938aa97a225fca:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTA1ZDkwZWViYmRhMmRhYmU0NTUxZmFkYjhmMTVhYzE4OWRlNjQ1ZDQ2OWVlYTY0OWQ3OTQwYzc5ZWI3ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NjYzZjIxZjVjOTNiNTU3MTZjOGYwODhlYmU3OTQyNzYxMTlhZmVmODhmZjQ1NjhkZjk5MTc3NjkzNmFiOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MWQwNjhkYmQwOWZkNDM2NzQxOWJkYjM3ZWMwNTNlMjFhNjhjODQ5NDA0NzNmNGE5NTdkMmIwZGI0NmE0YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNTg2ZmYxNDM3ZjgyMGEzOTI2NzBjZjc2YzU5YmFiMjhiNjhjOWMwMGRkY2M5ZGI0NDViNTc5YWIyODk5OTYifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L1431-L1470",
+          "version": "repo-lines-v1:sha256:7b65ae443ebbe4c2a4108ddc82fa2b1ae2de83f014bfee11627c7d244faec4ac:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YTIwNTgyYjRlZmEyMDI0NTllNzRmYzk5ZTM0OWY2MjAyZTIzZjgwMDg2Y2E3Y2M1ZWM4OWRhZDkxNGY2ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxMmE4NmE1MjZiYWI0N2Y0MTRiZDMxNTE1OWIyZmRjODNkOWEyZjdmOWY3MGRmNDMzNTNhYjEwNzhkYzgxODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiZjc1MjkwZWYxZmM5OTM2Yzk3ZGVjMzc0ZmIzOGI5ZGEzYWQxMWVkZjNiMzYxMGJhNzNkNzM2ODEyMzIyOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjOTI3NmNjNTZiY2ZlOGU3NWQwNjk3ZDY3YWMyODIxYThlZDg1ZjhmZWM5Y2I1YmJlMjZhMDU2YjNiMDkzMzgifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L204-L230",
+          "version": "repo-lines-v1:sha256:131cf7fef0e3ca6906702fea9a617bedfa8c12f9735e284dbed371372b790dea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYTAzMmNjNGQ4NTU2MDVlY2VhMGQxYTFiNTk1OWZiZjY5YTAwY2VlZWNiNDllMDc2MDlmNjRhZDllMjQ3YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjY2Q0YTg3N2RhZjEzOTQ1N2IwYTY0MGJjY2RhNjkzMzk2MmY5MjMwYmEzZWU1NzJhMmFjMjU1NDdkNjgyY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkM2E1NjEzY2E3MWMwZDdlMTEwNTA2YzQzOGQ3ZmVmZmE3Y2FkNWU2ODViNjc4ZjUxYWFhNGMzY2ZhYTE0NjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c934fa1f8c174c3789fbec216ccf4917",
+      "statement": "When the best-ranked citation classifies as supported, every secondary citation must also classify as supported to remain a Citation; secondaries that fail demote to retrieval_support (subject to max_retrieval_support). When the best citation is only partial, secondaries are not demoted this way and the list is simply limited by top_k and max_citations_per_source, so raising top_k does not guarantee that many supported citations.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1616-L1650",
+          "version": "repo-lines-v1:sha256:55a324832c6920fa03e200f97e178ee68a2cd96e400f6ea8ae3cd563e6b57bd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMGYyNDE4NjRkZWI0NTE1ZWUyMWY5NDA1YmE0YzhhNzg5NDM1MTYzNGM5NzM5NTliZjNjYjEwYzVkYzA2NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkMmQ1MmMyYjZiZDYyNmNkNmIwNzdiYzI1NDA3MjUzN2UxMWQwMzM0MTAzNzc3NmViMWU3OTYxMTg0NTk1NzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmM2JiZGM3NWQxYmY3OTU2YzMzNzIzYWQzOTkyNTMxZDZlYTc2NzA4YTBlNzgxYzAyZTA3YjFjMTdiYzFiNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMjdmYjhiMTliNDQzNzQ2YjI1NTJjZmE2ZjUwY2JmYzQ3NmM4MDg1YWE4ZGJmNmE4ZWFhMTU5ZmU0OTYxNjAifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L96-L140",
+          "version": "repo-lines-v1:sha256:5d0de003ec78e5ea911ffd040773a491bfddd9dac3e22442b14e308ff306b7e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkOGY4ODFhYjNiZGE4ODEyNjBkMTg2N2MzY2IyZTNjOWVmMTY2OWI0OGQ4Y2VkNDRiMWI5NzQwN2FiNWI4M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYTU0ODBiYzBiYWE3ODI4MzlhZDk4OTZlNGFlYWQxZDYyNzMwYjlkMTBiNTkwMjBmMTQwN2M5MDRmMmRjMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ZjdlN2E1MDIxMTg2NmYxZDc3ZWM3MWEyYWFhMWNjMzA1NmIyYzI3MTgxY2E5ODlkMmQxNWQxZGNiNzk3YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyODUzMWQ3MTU2MDVmOWY2YWNhZmUwMDg4MDcyYzJmOTI2MTY3YzI2ZTgzMTNmODQxYjdmNTAzZGQ2MDcxZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c31679e96574b37b75d37a292f9bbf1",
+      "statement": "No preset touches report_possible_source or term_aliases; both stay at their balanced defaults (False and ()) in balanced(), strict(), permissive(), and fast(), so diagnostics and alias-driven full-content-coverage requirements must be enabled explicitly via model_copy or constructor arguments.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L175-L273",
+          "version": "repo-lines-v1:sha256:28c3a09add7ed19d2bda372fd0efc9d970159fb2f5bca4ada874c0e17f4010b8:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzM1N2ZjYWI3ODE4MzBmYzU0MGJjNGVjZjA3ZWU0MTFlOGJmNmRkNTJhYjEzYzVkOGQ1YjdmMWRhODcxYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NTM5NTkxOGUwMTVjOWJiYjZjNzQ0ZTYwNjM3YzcxMDI5YTVlY2I3OTg1NDIzYzZmZmY4MjgzMzU2NTc5MjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiM2U3Yzg2ZTQ3ZTgyMjllOTU1NDBiZTg3YTI3ZmVhZTYxZTZkM2Y3MzQzY2VlNWEzZGJjMjgzYTNjZjdjZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L66-L110",
+          "version": "repo-lines-v1:sha256:b31f3b0572efce7606c98afa6ca35ff1bdc184c0fac0b84de828c7a742c7d684:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNTI0ZjQ3NGEwOTVlZWU3NjdkMGUyNWUxNWZkMDUwMzUxN2U0M2M4MGIwYzgyMzZmZTEwMTFiMTc3YjNhODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NzJhZWZhOWVmZmIyMTlkMTAwOTAzOGI4NDE4MDk2OGMwNDhkMjYwMGY5ZTdhODQ2MzNjZjZmYjkzZDgxZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5ZGMxMjM1MTg0MWM4YWIwMGZiNjAwZWU5M2EwMmExMmQxM2Y2MjcyMjEwYTMyM2RmYmNjZWQxNDdkYzEyZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2Yjg4MmU4MTgyMWY3YmQwZWFlNzUyM2FlMTEwYjA3YWUzY2JkZTc4NjhhNDY5YjZhN2FiOWY0MmM5MjhmZGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8a1596e0e2e41c6a9e6bd9223d3a8a3",
+      "statement": "PreparedCitationCorpus stores the CitationConfig it was prepared with and aligns using that stored config, so reusable-corpus callers must pass the intended preset to from_sources(config=...) at prepare time rather than expecting per-call overrides.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L104-L185",
+          "version": "repo-lines-v1:sha256:99a84fdd97af03d1543097ee676dd146a1442bd8640c721e9618e7d5f1a9ef57:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwN2NjNWE2NWQzMzA4ZTIxYjM2ZmVmZDI3MjdlODkyZmMyNzE3OTFmMzI2NzlhMTAyNThjODg5NzY5ZTc0MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZDgwMjIzYzFmMmQ4M2UxNTFlNmRhMWY3N2U4N2QyZGRmNTAyZmNjZjEzYTRlZjMzNWIwZDZkZTAwZDk4MWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjZWU5Y2Q0OTAzYjRhYjAzNDc5MTExMWE5MDhjZDA2NzM1MzkwNmVlZWJlMWMwMGQxYTM5ZDMzMDQyZTEyNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MDdjZTA0M2Y4Y2JmMjU3ZmJmYjNmNzU3ZTI3MTY5ZTM5MzBlOTYyODNkYjBjYzM4N2MzOWZhYjE4YjgzYWEifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T00:56:58.843Z"
   }
 }

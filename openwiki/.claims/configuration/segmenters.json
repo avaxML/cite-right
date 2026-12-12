@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:9cfda742a3be288882dc83f7ccfc05f995a10024cecc1f5a24397f8d8ba5abc6",
+  "pageVersion": "sha256:a89d82587f11f122516b7991b39d4b3df177e012746eacbf516bfd71f356c907",
   "claims": [
     {
       "id": "claim_911927ae79a84c20bc5a9f69895d7642",
       "statement": "SimpleSegmenter and SimpleAnswerSegmenter are the default segmenters; they live in `src/cite_right/text/segmenter_simple.py` and `src/cite_right/text/answer_segmenter.py` and have no extra dependencies.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L126-L190",
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L129-L193",
           "version": "repo-lines-v1:sha256:8d2c530df4ff885b3461ca48d574ae56bbd77f733a5f5968df48af05ab689192:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmQ3YzAwZTMwY2RkNTg3MjA0MWE3NTEwYWY3MDJiMTIzZWJkYTFjMjQ2NGU0YTRlYjlmOWZiZjY2NjRlZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3Nzg2NTgzZGMwMWNiN2U2OWJjMDVjNmEzMjZjY2VkY2VhMjMzNzc2MWI0MzBiZTY2Y2VlYzQwZTgyNDc3MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiOWVjNjIzMGJhMjc4NWIxMmQ4YzJjZDE4ZWI2OTM5MzY2Y2JmNGNjMjJmMjA2N2NlZDk2MTgzYzAxZjJjYzQifQ"
         },
         {
@@ -91,7 +91,7 @@
           "version": "repo-lines-v1:sha256:7e485f696d5aafbd50748264efc678cea8821390c68009d7ca1056fee3acd756:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkyMThkYzRjZTk3MWNiZTNkMzhkNzc0MzBlNjM5OTE4ODg0ZGQ3N2Q3MTg0YzdiOTNkZmRjMmU5OTg2OTFiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE3YzAwYjJmYTk1ODZiMmRiNjRlNWFjZmMyMmE2ZTk2MWU0MTM3ZDRmMGI3M2EwMzlkYjcyNWUwNzhiMGRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFlNTA5YTkxOTM4YWMyYmVjYWQ2ZTYzYjkyMDBmYjIwM2Y3MmJjZGQzYWEzMjE4YmU0YzU2YWY3ZDZmODUxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg0Yjg2YjYyMTI4YjZiYmQ0YTUyZDRkMzg2NjNhNmY3OTc1YzAwM2Y3YWZlNTc3MTAwNDc1OWY1OWVhYmZkNCJ9"
         },
         {
-          "resource": "repo://src/cite_right/__init__.py#L62-L65",
+          "resource": "repo://src/cite_right/__init__.py#L63-L66",
           "version": "repo-lines-v1:sha256:451a1a638c9a4c488a3c0346cb12c29826f3b6ad47716d873fca39e5af8ba861:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJkNTdmMWZjYmQ5NzE5Yzg0Zjk3YjgyZjUwODYxYTI5YWZkYzIwNmRlMDMzNmMzMDIyNjA1YTg4NjFiMWI3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY5OTlhNzM4YThkMDQzN2M1NmVmMGZkMGJhOGFiODEyMmIyMjA5ZWRlYzYzMmZjMWNkN2E3YmE1MDEwZDk1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTg1YTMyYWEzYjdiMTZhNDI0MjgzZTNhMTA2YWI3Yjg2MzgyMTdmMGE4ZGRiOGM3MGExZTBjNTQyYzU3ZjM0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEyNWQ5NmQ5ZmU0MmVjZmY4MTBlZmFhMzI0YzkxZTI3ZTAyMjAzMDJjYjAxM2ZmNDc4YWUxOGM1YWE1YWQ1YiJ9"
         },
         {
@@ -101,25 +101,11 @@
       ]
     },
     {
-      "id": "claim_039f44f4ef8c485d80f9750af3eaa61a",
-      "statement": "A custom segmenter (or a non-default built-in segmenter) takes the lexical fallback path: PreparedCitationCorpus.from_sources leaves inverted_index=None and rust_corpus=None, and _select_candidates uses the lexical prefilter over Candidate.token_set and IDF plus optional embedding extras. Smith-Waterman still localizes char_start and char_end.",
-      "evidence": [
-        {
-          "resource": "repo://src/cite_right/citations.py#L1180-L1232",
-          "version": "repo-lines-v1:sha256:e18b9435c09451ad7703bcd6bb8063ffcc95e181a0304c3020ac77b65daa476b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTA1ZDkwZWViYmRhMmRhYmU0NTUxZmFkYjhmMTVhYzE4OWRlNjQ1ZDQ2OWVlYTY0OWQ3OTQwYzc5ZWI3ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NjYzZjIxZjVjOTNiNTU3MTZjOGYwODhlYmU3OTQyNzYxMTlhZmVmODhmZjQ1NjhkZjk5MTc3NjkzNmFiOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MWQwNjhkYmQwOWZkNDM2NzQxOWJkYjM3ZWMwNTNlMjFhNjhjODQ5NDA0NzNmNGE5NTdkMmIwZGI0NmE0YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNTg2ZmYxNDM3ZjgyMGEzOTI2NzBjZjc2YzU5YmFiMjhiNjhjOWMwMGRkY2M5ZGI0NDViNTc5YWIyODk5OTYifQ"
-        },
-        {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L126-L190",
-          "version": "repo-lines-v1:sha256:8d2c530df4ff885b3461ca48d574ae56bbd77f733a5f5968df48af05ab689192:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmQ3YzAwZTMwY2RkNTg3MjA0MWE3NTEwYWY3MDJiMTIzZWJkYTFjMjQ2NGU0YTRlYjlmOWZiZjY2NjRlZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3Nzg2NTgzZGMwMWNiN2U2OWJjMDVjNmEzMjZjY2VkY2VhMjMzNzc2MWI0MzBiZTY2Y2VlYzQwZTgyNDc3MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiOWVjNjIzMGJhMjc4NWIxMmQ4YzJjZDE4ZWI2OTM5MzY2Y2JmNGNjMjJmMjA2N2NlZDk2MTgzYzAxZjJjYzQifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_2f5f738509d9414582f14b926363c276",
       "statement": "Segmenter output feeds generate_passages in src/cite_right/text/passage.py; a Passage is a window of window_size_sentences consecutive segments sliding by window_stride_sentences segments (both default 1, so each sentence is its own window).",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L62-L62",
+          "resource": "repo://src/cite_right/core/citation_config.py#L73-L73",
           "version": "repo-lines-v1:sha256:8fe747e510d3cccd6fef7b426372cee7fefc7c211f9bd97ba3a98b3d2bcdcdd5:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZlNzQ3ZTUxMGQzY2NjZDZmZWY3YjQyNjM3MmNlZTdmZWZjN2MyMTFmOWJkOTdiYTNhOThiM2QyYmNkY2RkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZlNzQ3ZTUxMGQzY2NjZDZmZWY3YjQyNjM3MmNlZTdmZWZjN2MyMTFmOWJkOTdiYTNhOThiM2QyYmNkY2RkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU5NjIxNDVkNDMwNGUzYWNkMzBkZWRhMDk2YTQwM2I4ZTg3MTA3N2ZhMDQwNzJkZmE5ZTBjNjQxNThkYWQ4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZhZDE3MmJjMWM3NzMwMGRhZTQzNDY5ZjY1NmRjZTE2YjQzZTJjZTVlMjQzNzRiMzg5YWRiMWVkNjQwNTU0MiJ9"
         },
         {
@@ -137,14 +123,222 @@
           "version": "repo-lines-v1:sha256:08fd005dc3217af7a9bd644f7baf861d7c3e6526786a65215e6934c196eea7c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMzA2OWQzZjMyN2IwY2ZkMWQwODcyNzRlYzI3NTY1ODU0ZDg1MmIzMjI1NTNkMzkwMmM4OWY1M2YwMDBlZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjBkODVkZTRlZDdhYjgwMjFiNGE4ZGQ0ZmExNWVjNTE5MjVjZGZjY2RlMTgwNTg5NWE0YzhhM2MzYmE0OGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlMTAyYTE5YmE2NTQwZmFhMjNhMTQ4NTZkYmM0MTMyZTQ5MjFkYjA4OWM1NjA5NThjZGQ2ZDlkYTAwZjkyODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYzYyNWY5MWRmYjhlNGMzZDFlYjFjN2NjNDU3NWNjOGE1NWJhOGE2N2E4ZmM1MjA1MjYwYTBiZDgyYTgyYjIifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/results.py#L48-L190",
+          "resource": "repo://src/cite_right/core/results.py#L56-L198",
           "version": "repo-lines-v1:sha256:d12e79a1c07374bed88e3e79aa0957420777956320542f0f456a2c08e95c97f3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIyZDJlOWE1NDM3ZGFiZTczNjFjNGM4YmQ1OWU1MWQ2Mzk3MmRlNzMwZDdiY2M0NTM1YmY1NTc0NWI3ZjMwNmQ3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxZTRhYmJmMTdiNDk3ODYzMzM4NmI1OTExMGQwOTBlYTk1YTc2NDljZWFiZGQyYzUzNDAyYmUyMzdkNjFhMzYwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0YjUzMGVkZTRmM2U4ODJkNmU4NWU5ZTZhNzdiYmEyOTU5OTk5NzFlNjU5OTRlNGUwNDFiYzAwM2IxNTc4ZDJmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmNGIzYzE0ZmJjOGVlNDJiYWY2ZWYxNzI1MDEwNWVlMWEyOWZmZDJjMzA0ODIxYjVkMTBiNzNmOWI3MjRhZjg2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f5194744ed1444a828c432e29e0e3c4",
+      "statement": "SimpleSegmenter and SimpleAnswerSegmenter are the default source and answer segmenters; they are not re-exported from the cite_right top level (top-level segmenter exports are PySBDSegmenter, SpacyAnswerSegmenter, SpacySegmenter) and are imported from cite_right.text.segmenter_simple and cite_right.text.answer_segmenter, with no extra dependencies.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/__init__.py#L61-L65",
+          "version": "repo-lines-v1:sha256:5a45615abea5f4f88660621c65e124fc09daddb41ecf145ab570dd08d3b4da95:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FkMjg2MjNjY2E2ZWE3ZTdhZDIzODA2YzhiNGIwZDM1MDNmNTI1NmFlNzcyZTI5MTBjM2ViZjVhMDBmMzU4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQyZmI5MTkwNzdkNzM2NDVmNDI4NDRmZmZjZGYyNmM3ZGNkZmMzYzI5ZDE5MmNhZWUwOTFiMjc5MWIwYWYwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMxMmE1ZWI4ZmYzMDg4YTA0OTQ4ZDJkYzg5YzdjYjRjOGE2YWFiNzczMWE1NGNhMGJjN2RiMWNmNWEwNTJlZSJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L141-L151",
+          "version": "repo-lines-v1:sha256:6697c2783c4dae962486cdcde72b12985cdc3625e4888caf5cadc8445aa785a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTUxNDE5N2Y1OTU5NzYwOTZjZTMxZGY5MWVhNzY5YjM3MTQ1NjI5MTczYmNkZjA5ZmI3NDE4MGIwOWUxYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZmUzYzA4NzM5Zjc1YWUyMGU3YzhmZDhmMTgyOWJkODM0ZmQxZGQxNjMxZjc5M2Y4MTBiZjk2Y2EzMTQ4YmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MDc1ZDM3OTUwMWJiZmVmN2Q5NDc1ZTk0Y2I2YTg3ZDE0ZDdhMTFjNzMyMWQyZGEyZmE2ZGFkZmM3MjIxMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1OGZkZTUzY2ZjMTUyZWFjZWViNzEzNWUwMzMzNzExZGFhMGZiNzAzMmFmMzE5YmI1N2UxYzZlYzI4NmE4YmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e81c83c14f96466fb33341128440c491",
+      "statement": "SimpleSegmenter is a rule-based splitter that cuts on '.', '?' or '!' followed by whitespace or end-of-text (consuming a run of trailing .!? as one boundary), on ';', and on '\\n' when split_on_newlines=True; it protects a small abbreviation list plus all-single-letter initial patterns, so decimals and URL dots do not split; it needs no model and trims segments to non-whitespace with re-slicable offsets.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/text/segmenter_simple.py#L12-L74",
+          "version": "repo-lines-v1:sha256:896499380d2938cbcfb03aa98315d8eadc433a32c6f8601dc482001667171009:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzMGM5Y2ViNjQyYWYyODQ4ZmVkNDQ2NjEwNWNjYzhkNzQxNzNhZWM4NTQ1NjNkNDcyNDU5NGIwYTgzOTdmYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiODA5MDVlNjQxZjg1MGNhNTgzZDM1MmY2NThiZmVlZjRjOWI4ZGUyNTA2MzI3NzdlOTdiYmVhZWMxYzUwMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2MWY0ODBmODBiZmQzZWFlNWZiOGMwYjU3NGNhZDFkMGJhNzA0OWEwOGRiYzdlYzBhYjk4MDRkZDNlNDhhMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_88158257ee504895a64769f7ca94b668",
+      "statement": "SimpleAnswerSegmenter splits the answer into paragraphs on two-or-more consecutive line breaks (regex \\n[ \\t]*\\n+), then runs SimpleSegmenter(split_on_newlines=False) per paragraph and emits AnswerSpan objects with kind=\"sentence\", paragraph_index, and a global sentence_index counted across paragraphs.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/text/answer_segmenter.py#L11-L92",
+          "version": "repo-lines-v1:sha256:e7ea6d0794224c3e650704fa2413f8a28aa410ab32d57c5eb465cd8f22fd25af:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YTRiOGQzMWU4ZTJlNzMxZGNhYThiYTcxYmFkYTVmNjMzOTcwM2RhZmM5MWYzZmRlMGNjM2U5Y2VlM2MyZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZjA4ZDczNmE5ZjJjYmFiYmRhM2RjYjQ1ZDRmOTVjOGY0Y2RhNzI1M2Y3MzZiNjIyMTFkYmU1ODE0ZWIzZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlYmNmNWJkZDI3MDYzMzE0NThiMzVkZjRmOTgxMmQzMmJjZjQ4MmJlYTcxYTU4N2M5YzAyZDRiMjg2MTc5MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiOGUzZDQ0NzQzMmVkNmVkYjNlZDM0NWFkZjA4YjQ1Mzg0ZTEzMmNiN2Q3M2QxZWJhYWQzZTRiMDkyODg3MzEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5432f9eaaad4af4a8255fe55ef1d18a",
+      "statement": "SpacySegmenter and SpacyAnswerSegmenter wrap a spaCy model (default en_core_web_sm) loaded in the constructor (so one instance should be reused), require the spacy extra plus the downloadable model, and raise RuntimeError if spaCy or the named model is not installed; SpacySegmenter and SpacyAnswerSegmenter are top-level cite_right exports.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L14-L21",
+          "version": "repo-lines-v1:sha256:7e485f696d5aafbd50748264efc678cea8821390c68009d7ca1056fee3acd756:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkyMThkYzRjZTk3MWNiZTNkMzhkNzc0MzBlNjM5OTE4ODg0ZGQ3N2Q3MTg0YzdiOTNkZmRjMmU5OTg2OTFiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWE3YzAwYjJmYTk1ODZiMmRiNjRlNWFjZmMyMmE2ZTk2MWU0MTM3ZDRmMGI3M2EwMzlkYjcyNWUwNzhiMGRhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFlNTA5YTkxOTM4YWMyYmVjYWQ2ZTYzYjkyMDBmYjIwM2Y3MmJjZGQzYWEzMjE4YmU0YzU2YWY3ZDZmODUxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg0Yjg2YjYyMTI4YjZiYmQ0YTUyZDRkMzg2NjNhNmY3OTc1YzAwM2Y3YWZlNTc3MTAwNDc1OWY1OWVhYmZkNCJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/__init__.py#L61-L65",
+          "version": "repo-lines-v1:sha256:5a45615abea5f4f88660621c65e124fc09daddb41ecf145ab570dd08d3b4da95:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2FkMjg2MjNjY2E2ZWE3ZTdhZDIzODA2YzhiNGIwZDM1MDNmNTI1NmFlNzcyZTI5MTBjM2ViZjVhMDBmMzU4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQyZmI5MTkwNzdkNzM2NDVmNDI4NDRmZmZjZGYyNmM3ZGNkZmMzYzI5ZDE5MmNhZWUwOTFiMjc5MWIwYWYwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMxMmE1ZWI4ZmYzMDg4YTA0OTQ4ZDJkYzg5YzdjYjRjOGE2YWFiNzczMWE1NGNhMGJjN2RiMWNmNWEwNTJlZSJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/text/answer_segmenter_spacy.py#L20-L52",
+          "version": "repo-lines-v1:sha256:ed5171071e93d30dca7f6d956bc8c5b600a7c116c354cf387cb1ac28e01aa59c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwN2UzYjMzNTZjODUwZmU1M2MwY2RhOGVjZWQ3Mjc3NjQwN2FjMjg3YjYyMDA4YjBiZjJmZDA5NDcwNTdkZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2MzU5MDQ2MGMyYjdjYzk0MGI5OWY1ODE2ZWU5OTRkMTQyZmE0ZDg4NWY1ZWYxODZkZjU2ZjgzYThlZDZhMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2MDU5ZTEwOWI5MjJlNzE1YTk2YzZmYjZhZGIyZjFjOTBkY2YwZTUwMGRjMTBhYTA0YmJkM2UwZDhhMGE2YzAifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/text/segmenter_spacy.py#L10-L39",
+          "version": "repo-lines-v1:sha256:aff62f1302497ab716fd698d5ff401484a73e2800833cf2c20e54dbf9877e36b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2MDE1YTI0MDEyMTA2NGM4M2QyYTQwZWYxNDM5ODBhZGIxNWYwNDlmNTZjN2VmMDFhODNiYmU4NDZhMDc5NmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMzcwMjU3YzllZDdlYTIxODI2Y2U4YWU1MjU0OWQxODVlZGE3Y2U1ZTJjMzdkMGM3YjJiMGNjZTUxYjY1ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkMzg4NGJlMDllODU2Y2ViZjQzYTcxNDAzNTk0NDg0ZDEzMGNjZDRhNTY5NTIyNzJiZmJmZWY5NDQ1MTBiYTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYjk5YWFmOWQ4MThkYzE4Y2FkZjU3NWEwMzg1NTM2YTc0MmNiYzUwZjVjNTUyOTg1OWEyZjA5ZmE0YjdkZTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_31e5d48bfe5a44ea8ed7d02e5057cbee",
+      "statement": "SpacySegmenter has no clause flag (constructor takes only model) and always clause-splits: _split_sentence cuts at and/or/but cc-tokens whose head is a VERB, AUX or ADJ and that sit strictly inside the sentence, dropping the conjunction token, so lists like \"Apples, oranges, and pears are tasty.\" stay as one segment while \"Apple revenue is up and stocks are down.\" becomes two segments.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/text/segmenter_spacy.py#L41-L47",
+          "version": "repo-lines-v1:sha256:b4e82cc63f987e1f3d9b0788cd54f3685e52c6be858488ec9566bcd8d0cf52a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMzNjRjYTA2NzAxNGU2MTcyMGJjZWRiZjVkNWRmNjJmZmRhYThlMTkxZTA4YzY3ZGE1MmJiYWVkY2VkM2ExOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODJjZTc4MDQ5NTYwNzBmNjk4NjBiY2UyNzM4NDEwNDg5Y2MyMzhlNDczNzRlYTFmYzIxZGVhZmFjOGZmYmQxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGYwYTFhNjgzMzkzMzNhODIyMzRlMjZiNTEyM2FjM2M5ZmY3NzI5N2Q5Njk0MDhiMzAzNTRiODQ1ZGVhODllOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDkyMzJkZDNkZDBkZDcyOTk5NWJlMGZlY2IyYjhiMDlmYTUzZWM2ZDJhZmIwYmRlMmNiYWU1YWUyODUxZmUyMiJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/text/segmenter_spacy.py#L53-L115",
+          "version": "repo-lines-v1:sha256:93b32867a489745bdf508fe3ca68557f91a2057c556ff8fc5f6ca76bf5e8ca6d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzUwMjEyY2ZhOWM1Nzc1YTM3MzUzMmY2MDhlODk0NGU3YzNlOTczZjQ3N2EyN2QyOWI3NDA2ODgzMzUzZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YmM0NzExZWNjYTA0NTBhZmM4MzI3NzlhODg2NzZhN2M2OTYwZmEzZGE1YWY0MTBlZTAyZDFlMDE1MTU5MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwYzhmYWE1NmU2YzhhYjA3M2YzMjg0YWYyNGYwZGFkYTk5NGY4ZWI1MWU1MDdhZmZlYWQ1OTMzMjczMjE1MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzMDQ5ZThhNmYyMzhmNzNiNDBiZDg0MjFhNmM2YTM5OTUyYTVlNWE2NjJhYmVlOGVjMjlkN2MwMjg4NTJmZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_546015bf40d947739614de0abe287e39",
+      "statement": "SpacyAnswerSegmenter takes split_clauses=False by default and emits one kind=\"sentence\" AnswerSpan per spaCy sentence; with split_clauses=True it emits every _split_sentence piece with kind=\"clause\" (including unsplit single-piece sentences), incrementing a single span counter used for sentence_index, so sentence_index counts clauses too.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/text/answer_segmenter_spacy.py#L20-L28",
+          "version": "repo-lines-v1:sha256:660e427cb2c3d6253c52dc9144c529556525b404803405f8f4203676c9e31854:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNzE1MjU3MmVlODRmMTA5MDZjNzRiOWYyYTkyNDM0ZGRhYjBlM2M0MjgxM2IwNGU1OTdlZmNlYzk1MWIyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxNGFiM2ZlMTBiOGY3NzM1MGJlYTRhNTVkNzNjMGRjM2M0ZjBmNjIxZTQ0NzQyYmJlNjc0M2M1YjhjNWYzZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTYzNTkwNDYwYzJiN2NjOTQwYjk5ZjU4MTZlZTk5NGQxNDJmYTRkODg1ZjVlZjE4NmRmNTZmODNhOGVkNmExMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzcxMjVmOGI2ZjNkZDcwMjlkNGExYjczNjAzYTkwMGQ1ZDk1NTJkNThmOTI5OTBiMzNhNGNiNDU3MGNhODk5MSJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/text/answer_segmenter_spacy.py#L54-L111",
+          "version": "repo-lines-v1:sha256:588db98386714967023c2c05d6277299eb3832f69705cbda1703674a31c769ac:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZTZmM2ZjZjg2MTU1ZTYzMjgxODY1NGM3OGE3YzVhNzk5YWI5MmE1ZDM0NWFmZThjMmJiMzZjZGEwZWE0OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlOTczNTQyYzMxMWE1NTRmNjQ0ZDZmNmM5ZWJkNzdiNjFlYWJjYmQzODE1OGVhMDcxNmNjMDQxOWI3ZGFjYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3MzhiYjk4YWEzY2RhMGQ3NDc3YTI3ZjZiOWE0OTg2NWQ3ODFkZjBiMjRhYTU5NWM5NjE2YWRjMDBkNWJjZjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYzRkOTQyZTY5NDZmNmYxYjdiOTk2ODU5YzdmYWQ0MGQ0YTIyZTIxMWQ4MGFlMmU1MTg4YzhlYTQwZmE5MDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_66029543bd9b4f508b7e2cfdb1e8e235",
+      "statement": "PySBDSegmenter is a source-side-only Segmenter (returns Segment, not AnswerSpan; no answer-side counterpart), requires the pysbd extra (RuntimeError if missing, top-level export), accepts language (default \"en\") and clean (default False preserves original offsets; clean=True pre-normalizes and un-relocatable sentences are silently dropped), and caches via a shared lru_cache(maxsize=2000) keyed on (text, language, clean).",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/__init__.py#L61-L66",
+          "version": "repo-lines-v1:sha256:64c7c2e8156b2af0d27b3d5ff9b0973e3a38cbb3747f4257f7e3e6baabd4590c:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY5OTlhNzM4YThkMDQzN2M1NmVmMGZkMGJhOGFiODEyMmIyMjA5ZWRlYzYzMmZjMWNkN2E3YmE1MDEwZDk1OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQyZmI5MTkwNzdkNzM2NDVmNDI4NDRmZmZjZGYyNmM3ZGNkZmMzYzI5ZDE5MmNhZWUwOTFiMjc5MWIwYWYwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDEyNWQ5NmQ5ZmU0MmVjZmY4MTBlZmFhMzI0YzkxZTI3ZTAyMjAzMDJjYjAxM2ZmNDc4YWUxOGM1YWE1YWQ1YiJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/text/segmenter_pysbd.py#L58-L111",
+          "version": "repo-lines-v1:sha256:a143c91168ccdebced79b84201be9632c6e0af675e51c26640e3ae93796eb76e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDQyOTUxNDVlNDYwOGRkY2YxYTZmMjk5ZDQ4MDlmMzg0YWZkZDNlMWQ5NWZhMGRhZjllZmQ2OTYxNmJjMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNWNmZTgyYTNkM2Q2MTdjNDAxMTMxM2NmOTZjZTQ4ZmNkYjlmNWExMDZkM2Q3YjY4MTYzZWJhMDg5NWMwMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c7a4ced7d2a44628a70c5035d5f25b8",
+      "statement": "On the Python prepare path (forced by any non-SimpleSegmenter source segmenter, custom tokenizer, use_rust=False, missing Rust extension, or a failed Rust prepare), from_sources leaves inverted_index=None and rust_corpus=None, builds candidates with populated token_ids/token_spans/token_set, and _select_candidates uses the lexical prefilter over Candidate.token_set with IDF weights plus optional embedding extras; the aligner still runs on selected candidates and localizes char_start/char_end, so the prepare path changes candidate building/selection, not evidence localization.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1208-L1267",
+          "version": "repo-lines-v1:sha256:3f080d6f27308b53c40ce761470525fb922549b7fb3e1b05ffd9ed3921716c5a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmYjc0ZDNmYzc3MmI2NmViYWQ3YjBkNjVhYjlkN2MzZWYzOGYyMDkzYzIzYzAyOGIwOWVhMzdiODZkZDE2YTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNTVhZWRlZjZmNzc3ODIyMDFjMjc3ZmIwYjNmNTgwZTFiODAwNDMwMDc1ZmExODQwOWI4ODc0Y2I0OTA4NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwMTA1YmFhZmQ4ZDBjOWJjODU0ZjAxYmE4MzQ1NDllOWY1YTk4ZWU5YzRhN2E0ZjA5M2E0MzI4Y2Y1YTEwNTgifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L1269-L1337",
+          "version": "repo-lines-v1:sha256:08e1088e23b91f3b9d163d9a69e3a46ba8a6d846dc015af94bf430b98bad9e53:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiNWM4MjYzMmZjODJkNGIyYzM0MGY0MjU1OGJhM2RmYTMxYzc2NTVkZjZmY2MxNjhiNGZkY2U1N2ZhYzYwNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwZjBlY2IwYTk3NWUxZWViNmQ3ZmQwZWQzZjk0OTc5N2FhNzllYWNkZjY4MDU4MjM3MDMyYmY0ZDgyOGE3MGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1NzI4NjM4ZTcyODNkYWYyYzYxMTM1ZTZlNGM0ZmEwOTg5MjA4MjQ0ZmIwMjcyNDA4NWMwODI1M2U5ODFlYjYifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L675-L735",
+          "version": "repo-lines-v1:sha256:c63b6d3b99cff5168c798313b7911babf6333175f462be152036582c25b5e270:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZTc3ZjgyOWJiZjYzYjljMmRmNDAwNzBjOTg5OTliY2E1OGRiODQ4MTA2ZTdkNWVhZDUyNGFmMGYwZWQxY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZmMyM2E4OWVlMjZmZWE1ZDQ3ZDMzYTVjN2Y3YjJjOWM5ZDNjOTRlMDM1MmJiMWI0YzQ0MWQ1NWU0ZDY3MzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NmQwZGYwY2I0ZThjNjIwYTQyOTA4NTlkOWYxYjMwMGM1Y2NiNDIxMTBmNTU5MTc5NjE2OTg5MmY0YTMwZmMifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L126-L190",
+          "version": "repo-lines-v1:sha256:772b4df7ef9b85e994de81924c2e672a4b43016ba50a9de1ae58fd6f9c7c7a2f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNzFhMjZlYzNhNzVlY2E5MjZlYzcyMTE2NTFlNWM5MTFhMGMxNjI4ZGRiMTQ2OGZhN2MxYmI2M2EzODM2NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYzhiMjM5NjM5NmE1N2Y1MGNlMWJiYjVjMmM1NmRkNDU2YzRmZDA0ZmM1ZmMxYzJjNzRmNzVhOTgwZjE3NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YmRlZmRjNjQ5NmY0NmJlYTE0Zjg0NTIyMzFjNjY2MGFmNjk5YmIwYzc2NzdjMTQ1ZGNhMTYxNDY3YmRlZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZDg3NGViZGU0YTQ0NmYwNzA5Mjg3YjhlMzU5Mzc1ZDRiNjVlMDQwMjUyZTZmMzE2MThkZTYyZGI1MTI5MDkifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L195-L220",
+          "version": "repo-lines-v1:sha256:fc694b42d704922f89f8af54d37045b54d851f23821ea4c77ef9ee3de924b9e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZWNiMGViMWJiYzhlOGU3NjhhOWUyOTk4OTJmMDhhYTY1NDhlNDExMzNlMGM2MWZhNDlhNTIxMTUzZjRjNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5MmNkZGRiMDAzMjNkMzIzNzcwNDYxZjg3OGRiY2EyNzJiYmZlZDc3ZGUxNjg3Mjk5YTIxMzNlOTIyZWQ2YjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1ca3357822a425c939c040e2ecdeaed",
+      "statement": "Segmenter output feeds generate_passages (passage.py, mirrored in Rust); a Passage is a window of window_size_sentences consecutive segments sliding by window_stride_sentences segments, both default 1, and the knobs count segments at whatever granularity the segmenter emits.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L62-L62",
+          "version": "repo-lines-v1:sha256:a6a7152572ee84f10906c74b9f2a92434ddab0e3c42813b04e597efcec951b26:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNzE1MjU3MmVlODRmMTA5MDZjNzRiOWYyYTkyNDM0ZGRhYjBlM2M0MjgxM2IwNGU1OTdlZmNlYzk1MWIyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNzE1MjU3MmVlODRmMTA5MDZjNzRiOWYyYTkyNDM0ZGRhYjBlM2M0MjgxM2IwNGU1OTdlZmNlYzk1MWIyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDg3YWQyZDhhYzhhNmFlNWZmOTJkNzhmZTlhN2I5MTJhNTE0YTMxN2U3MzRhZjZkOTk3ZjUwMDRmODY0YTc0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjlkYzEyMzUxODQxYzhhYjAwZmI2MDBlZTkzYTAyYTEyZDEzZjYyNzIyMTBhMzIzZGZiY2NlZDE0N2RjMTJkMCJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/text/passage.py#L36-L97",
+          "version": "repo-lines-v1:sha256:bd9b9b9b3f9fe84df290521822fa8d0b5003bfa02ea225ca02392d1bbd6b51ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMDI1MjI5YjNjYTk1M2YxOTU5ODkyMzc4NTEzMTI1ZDU1MGZkYzQ2NDlkNjBhOGQ3MDBlYWQ4NTc2MzI5ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMTAzNDU5MzdiYzY4ZmRkYTZkNWY5YWU3Njg1MjVlNDY0NzFlZmZlZTViNDlhZmY1YTVjOGQxMTg5YzA4ZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b056837bd7b4a25a12ec7be2a985f24",
+      "statement": "Segmenter and AnswerSegmenter are runtime_checkable Protocols in core/interfaces.py returning Segment (text, absolute 0-based half-open doc_char_start/doc_char_end) and AnswerSpan (text, char_start/char_end, kind sentence|clause|paragraph, paragraph_index, sentence_index) respectively; runtime_checkable verifies only that a segment method exists.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/interfaces.py#L34-L79",
+          "version": "repo-lines-v1:sha256:08fd005dc3217af7a9bd644f7baf861d7c3e6526786a65215e6934c196eea7c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMzA2OWQzZjMyN2IwY2ZkMWQwODcyNzRlYzI3NTY1ODU0ZDg1MmIzMjI1NTNkMzkwMmM4OWY1M2YwMDBlZGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MjBkODVkZTRlZDdhYjgwMjFiNGE4ZGQ0ZmExNWVjNTE5MjVjZGZjY2RlMTgwNTg5NWE0YzhhM2MzYmE0OGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlMTAyYTE5YmE2NTQwZmFhMjNhMTQ4NTZkYmM0MTMyZTQ5MjFkYjA4OWM1NjA5NThjZGQ2ZDlkYTAwZjkyODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQzYzYyNWY5MWRmYjhlNGMzZDFlYjFjN2NjNDU3NWNjOGE1NWJhOGE2N2E4ZmM1MjA1MjYwYTBiZDgyYTgyYjIifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py#L48-L190",
+          "version": "repo-lines-v1:sha256:86c3935b31bb42187fdb21623a930089a889d35e37f64b6991cc12df9337b962:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiZDRjNWJkNWM2ZGY2NWRhMTc0ZmNmZjQzNjI3YTEzNDQ4Y2UxNjIyYTEwMzhiNDFjMWRjNzhiMDJlNjFmNTMwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MDhjMzBhYzRiYWM0NDU3ZDdmYzhhMDNjODQyZGEwYzNlNzQxNDljMTg0ZjJlMmQxMWZhZjlmZGVkM2ZjZjc2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjNDgyNWI3NTI4NjRjOGE1YTY3ZTc3Y2Y4OWJkMmEzYTUwNjIzZGMzOTAxNDExMWYzYmIwZWNkZGU5ZDNiYzE0In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc46eca20f784e51a7adb3a72f71a5f8",
+      "statement": "The answer segmenter never gates the Rust prepare path: from_sources has no answer_segmenter parameter and align_citations forwards answer_segmenter only to PreparedCitationCorpus.align, while source_segmenter is forwarded to from_sources; so SpacyAnswerSegmenter(split_clauses=True) with default sources keeps Rust prepare, whereas any non-SimpleSegmenter source segmenter forces Python preparation.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L149-L193",
+          "version": "repo-lines-v1:sha256:6311858b918b2b8dafc5a7fefa0c53f988a584ae65bf03f8f097c5bc947982bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmOTM5ZWYxNzE2N2RkNTVkOWJiOTE3MmVkZGFjMWYyMzAwZGM3ZTZkMTBkOWIzODUwNTgyN2IzNTI2MTFlNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1Y2U0MGU2ZWRmYTAwM2Y5ODZkOWIxYzZjNGVjNjU0ZmRmM2M2YWM4NzJhNzQ4MDE1MTAzMmJhM2M4YTU0ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0YjZhNjA5OTkzMGM4ODk1ZmJlZDBlZGNlMjFjNDBhMzM5MmZjYjhhYTY2NTkxYTFlZGNjNDU2YjE4OWNiYzAifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L126-L190",
+          "version": "repo-lines-v1:sha256:772b4df7ef9b85e994de81924c2e672a4b43016ba50a9de1ae58fd6f9c7c7a2f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNzFhMjZlYzNhNzVlY2E5MjZlYzcyMTE2NTFlNWM5MTFhMGMxNjI4ZGRiMTQ2OGZhN2MxYmI2M2EzODM2NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYzhiMjM5NjM5NmE1N2Y1MGNlMWJiYjVjMmM1NmRkNDU2YzRmZDA0ZmM1ZmMxYzJjNzRmNzVhOTgwZjE3NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YmRlZmRjNjQ5NmY0NmJlYTE0Zjg0NTIyMzFjNjY2MGFmNjk5YmIwYzc2NzdjMTQ1ZGNhMTYxNDY3YmRlZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZDg3NGViZGU0YTQ0NmYwNzA5Mjg3YjhlMzU5Mzc1ZDRiNjVlMDQwMjUyZTZmMzE2MThkZTYyZGI1MTI5MDkifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L306-L325",
+          "version": "repo-lines-v1:sha256:75a1bccd8659cc89e79f3883d8dbd54dacf166058d899aa2a9fc64728b81d8a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZmQ5YzFmY2IxZjNjMjQ4YjVmM2I0YjFmNzAxZjk2MmZhMDVmZjcwMGIyNWIyNWExY2M4NGM2MTIyZjllMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2Mjc5ODFjZTA0YWFkZjZlYTAzMmE0ZDc1OTljYmU4YThmNmM3NGVhOGU0MmM4YjU2NWFjNTQ5ZmMxYTYyOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5NGQ1OGM0YjdlN2M3YzNmNTgxNGUyMzg1ZDk0ZGU0MTQxMGYzMTgxZjVmYTNlODIxYzMyOWY3ZjRlNTE3YjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee539d0a73374b258b28d1bbc4f108bf",
+      "statement": "The Rust prepare gate is isinstance(source_segmenter, SimpleSegmenter) (plus SimpleTokenizer, use_rust=True and RUST_PREPARE_AVAILABLE), and _from_sources_rust never calls that instance: it passes only texts, window knobs and tokenizer normalization flags to rust_tokenize_and_prepare, which segments with its own prepare::simple_segment. Therefore split_on_newlines=False is silently ignored for sources on the Rust path, a SimpleSegmenter subclass override has no effect on sources there, and the Rust segmenter diverges from Python (cuts only on .!? followed by whitespace/end, never on ';' or '\\n', and its uppercase-initial abbreviation guard lets 'Dr.'/'Mr.' split). Use from_sources(use_rust=False) and corpus.align for exact Python boundaries, since align_citations does not expose use_rust.",
+      "evidence": [
+        {
+          "resource": "repo://rust_core/src/prepare.rs#L269-L330",
+          "version": "repo-lines-v1:sha256:e43c1c58d43c53cbaa4dce950e7dd5d7cf13b5079d8973e06c76b8b33becea46:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYWM0Njk3ZGQ0OGUxODgxN2JlMWZjNGU3ODIxZmIyYjRkMWY5MTVhZjE5OGYxMTE1MzAzNTAxYzI4NWUxNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJlODVjYTBhMGE0MGUwOTdjZGRmZDJkNzhhZGMyNjIxMGNjNzc1ZWE1MjNiMDM0MDFmNTIxMjA5ZGE3OWM1NmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA0NTdkNGI4OWZhNzJiOGU3YjA0ZTY0ZTRkYzk3NTg4ZDVlY2UxY2JmMjI2MjEwMjAyNjIxODE0NmMyMzkyZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2YzRiYjZhNmNjZjA0NjRmYmMyNDMzZTc1YzlkZmM4MjI1NzFiMDk5Mjk5OGNmYTNiNDQxZDhiZGU5MWI2Y2IifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L141-L220",
+          "version": "repo-lines-v1:sha256:1a0236b0535e76e06a0246549e94080819d8112e2328ce7dfa1ddb76a7ccd200:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzOTUxNDE5N2Y1OTU5NzYwOTZjZTMxZGY5MWVhNzY5YjM3MTQ1NjI5MTczYmNkZjA5ZmI3NDE4MGIwOWUxYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MDc1ZDM3OTUwMWJiZmVmN2Q5NDc1ZTk0Y2I2YTg3ZDE0ZDdhMTFjNzMyMWQyZGEyZmE2ZGFkZmM3MjIxMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5MmNkZGRiMDAzMjNkMzIzNzcwNDYxZjg3OGRiY2EyNzJiYmZlZDc3ZGUxNjg3Mjk5YTIxMzNlOTIyZWQ2YjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f1e955703774907bdb42e2dba6e2094",
+      "statement": "On the Rust prepare path the Python-side Candidates are lightweight shells with empty token_ids/token_spans/token_set fetched on demand from rust_corpus, IDF and vocab are copied back from Rust, and inverted_index is also None because the index lives inside rust_corpus; the standalone inverted_index branch in _select_candidates is only reachable with a manually constructed corpus.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L195-L295",
+          "version": "repo-lines-v1:sha256:ae2522a0938e0fca5f5bc449e0aa02004b248f85d5be4913ec2d900bfb0680b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MjBiNDUzZjVlMGM5MmQ1ZjZjMjUxYTVlYTE5NjBkNzJmM2JkMDc5NTZhZTg1N2RhMjBlMzFhODhjNTU5NjlmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkZGYzOTcwZDU2MWQ4MjVhODRhYzJkMmEyYzE4NzFmZjhmNmY3NzVlNTE0YWU1MjBhZDFhNGYyZWVjOGUwY2RmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2MGVjYjBlYjFiYmM4ZThlNzY4YTllMjk5ODkyZjA4YWE2NTQ4ZTQxMTMzZTBjNjFmYTQ5YTUyMTE1M2Y0YzUxIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlMWQ4NzRlYmRlNGE0NDZmMDcwOTI4N2I4ZTM1OTM3NWQ0YjY1ZTA0MDI1MmU2ZjMxNjE4ZGU2MmRiNTEyOTA5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_94150d925b374da88b694dd089910bf4",
+      "statement": "A custom segmenter must return absolute, half-open, ordered, non-overlapping spans whose text re-slices from the input (text[doc_char_start:doc_char_end] == seg.text; answer[char_start:char_end] == span.text) because passage windows span first-start to last-end and token slicing and Citation char_start/char_end rebasing rely on that invariant; a custom source segmenter takes the Python prepare path unless it subclasses SimpleSegmenter, in which case its override is ignored under Rust prepare.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L169-L190",
+          "version": "repo-lines-v1:sha256:6548e352f81e13730702fd65cf8cdbad3a0a802dd2d3a3ad36d685b99eebd6ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExMjUxYmY5OGU0MWE4NTc1ZDI0YzAzYzk3MjdiMDgyMjVmYTU1ZWVjZDE3MWE4YTIyNjAyMjcyMzgwMzY0MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYzhiMjM5NjM5NmE1N2Y1MGNlMWJiYjVjMmM1NmRkNDU2YzRmZDA0ZmM1ZmMxYzJjNzRmNzVhOTgwZjE3NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjliYjk1ZjhhYzQ4ZjAyYjgzZTA3MzAzYzU3MTU5ZDljNDEyMzQ1MzdiOWY5ZmQ5ZTgxNjNjYWFkYjc0OTVkNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZDg3NGViZGU0YTQ0NmYwNzA5Mjg3YjhlMzU5Mzc1ZDRiNjVlMDQwMjUyZTZmMzE2MThkZTYyZGI1MTI5MDkifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L460-L530",
+          "version": "repo-lines-v1:sha256:e8363773894d5ab4f2155df24b560059493d8642be5a7c8b6c389eec9538ba93:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlOWI0OTA3ZjFjMDczYzRjNDEwOTRkYjU2MWI2MTIwYWNmMzIxOTkzY2Q4NTQ0OTFjNDAxMGE0ZTYyMGNkZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmIwYTQ2MjBlZDhjNDY4NGZlZjVhY2FjNjY2NDViZjk1OTkyOGVjMzdlMDM3Njc3NzJlOGIwMzNlZmYwZjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwMzI2OGQ5MDJjYzcxNjA1NjM0Y2Y5MmViYjdmZTU4YmI2OWY0YTljYWFmNDRhMGRjMzRlNjlkYWY1MWRiOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3YTVhMmJjOTQ5NGY2ODIxOTE5NzQ1YTU1MzAwNjU0MDYyMDM3YTAxMDk2YWJmYTc3OWJlYTMyOWMzM2UyYzIifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T00:56:58.843Z"
   }
 }

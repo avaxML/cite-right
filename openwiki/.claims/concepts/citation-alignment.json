@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b0c83c3fc37f5b64563b9f8b009935ae3a4759589472dad1e8709ea102232d6b",
+  "pageVersion": "sha256:51d9944cf95b3b21f2cd3ceffad485cb7bbdbd2add77cac0f5fe2b22fc81ab23",
   "claims": [
     {
       "id": "claim_ddf43ef3c5aa4a32963e431d9aff1eb5",
-      "statement": "The `sources` argument to `align_citations` accepts three forms that are normalized into the same internal candidate list: plain `str`, `SourceDocument`, and `SourceChunk`. Mixing them in one call is allowed.",
+      "statement": "The `sources` argument to `align_citations` accepts three forms that are normalized into the same internal candidate list: plain `str`, `SourceDocument`, and `SourceChunk`. Mixing them in one call is allowed. A bare `str` is treated as a full document whose `source_id` is its decimal list position (`\"0\"`, `\"1\"`, ...) and whose `source_index` is that same position.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L439-L473",
+          "version": "repo-lines-v1:sha256:7a2031ae2e56f321960503357719da031f645dce63ea1f3cacc05a73d3d49aa3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZjQ1MThlNDFhN2FmODVjZTBlN2FiMTE4YjgyYjczMDUzY2ZjYWVlZjdmMDZiZmY0ZmQ5ZmU2OWFkNzdiYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3YTY1MmQ5MDk1YTEzYzNhMTQxMTE5MzExODhhYzk5OGE3Yjc1ZmE2M2Y2MTQ3YmNjNGYyMTMxYTU2NDNmZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZDA1MDVkYTVkOGJhNDczMWY2MTYxZjQ4ZGM5ZjlkMTczNTBiNTY3Mjk1ZjFiYTU3NTk0YzZkOGIwNzE1OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyY2RmNTUzN2JkZjJhOWU2NGEwNWE5Y2NkYzgwYTRmY2YzYTJkN2RkODIxMjE3MmVkNzRmZjdjMjY0Y2RhODgifQ"
         }
       ]
     },
@@ -18,7 +18,7 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/core/results.py",
-          "version": "repo-file-v1:sha256:0878d978ab02bc6de9e42153e1eb78a7b907166460550d5ca0563289b106bb2d"
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
         }
       ]
     },
@@ -28,45 +28,53 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/core/results.py",
-          "version": "repo-file-v1:sha256:0878d978ab02bc6de9e42153e1eb78a7b907166460550d5ca0563289b106bb2d"
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
         }
       ]
     },
     {
       "id": "claim_8874fb77ab064c889f7a6c1dfe881f9f",
-      "statement": "Each `SpanCitations` returned by `align_citations` has exactly four fields: `answer_span` (an `AnswerSpan` with text and `char_start`/`char_end` in the answer), `citations` (a list of `Citation` ranked best first, may be empty), `retrieval_support` (a list of `RetrievalSupport`), and `status` (one of `\"supported\"`, `\"partial\"`, `\"unsupported\"`).",
+      "statement": "By default each `SpanCitations` returned by `align_citations` has four fields: `answer_span` (an `AnswerSpan` with text and `char_start`/`char_end` in the answer), `citations` (a list of `Citation` ranked best first, may be empty), `retrieval_support` (a list of `RetrievalSupport`), and `status` (one of `\"supported\"`, `\"partial\"`, `\"unsupported\"`). With `CitationConfig(report_possible_source=True)`, three optional diagnostics are populated instead of `None`: `status_reason` (`\"supported\"`/`\"below_coverage\"`/`\"contradiction\"`/`\"no_candidate\"`), `contradiction_checks` (names of checks that fired against the best citation's passage), and `possible_source` (a `PossibleSourceMatch` hint for non-supported spans); they are omitted from serialization when `None`.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/results.py",
-          "version": "repo-file-v1:sha256:0878d978ab02bc6de9e42153e1eb78a7b907166460550d5ca0563289b106bb2d"
+          "resource": "repo://src/cite_right/core/citation_config.py#L95-L95",
+          "version": "repo-lines-v1:sha256:96fb5aa111cff681693e0d6c1c4adf5daf1acd40746de18ff6c2fc400dcc813e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZmYjVhYTExMWNmZjY4MTY5M2UwZDZjMWM0YWRmNWRhZjFhY2Q0MDc0NmRlMThmZjZjMmZjNDAwZGNjODEzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZmYjVhYTExMWNmZjY4MTY5M2UwZDZjMWM0YWRmNWRhZjFhY2Q0MDc0NmRlMThmZjZjMmZjNDAwZGNjODEzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA2ZTJjZDA2NzdiOGQxMzUxMjU0NDFiYzNlY2M0NWI0OGJjNTY0OWJiNTNjMjMwZmJiNjI1YTg5ZjgyYjE5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE5ZWJiZTA5NTQ3ZWFhNzAxOGNjMTRjZjdkYzVhYzI0MjQ3OGM4MjU4ZmJiYmVjOTE5MTIxNDFlMzY1NzY0YiJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py#L332-L398",
+          "version": "repo-lines-v1:sha256:9707645ba8e41169e1f86efb76915e0efc49be9004ca348e2df1199b266abce0:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNWVkMGRiNzQyMTg3YTNjZDhlOGQ0NThhZjZiMzAyYmUzOWYzY2E5NzFjZmNiNmQ2NmE4Y2NkZjgwZGYxZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYWIwOTBiY2QxNjIwZmE2MmVhZWUxNTdhNzRmY2E2MzVhYTI5ZTEyY2JmZmQ2MThiNTc5MmQ4N2JjMDNhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMWFkYWFhM2FiY2EwMzQ4YTY0ZDNjNmI1MDdmODRjZGNkYWEyNWE0OWEyYWM3OGEyMDJmY2IxZDNiMGFkZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L52-L99",
+          "version": "repo-lines-v1:sha256:0cd41931b12e5f7d322230c34d925e280634e7619c58eb5c9a16142e2f71c36c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZmZiNzFkNGYyZmJlZjI4ZTU5MTE0YzA2ODM4MDZlZTFmYTczMTFiYjIwZjMxN2U5MjJkYjcxZTMwYTQ2YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMTFlYjE2ZDM4YmFkMDhhYzA3MmY5ZWRkNWRhMGIzNDlkZDljMjMxMzM3NTdhMzdmZTViZmFiYjg1NzA0ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjMDk1NDY4NDc2MjMwNjI0MmE1M2E5YmJmZmRmNGNjOGEwMWY1Yzk0ZGU3ZWFmYjUwNGZhNWYxMTMzMzlhZjYifQ"
         }
       ]
     },
     {
       "id": "claim_444addd8381347f0bbe039b3b9df9ba9",
-      "statement": "Status is driven by the best exact `Citation`'s `answer_coverage` and the cheap contradiction check, not by embedding similarity. A high embedding score that never localizes is a `RetrievalSupport`, not a `Citation`, and does not flip the status.",
+      "statement": "Status is driven by the best (top-ranked) exact `Citation`'s `answer_coverage` — plus `content_coverage == 1.0` when `term_aliases` is enabled — and the contradiction checks run against that citation's full candidate passage, not by embedding similarity. A high embedding score that never localizes is a `RetrievalSupport`, not a `Citation`, and does not flip the status.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://src/cite_right/core/citation_config.py#L95-L95",
+          "version": "repo-lines-v1:sha256:96fb5aa111cff681693e0d6c1c4adf5daf1acd40746de18ff6c2fc400dcc813e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZmYjVhYTExMWNmZjY4MTY5M2UwZDZjMWM0YWRmNWRhZjFhY2Q0MDc0NmRlMThmZjZjMmZjNDAwZGNjODEzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZmYjVhYTExMWNmZjY4MTY5M2UwZDZjMWM0YWRmNWRhZjFhY2Q0MDc0NmRlMThmZjZjMmZjNDAwZGNjODEzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzA2ZTJjZDA2NzdiOGQxMzUxMjU0NDFiYzNlY2M0NWI0OGJjNTY0OWJiNTNjMjMwZmJiNjI1YTg5ZjgyYjE5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTE5ZWJiZTA5NTQ3ZWFhNzAxOGNjMTRjZjdkYzVhYzI0MjQ3OGM4MjU4ZmJiYmVjOTE5MTIxNDFlMzY1NzY0YiJ9"
         },
         {
-          "resource": "repo://src/cite_right/core/results.py",
-          "version": "repo-file-v1:sha256:0878d978ab02bc6de9e42153e1eb78a7b907166460550d5ca0563289b106bb2d"
+          "resource": "repo://src/cite_right/core/span_support.py#L101-L137",
+          "version": "repo-lines-v1:sha256:a94f5ab8cf61a8538946cfe40cae69dd66c0e0c792c17e97e4ae93ff5133aa50:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNmMzMDcyOGZiYTZlNTA3MjNiZTFkNDM2YmFkYjA3MzEwZGNkZTVlM2M4M2JmZTYyMTUxNTQ0MDQwZmMxMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNTJkZTNmNWEyM2QyNDhkMjcyMTE0MzU2YzM3ZmI1ZGY3ODZjZmQ3OWE0MzM5NWJiODFiMzk2M2EwODI4MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzOWQ0MzY5YzgwZjg5NTEzNDVkOGQxZjNmZGExNjk2Y2U0YjkzZjZmZGE1YmQyMGJmMWJiMmIwMDRhZWZjODEifQ"
         }
       ]
     },
     {
       "id": "claim_93f8f8f870f444079cd410ae0cae39a1",
-      "statement": "`\"supported\"` means the top citation's `answer_coverage >= supported_answer_coverage` (default 0.6) and contradiction did not fire. `\"partial\"` means citations exist but coverage is below the threshold, or contradiction fired. `\"unsupported\"` means no citation survived filtering. The literal is `\"partial\"`, never `\"partially_supported\"`. Contradiction downgrades to `\"partial\"`, not `\"unsupported\"`.",
+      "statement": "`\"supported\"` means the top citation's `answer_coverage >= supported_answer_coverage` (default 0.6), no contradiction check fired, and (with `term_aliases`) `content_coverage == 1.0`. `\"partial\"` means a citation exists but fails one or more support checks (below coverage threshold, contradiction fired, or incomplete content coverage). `\"unsupported\"` means no citation survived filtering. The literal is `\"partial\"`, never `\"partially_supported\"`. Contradiction downgrades to `\"partial\"`, not `\"unsupported\"`.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://src/cite_right/core/citation_config.py#L78-L95",
+          "version": "repo-lines-v1:sha256:9b0c75a0b1a57c2e0d5269c69f3ad2433212378d5dae41549cf3999b4726c2b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZGNmYTBkYzFjZWI4N2M0NGY2ZDE5OGQ3MjE3YjY2YmFhMzMxOWIxYWNlZmUwMzM2NzI5OTY5NzJlYzlkYTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZmI1YWExMTFjZmY2ODE2OTNlMGQ2YzFjNGFkZjVkYWYxYWNkNDA3NDZkZTE4ZmY2YzJmYzQwMGRjYzgxM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI2M2M2NzJkZTJlNDBjYjFlNzM1OGNlZDMzNDEyYmM2YmQ4NzYxYmVmMDAxMjJiZGRjY2E4NzM0NjBkZWExNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxOWViYmUwOTU0N2VhYTcwMThjYzE0Y2Y3ZGM1YWMyNDI0NzhjODI1OGZiYmJlYzkxOTEyMTQxZTM2NTc2NGIifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/citation_config.py",
-          "version": "repo-file-v1:sha256:85c8a0da601ce7345b778f16be6217717a9d4f503de80f7c89eff32cfb66afff"
+          "resource": "repo://src/cite_right/core/span_support.py#L101-L137",
+          "version": "repo-lines-v1:sha256:a94f5ab8cf61a8538946cfe40cae69dd66c0e0c792c17e97e4ae93ff5133aa50:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNmMzMDcyOGZiYTZlNTA3MjNiZTFkNDM2YmFkYjA3MzEwZGNkZTVlM2M4M2JmZTYyMTUxNTQ0MDQwZmMxMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzNTJkZTNmNWEyM2QyNDhkMjcyMTE0MzU2YzM3ZmI1ZGY3ODZjZmQ3OWE0MzM5NWJiODFiMzk2M2EwODI4MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzOWQ0MzY5YzgwZjg5NTEzNDVkOGQxZjNmZGExNjk2Y2U0YjkzZjZmZGE1YmQyMGJmMWJiMmIwMDRhZWZjODEifQ"
         }
       ]
     },
@@ -76,7 +84,7 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/core/results.py",
-          "version": "repo-file-v1:sha256:0878d978ab02bc6de9e42153e1eb78a7b907166460550d5ca0563289b106bb2d"
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
         }
       ]
     },
@@ -86,27 +94,35 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/core/results.py",
-          "version": "repo-file-v1:sha256:0878d978ab02bc6de9e42153e1eb78a7b907166460550d5ca0563289b106bb2d"
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
         }
       ]
     },
     {
       "id": "claim_2b0f45cc280144d5940b27e47096ee4d",
-      "statement": "On the default / Rust path, prepare builds an inverted index over source passage windows and rare-token intersect chooses which windows get Smith-Waterman. Smith-Waterman still localizes the citation; the index only chooses the windows. If the Rust extension is missing, or a custom tokenizer or segmenter is supplied, `PreparedCitationCorpus.from_sources` leaves `inverted_index=None` and `_select_candidates` falls back to lexical selection.",
+      "statement": "On the default / Rust path, prepare builds an inverted index inside the Rust prepared corpus (`rust_corpus`), and `_select_candidates` seeds candidates from a conjunctive index query (`rust_corpus.query_index`); Smith-Waterman still localizes the citation — the index only chooses the windows. `PreparedCitationCorpus.from_sources` never populates the legacy `inverted_index` field (it stays `None` on every path). If the Rust extension is missing, prepare fails, or a custom tokenizer/segmenter is supplied, `rust_corpus` is `None` and `_select_candidates` falls back to lexical selection (also when an index query seeds nothing).",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://src/cite_right/citations.py#L1270-L1332",
+          "version": "repo-lines-v1:sha256:30623b4ae20b423ed7b61327302675c3c93e78a9dd6337288ca9f28ccd7b7eb9:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTA1ZDkwZWViYmRhMmRhYmU0NTUxZmFkYjhmMTVhYzE4OWRlNjQ1ZDQ2OWVlYTY0OWQ3OTQwYzc5ZWI3ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYjRmY2VkZjkzNDhjNzkzYTBhMjlkOTFiYmQ2Njg1ZGNjM2ZlZGZkZGM4MzczNzQ1NmE4YWVlMWU2YWNiYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MWQwNjhkYmQwOWZkNDM2NzQxOWJkYjM3ZWMwNTNlMjFhNjhjODQ5NDA0NzNmNGE5NTdkMmIwZGI0NmE0YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyYzQ3MTNmMTY3MDQ3YWM3MmUwYjY0MWMxY2M3YTdiYTE1NGQ0YmU3NzIyNzM5OTllMjA3ZDIwOTVlODYyZjEifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L144-L196",
+          "version": "repo-lines-v1:sha256:4a8f427cdae9a00a97d9732b5ed32d5499250de7052e9ebf32798fabfa0ee0ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkODliNDVhYzk4NDk4ZGE1N2UwODY5MjA5OTg4M2EwMjg4YjBiMjc4MzU4ZTBmMTYwNmE4NjFiOTE4NzhkYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNjhmMTAyNWQ0NzNhYmJmNzFlNzEzMDY4MDAzMDFlMzc5MDQ5Y2JmOTZlYjQ0YzJhMGE4ZjNhMzdkMDkxYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1YWVkODIyZWQ2ZWEzZjE2MzdmNGNlMjRkYzcxZmVlZGExMGFmZTkwMWNmOTkzMTk2NjM4OTRmMGY3MWYwNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNWFiYWJhYmQ2ODliYzQwMzBlMzBiNWY1YmFhNTI3M2I5M2ZiZjlmNDM0ZDY5Mzc5NDBmZWVhYzUxMTMzMzAifQ"
         }
       ]
     },
     {
       "id": "claim_e4a0ebcdb6f6471a95d5b43dd74bdaf0",
-      "statement": "When an embedder is provided, `_add_embedding_candidates` can add non-index windows to the candidate set; those extras still need Smith-Waterman to produce a `Citation`. Rust prepare still runs with an embedder when `SimpleTokenizer` and `SimpleSegmenter` are in use, and the embedding index is built on the prepared candidates. `retrieval_support` is not a `Citation` and does not flip status.",
+      "statement": "When an embedder is provided, `_add_embedding_candidates` can add non-index windows to the candidate set; those extras still need Smith-Waterman to produce a `Citation`. Rust prepare still runs with an embedder when `SimpleTokenizer` and `SimpleSegmenter` are in use, and the embedding index is built on the prepared candidates. `retrieval_support` is not a `Citation` and does not flip status. Separately, when the primary citation classifies as `\"supported\"`, secondary citations that fail the individual support checks are demoted into `retrieval_support` instead of staying in `citations`.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://src/cite_right/citations.py#L1642-L1673",
+          "version": "repo-lines-v1:sha256:08b5b1a842b671015de635821d6a255bb627a38dc4affded0d85977138e7838a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYzJhZWQ0ODFjNDI1Y2FmYjIyYmE4MTY3Mjc3ZmJhNDE1ODU5NDk5OWI0ZGZhOTAzN2MyMTg0ZjQ0YjMwYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYwNGU3OTExOTY0ZmVjMjkwMjIxZTllNzcwYTM2MjE4NzYxZjZhZjQzNGJjMmUyYWNjNTY3MzJlZTQzODY1ZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5NjAzNmViYTY2MmI0MGUwNTBjNDI0YTJlZjIwNDRiNmQ1NTY0YzVlMmM0YzE3OTk1YmVlZTExYzFhZTA3MDgifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L275-L295",
+          "version": "repo-lines-v1:sha256:343f3e0ac27e01adfd4d9359c613dd06a9069aa36514992a31a0b85225132c6d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZjM5NzBkNTYxZDgyNWE4NGFjMmQyYTJjMTg3MWZmOGY2Zjc3NWU1MTRhZTUyMGFkMWE0ZjJlZWM4ZTBjZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNGFmY2YyZDMzZWE3NWIxZDk4OWRmOWI2NTljMDgxZmFhMTM1YzRjZGMwMDYwY2Q3NTI2YzMyNWNhNjY3MzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZDg3NGViZGU0YTQ0NmYwNzA5Mjg3YjhlMzU5Mzc1ZDRiNjVlMDQwMjUyZTZmMzE2MThkZTYyZGI1MTI5MDkifQ"
         }
       ]
     },
@@ -116,23 +132,101 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         }
       ]
     },
     {
       "id": "claim_e35e81d368dc4c5e8ac12a3b6d32ad2b",
-      "statement": "A custom tokenizer or segmenter disables the Rust inverted-index fast path: `from_sources` leaves `inverted_index=None` and candidate selection falls back to lexical prefilter, but Smith-Waterman still runs on whatever the fallback selects.",
+      "statement": "A custom tokenizer or segmenter takes the Python prepare path: `PreparedCitationCorpus.from_sources` leaves `rust_corpus=None` (and `inverted_index=None`, as on every path), so candidate selection falls back to the lexical prefilter, but Smith-Waterman still runs on whatever the fallback selects.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://src/cite_right/citations.py#L1318-L1332",
+          "version": "repo-lines-v1:sha256:be8d52db246eb5771a704c5e76b6e5fa6d3baca11867e6674d41db66d97a3fac:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYjRmMDU3NTQxYjA0ODIxYmY4OGIwZDU3YTYyNDFjMDE5OWE0MGNhNjljODQ0ZjFhM2NmOGQxZGM4YzFjZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYjRmY2VkZjkzNDhjNzkzYTBhMjlkOTFiYmQ2Njg1ZGNjM2ZlZGZkZGM4MzczNzQ1NmE4YWVlMWU2YWNiYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0NzQyMTNkZDkxMWNiZWE3NWFkNmNhODY0NWI1N2RlNDM1Nzc3NGRjN2JhZGFiZDAyZWFiZWZiZjliOWNmYWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyYzQ3MTNmMTY3MDQ3YWM3MmUwYjY0MWMxY2M3YTdiYTE1NGQ0YmU3NzIyNzM5OTllMjA3ZDIwOTVlODYyZjEifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L144-L196",
+          "version": "repo-lines-v1:sha256:4a8f427cdae9a00a97d9732b5ed32d5499250de7052e9ebf32798fabfa0ee0ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkODliNDVhYzk4NDk4ZGE1N2UwODY5MjA5OTg4M2EwMjg4YjBiMjc4MzU4ZTBmMTYwNmE4NjFiOTE4NzhkYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjNjhmMTAyNWQ0NzNhYmJmNzFlNzEzMDY4MDAzMDFlMzc5MDQ5Y2JmOTZlYjQ0YzJhMGE4ZjNhMzdkMDkxYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1YWVkODIyZWQ2ZWEzZjE2MzdmNGNlMjRkYzcxZmVlZGExMGFmZTkwMWNmOTkzMTk2NjM4OTRmMGY3MWYwNjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNWFiYWJhYmQ2ODliYzQwMzBlMzBiNWY1YmFhNTI3M2I5M2ZiZjlmNDM0ZDY5Mzc5NDBmZWVhYzUxMTMzMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_556a8cab0ad54c7a8396684fa372efa7",
+      "statement": "A `SourceChunk`'s optional `source_index` overrides its position in the input list as the `source_index` carried by derived citations; otherwise the list position is used.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L460-L473",
+          "version": "repo-lines-v1:sha256:b8933fddf600b7a79a7b6b8da64b47e49c18fdc0a75686a19a6b8f5b92eb0b54:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlOWI0OTA3ZjFjMDczYzRjNDEwOTRkYjU2MWI2MTIwYWNmMzIxOTkzY2Q4NTQ0OTFjNDAxMGE0ZTYyMGNkZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3YTY1MmQ5MDk1YTEzYzNhMTQxMTE5MzExODhhYzk5OGE3Yjc1ZmE2M2Y2MTQ3YmNjNGYyMTMxYTU2NDNmZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwMzI2OGQ5MDJjYzcxNjA1NjM0Y2Y5MmViYjdmZTU4YmI2OWY0YTljYWFmNDRhMGRjMzRlNjlkYWY1MWRiOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyY2RmNTUzN2JkZjJhOWU2NGEwNWE5Y2NkYzgwYTRmY2YzYTJkN2RkODIxMjE3MmVkNzRmZjdjMjY0Y2RhODgifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py#L159-L171",
+          "version": "repo-lines-v1:sha256:2c4f806815d8bd9fce60ba8560133cd28440a1ae2d8a0fc1d3aee31e3c799b6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYThiM2QzYzhhYmQ4OTllNTJiZTIwNzZiY2YwYjYyOTIyMjVmNWNlY2FhMDJiZTJhNGFhMDA2ZTgwMzRjNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNWViZmRlY2E4NTI0N2UyMDNiOTQzZjNlMjlkMDRmYTc1N2U5Y2EyMDQ2NDRmNDNiMDQ2NGM0NGQxYTA1Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5N2QwMjE5NTRmNGMyZTNhOTQzZjQzNzViMGY1ZGI0YmJlMGQwNjhmNTZhNTIxZjVkMjk5MmE3NGU5NGIwMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9333afc8fab498fbe4c65ec452a411e",
+      "statement": "`Citation.components` includes `content_coverage` — the fraction of the answer's content tokens matched in the full candidate passage (stopwords excluded, alias-remapped under `term_aliases`) — distinct from `answer_coverage`, the fraction matched by the localized alignment; `Citation.score` is a weighted sum over `normalized_alignment`, `answer_coverage`, `evidence_coverage`, `lexical_score`, and `embedding_score`.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L765-L775",
+          "version": "repo-lines-v1:sha256:ecb40be00f18a0300395b4be643bbf23bb0bf7855c0db7d2ad5b85f84616b953:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNGJjODk4OTk4MmJhNmRhYzEyNjM1NmJhNzU5NDVlZDY4NjA5Yzk1MGRiZmY5NGI2YmFlMGUwYTE3OTFkN2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3M2U2MzdjMGMxY2U1NGE3N2ExNGU3OTJkOWE5OWFiYTM4OTc1NmU2YmRjOTIwM2Q4ZmE4MmQ0ZDM0ODYwMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkODU1YmEwZTA4ZTdhMWM0OWFlN2IzNjExODE3MTNhMmMxNjExODY4MmVjMjRkOGIzN2VhNjZkYTk2OGVhMjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyN2U0OGRkYmZhY2U2MzA4YjIzNGQyZjJhMzAxMDQ2MTQ2MDliNTNhMmM5Mzc0Yzg1ZDYzNjdhMWQ2ODc5NWQifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L924-L955",
+          "version": "repo-lines-v1:sha256:687ab58aa2c108e8f8b0781ce630abdf7d1bd07c9090ab8352384efe60c8dd33:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YmM0NzExZWNjYTA0NTBhZmM4MzI3NzlhODg2NzZhN2M2OTYwZmEzZGE1YWY0MTBlZTAyZDFlMDE1MTU5MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYmRhNzFiMjQwOTI3NmRiZDExNzExZTUyNGFiODI1ZTVmYzdlNmE3Mzk2NjNhNjc1NmIyZmM3YjBhZDI4MmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxY2VkMmMwYmUyMGNmZjAxNDYwYWYzZTZmNDgyNGY1N2E2MWM5NWRmMDVkNmM5NWQ4MzM5ZjYxYTg4NDA4ZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBkYTQ3ODkzODczNzQxODgwMWIwMDZlNmEwZTJkYjM3OGU2MDgwMmMwMWEzZThhYTRlNjQ5YTQ0MTU3MWFkOTEifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L25-L33",
+          "version": "repo-lines-v1:sha256:8f1442a686a35cbe822cc285712bce199fd271989203ce34967113ae9afa979a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDllODg0YTI2MzUyMmUyODJhNDc2Mjg1Mzg5ZTE4OTA5NDFiMTk2MTFlNWFhZmM5NjgxNjBlODliYzQ5MGNhMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2EwNTE5MmUwNTg5MTQ4YTc4NmRhMDAwOTdkZThiMmY3NzU2MjhkZTVjZmFiOWM1ZDE4MGUyNzliNmQ2OWQxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGFiY2U2MjM2MjQzZGM1ZWJhMmYwYTliYzIwMjNjNjAwNTFmYzJlMGFlYzBiZGQ3YjlkZjViNGVkYzlmYjg4OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5326c03c7578488faf63be48365f2562",
+      "statement": "When `document_text` is supplied on a chunk, evidence strings are re-sliced from that full text by absolute offsets; otherwise evidence is recovered from chunk-local text by subtracting the chunk's base offset.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1462-L1468",
+          "version": "repo-lines-v1:sha256:d74c20438cf83d95da7a6224ffa3c36abbfb5ca28d3809c0e12d1bfbb45dd2a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQzM2QwZWE5ZWNmMmYzOWM5YTUwNDA3Mzk1ZWU0MTE3MmZlNjgyYzljODg1YTM1MDhmNzViZGVlMTUxZWZmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmY0NjNkNTU2OGVmNWQ0ODczOGQ2MTYxODc4MTg2YTAwNTJkOWJhNzU1ZGUxZGM0NDgyNTExNTgwOGNjMzA2NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGM4NmQ4NGJhY2Y5NzJjMDRlMjBlYjYwMGUyZGRjYjUxMjdmMGFkZTQ3YmQxMzc3MTQwMGMyY2YzZWUyODA3OSJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py#L159-L171",
+          "version": "repo-lines-v1:sha256:2c4f806815d8bd9fce60ba8560133cd28440a1ae2d8a0fc1d3aee31e3c799b6b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYThiM2QzYzhhYmQ4OTllNTJiZTIwNzZiY2YwYjYyOTIyMjVmNWNlY2FhMDJiZTJhNGFhMDA2ZTgwMzRjNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkNWViZmRlY2E4NTI0N2UyMDNiOTQzZjNlMjlkMDRmYTc1N2U5Y2EyMDQ2NDRmNDNiMDQ2NGM0NGQxYTA1Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5N2QwMjE5NTRmNGMyZTNhOTQzZjQzNzViMGY1ZGI0YmJlMGQwNjhmNTZhNTIxZjVkMjk5MmE3NGU5NGIwMDkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c32324b6b1df4bff9c74f658fb4fc77a",
+      "statement": "`possible_source` is computed only for non-`supported` spans and only when the top-ranked selected passage passes the content-anchor and retrieval-threshold checks in `span_support.py`; otherwise it stays `None`. It is a hint at the likely source passage and does not establish support.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L140-L175",
+          "version": "repo-lines-v1:sha256:fa9147f211670334b7269c59256e0c3c35a4e29424f21ed0840f7226783ba234:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxYTU0ODBiYzBiYWE3ODI4MzlhZDk4OTZlNGFlYWQxZDYyNzMwYjlkMTBiNTkwMjBmMTQwN2M5MDRmMmRjMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YjEzZDViYWNjNDc0MDRmNTc0NDhmZDFlYTFkZWQ2YmQ0YzkxNTQ0MmFmNjQzZDVkYTNmZTU2MDFmNjU0YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiNzE1OTU5NTZlNTdkZTNhNDA4ODA4ZmZmM2YzYzQ4ODVmZDk3M2U0YzFkNTU2YWI0ZWFlYzk3OWY1NTRiYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxZGZiZGMzNDM1ZGMyZmJhNjU2YjkxZGMyOGFmOWQzNTk3OWEzYjRjY2RlM2M2ZjYxYWIxNTkyMzYzMjg0Y2IifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L52-L99",
+          "version": "repo-lines-v1:sha256:0cd41931b12e5f7d322230c34d925e280634e7619c58eb5c9a16142e2f71c36c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZmZiNzFkNGYyZmJlZjI4ZTU5MTE0YzA2ODM4MDZlZTFmYTczMTFiYjIwZjMxN2U5MjJkYjcxZTMwYTQ2YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMTFlYjE2ZDM4YmFkMDhhYzA3MmY5ZWRkNWRhMGIzNDlkZDljMjMxMzM3NTdhMzdmZTViZmFiYjg1NzA0ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjMDk1NDY4NDc2MjMwNjI0MmE1M2E5YmJmZmRmNGNjOGEwMWY1Yzk0ZGU3ZWFmYjUwNGZhNWYxMTMzMzlhZjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc347debdf064b5396cd318ac244b430",
+      "statement": "`src/cite_right/integrations.py` adapts external sources into Cite-Right inputs: `from_dicts` (plain dictionaries), `from_langchain_documents`/`from_langchain_chunks`, and `from_llamaindex_nodes`/`from_llamaindex_chunks` produce `SourceDocument`/`SourceChunk` objects carrying over IDs, metadata, and chunk start/end offsets.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/integrations.py#L188-L232",
+          "version": "repo-lines-v1:sha256:bbbdec8841ebb50af183ae61c88eaed4d35b7c4c8dc8ba5e38facc2670a99408:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlNjY5MGRiNjc4MmVjM2I0MTVmOGUxZWI4ODJlZmE0YzViZGQ1MjA1ZjRiNGQ5NDJhNjYwMTNhMGJlNTcyNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxOWJkOGQxNDI5NDRhNDE5ZWRkM2UzYjUxZGFjZGI0NTlhNTI4MzI0NDRjOWRmMzU0ZmM0YTJiYTE3ZjRjNzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3ZmE4YTM0ZDhlYzExOGQyOGZjOGQxNGNmM2Q2NjM1OGViMWJiZTY3NWE2MTU3YzIxNmEyYzJjYjgwZjI5MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NjQ1Zjc2MmQyNzcyOGNmZmU3NzJjNGFkMWVhZDkxNWVhZjUwZmYzZTRiNmNkMTgxNDM5MmVjNDc3NmYyMWMifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/integrations.py#L340-L381",
+          "version": "repo-lines-v1:sha256:778dc155de056bed65d89fe5fcead50a358ddee1243d2067b8588c1432cf003c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiYjgxMDgwYjY4M2E4ZWVjMGI3MzJjMDg4OTk4NDYxM2RlNzhiMDZlOTBhMTY0N2U4YmYyNjIzMmZjOTZmMjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T00:56:58.843Z"
   }
 }

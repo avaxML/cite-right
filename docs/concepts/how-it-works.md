@@ -1,7 +1,7 @@
 
 # How It Works
 
-Cite-Right takes a generated answer plus a set of source documents and returns per-span citations with character-accurate offsets into the source. The pipeline lives in `src/cite_right/citations.py` and the prepared-corpus helpers in `src/cite_right/core/prepared_corpus.py`. The public entry point is `align_citations`, optionally accelerated by the `PreparedCitationCorpus` form. Span status is one of `"supported"`, `"partial"`, or `"unsupported"`.
+Cite-Right takes a generated answer plus a set of source documents and returns per-span citations with character-accurate offsets into the source. The pipeline lives in `src/cite_right/citations.py` and the prepared-corpus helpers in `src/cite_right/core/prepared_corpus.py`. The public entry point is `align_citations`, optionally accelerated by the `PreparedCitationCorpus` form; the public API surface (`align_citations` and `PreparedCitationCorpus`) is unchanged in 0.5.0. Span status is exactly one of `"supported"`, `"partial"`, or `"unsupported"`. The literal is `"partial"`, never `"partially_supported"`.
 
 This page is the end-to-end orientation. The I/O surface (`SourceDocument`, `SourceChunk`, `SpanCitations`, `char_start` / `char_end`) is on [Citation Alignment](citation-alignment.md). The advanced knobs (multi-span evidence, embedder recall, the Rust extension) have their own pages: [Multi-Span Evidence](../advanced/multi-span-evidence.md), [Embedding Retrieval](../advanced/embedding-retrieval.md), [Rust Acceleration](../advanced/rust-acceleration.md), and [Performance Tuning](../advanced/performance-tuning.md).
 
@@ -36,7 +36,7 @@ sequenceDiagram
     participant A as Answer text
     participant AS as AnswerSegmenter
     participant PC as PreparedCitationCorpus
-    participant IDX as Inverted index / Rust corpus
+    participant IDX as Inverted index or Rust corpus
     participant SEL as _select_candidates
     participant SW as Smith-Waterman
     participant RANK as Rank and limit
@@ -44,12 +44,12 @@ sequenceDiagram
     participant OUT as SpanCitations
 
     A->>AS: segment into spans
-    AS-->>PC: list[AnswerSpan]
+    AS-->>PC: list of AnswerSpan
     PC->>IDX: build passages, tokenize, IDF, index
     IDX-->>PC: candidates
     loop for each answer span
         PC->>SEL: select candidates
-        SEL->>IDX: rare-token intersect (or lexical fallback)
+        SEL->>IDX: rare-token intersect or lexical fallback
         SEL-->>SW: candidate windows
         SW-->>RANK: localized alignments
         RANK-->>CON: ranked citations
@@ -71,11 +71,13 @@ Each source is windowed into overlapping passages, controlled by `CitationConfig
 
 Both the answer spans and the source passages run through the same tokenizer instance (the default `SimpleTokenizer`). The tokenizer applies Unicode NFKC normalization and case-folding, so superficially different tokens map to the same ID. Each token keeps its `(start_char, end_char)` in the original text, so once Smith-Waterman matches tokens, the offsets can be re-expressed as character positions.
 
-With the default `SimpleTokenizer` and `SimpleSegmenter`, the internal Rust prepare binding handles tokenization and windowing using the Python tokenizer's normalization flags. The Python tokenizer then loads the Rust vocabulary so the answer-side tokens map to the same IDs as the source-side tokens. A custom tokenizer or segmenter takes the Python fallback path.
+With the default `SimpleTokenizer` and `SimpleSegmenter`, the Rust prepare path takes over tokenization and windowing (`rust_tokenize_and_prepare`); the Python tokenizer's vocabulary is then synchronized from Rust so the answer-side tokens map to the same IDs as the source-side ones. A custom tokenizer or segmenter takes the Python fallback path.
+
+When `CitationConfig.term_aliases` declares groups of equivalent single words, `PreparedCitationCorpus._alias_context` forks the tokenizer and compiles a call-local `TermAliases` mapping of token IDs. Declared aliases count as equal token IDs in alignment and content coverage on both backends, while the original token positions still determine the evidence, so offsets are unaffected. Aliases require `SimpleTokenizer` whole-word token IDs. See [Citation Config](../configuration/citation-config.md) for the alias rules.
 
 ### Step 4: Index-First Candidate Selection
 
-Candidate selection reduces the search space before alignment. On the default Rust path, an inverted index maps tokens to passage windows, and candidate selection intersects the rare-token posting lists for each answer span. Only those hits move on to Smith-Waterman. `max_candidates_lexical` (default 200) caps how many seeds the index can keep.
+Candidate selection reduces the search space before alignment. On the default Rust path, an inverted index maps tokens to passage windows, and for each answer span the rare-token posting lists are intersected. Only those hits move on to Smith-Waterman. `max_candidates_lexical` (default 200) caps how many seeds the index can keep.
 
 When the answer contains a term declared in `CitationConfig.term_aliases`, lexical retrieval combines postings for equivalent spellings before applying the candidate caps. Each alignment call resolves the groups against its token IDs. The prepared index keeps its original vocabulary and postings.
 
@@ -99,9 +101,7 @@ flowchart TD
 
 ### Step 5: Smith-Waterman Alignment
 
-Each surviving candidate is aligned to the answer span by Smith-Waterman, a dynamic-programming local-alignment algorithm. The implementation in `src/cite_right/core/aligner_py.py` is the reference; the Rust equivalent is exposed by `RustSmithWatermanAligner` in `src/cite_right/core/aligner_rust.py`. The Rust backend reproduces the Python traceback exactly, including match counts and floating-point rounding, so the two backends agree on status and offsets on the same input.
-
-On both backends, declared aliases count as equal token IDs in alignment and content coverage. The original token positions still determine the evidence. See [Caller-supplied term aliases](../configuration/citation-config.md#caller-supplied-term-aliases).
+Each surviving candidate is aligned to the answer span by Smith-Waterman, a dynamic-programming local-alignment algorithm. The implementation in `src/cite_right/core/aligner_py.py` is the reference; the Rust equivalent is exposed by `RustSmithWatermanAligner` in `src/cite_right/core/aligner_rust.py`. The Rust backend reproduces the Python traceback exactly, including match counts and floating-point rounding, so the two backends agree on status and offsets on the same input. On both backends, declared aliases count as equal token IDs in alignment and content coverage. The original token positions still determine the evidence.
 
 The alignment returns a score plus the token range within the candidate passage. Two coverage signals are then computed on the same alignment:
 
@@ -120,19 +120,14 @@ When `multi_span_evidence=True`, the alignment can return disjoint `match_blocks
 
 ### Step 7: Ranking, Contradiction Check, and Status
 
-After alignment, the best-ranked citation determines the span status. On a
-supported span, the pipeline checks the remaining citations for support before
-applying the citation limits.
+After alignment, the best-ranked citation determines the span status. On a supported span, the pipeline checks the remaining citations for support before applying the citation limits.
 
 **Ranking.** The sort key is built by `_citation_sort_key` in `src/cite_right/citations.py`. The primary key is `-citation.score`. Ties break on `prefer_source_order`:
 
 - Default (`prefer_source_order=True`): earlier `source_index`, then earlier `char_start`, then longer evidence span, then `candidate_index`.
 - `prefer_source_order=False`: earlier `char_start`, then longer evidence span, then `source_index`, then `candidate_index`.
 
-After support filtering, the ranked citations are deduplicated by source and
-evidence-span tuple. `max_citations_per_source` caps how many citations any one
-source contributes, and `top_k` caps the list for the span. `retrieval_support`
-is ranked independently by `retrieval_score` and trimmed to `max_retrieval_support`.
+After support filtering, the ranked citations are deduplicated by source and evidence-span tuple. `max_citations_per_source` caps how many citations any one source contributes, and `top_k` caps the list for the span. `retrieval_support` is ranked independently by `retrieval_score` and trimmed to `max_retrieval_support`.
 
 **Contradiction.** `iter_contradiction_checks` in `src/cite_right/contradiction.py` checks the full candidate passage. The alignment excerpt can omit tokens that reveal a mismatch, such as "BC" or "of which came in the first half". The checks cover:
 
@@ -151,20 +146,11 @@ When any of those fire against the best-ranked citation, the span status is forc
 - All other cited spans are `"partial"`.
 - Spans without a surviving citation are `"unsupported"`.
 
-On a `"supported"` span, each secondary citation has to pass the same
-coverage and contradiction checks as the primary. The pipeline demotes
-secondaries that fail, so a lower-ranked supporting citation can fill the
-available slot. Each demoted entry uses the citation's weighted `score` as
-`retrieval_score` and competes for a slot under `max_retrieval_support`.
+On a `"supported"` span, each secondary citation has to pass the same coverage and contradiction checks as the primary. The pipeline demotes secondaries that fail, so a lower-ranked supporting citation can fill the available slot. Each demoted entry uses the citation's weighted `score` as `retrieval_score` and competes for a slot under `max_retrieval_support`.
 
 `retrieval_support` is intentionally outside this decision: a high embedding score that never localizes is evidence-of-interest, not a grounded citation. It is the diagnostic that a recall signal fired but Smith-Waterman could not pin a span.
 
-With `report_possible_source=True`, the result exposes the reason for the
-status and all contradiction checks that fired. For a partial or unsupported
-span, it can also expose the location of the top-ranked retrieval candidate
-when the score and shared content pass the eligibility checks. This uses the
-existing retrieval scores and prepared tokens. See
-[Status diagnostics](../configuration/citation-config.md#status-diagnostics).
+With `report_possible_source=True`, the result exposes the reason for the status and all contradiction checks that fired. For a partial or unsupported span, it can also expose the location of the top-ranked retrieval candidate when the score and shared content pass the eligibility checks. This uses the existing retrieval scores and prepared tokens. See [Status diagnostics](../configuration/citation-config.md#status-diagnostics).
 
 ## Scoring Components
 

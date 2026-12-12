@@ -4,8 +4,8 @@ title: LangChain Integration
 description: How to feed LangChain retrievers into Cite-Right — convert langchain_core Document lists to SourceDocument with from_langchain_documents, preserve chunk offsets with from_langchain_chunks, and call align_citations. Covers the id_key fallback, start_index handling, and LANGCHAIN_AVAILABLE.
 tags: [langchain, integration, from-langchain-documents, from-langchain-chunks, source-document, source-chunk, langchain-document, start-index, align-citations, rag, retriever, lcel, is-langchain-available]
 verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-26T03:32:47.432Z
+  - by: openwiki/0.9.0
+    at: 2026-12-12T00:56:58.843Z
 sources:
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
@@ -13,15 +13,19 @@ sources:
     resource: repo://src/cite_right/__init__.py
   - id: openwiki-source-9420301e9a6eeb80c89f2f99
     resource: repo://src/cite_right/citations.py
+  - id: openwiki-source-376cf838d701ccf9f40efc03
+    resource: repo://src/cite_right/core/citation_config.py
   - id: openwiki-source-b3431af41a97a9253d6038b0
     resource: repo://src/cite_right/core/prepared_corpus.py
   - id: openwiki-source-32f69dac67cf7ab0d63041c2
     resource: repo://src/cite_right/core/results.py
+  - id: openwiki-source-5efe25e83718d5c05dbced26
+    resource: repo://src/cite_right/core/span_support.py
   - id: openwiki-source-6bdbae01887b73d94b8375db
     resource: repo://src/cite_right/integrations.py
   - id: openwiki-source-fa870c43cb320c9eee84e785
     resource: repo://tests/test_integrations.py
-generated: {by: "openwiki/0.4.0", at: "2026-08-26T03:32:47.432Z"}
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T00:56:58.843Z" }
 ---
 
 # LangChain Integration
@@ -35,7 +39,7 @@ This page walks the two conversions, the `id_key` and `start_key` / `end_key` kn
 The LangChain adapters import `langchain_core.documents` at module load. If that package is not present, the import paths are still exported but resolve to `None`, the `LANGCHAIN_AVAILABLE` flag is `False`, and the adapter functions raise `ImportError` with a hint.
 
 ```bash
-pip install "cite-right[langchain]==0.4.0"
+pip install "cite-right[langchain]==0.5.0"
 ```
 
 The extra is `langchain-core>=0.3.0` (see `pyproject.toml`). You do not need the full `langchain` distribution; `langchain-core` is enough to use the adapters with any LangChain-compatible retriever (FAISS, Chroma, Pinecone, the `langchain_community` integrations, etc.).
@@ -119,7 +123,7 @@ for source in sources:
     path = source.metadata.get("source")
 ```
 
-Metadata round-trips through `align_citations` unchanged, so it is the right place to keep any retriever-specific extras you want to expose in your final answer payload.
+Metadata survives conversion onto the returned `SourceDocument`, but it does not round-trip through `align_citations`: normalization into `NormalizedSource` drops it, and `Citation` results carry no metadata field. Keep your own list of the converted sources (keyed by `id`) if you need scores, paths, or page numbers after the call, and surface them through your application code rather than expecting them on citations.
 
 ## Converting Chunks With Offsets
 
@@ -172,6 +176,21 @@ sources = from_langchain_chunks(chunks, full_text_key="full_text")
 ```
 
 Without `full_text_key`, the rebase still produces correct absolute offsets — `_slice_source_text` falls back to chunk-local slicing (`source.text[abs - base_doc_offset]`) when `full_text` is not supplied. The rebase contract is in [Custom Sources](custom-sources.md#chunk-rebase-and-the-evidence-equality-invariant).
+
+`from_langchain_chunks` also sets each chunk's `source_index` to its position in the input sequence, so `Citation.source_index`, `RetrievalSupport.source_index`, and `PossibleSourceMatch.source_index` identify the chunk within the converted list. `declared_doc_char_end` (the chunk's `doc_char_end`) additionally bounds the `possible_source` diagnostics in `span_support.py`, so an out-of-range `end_index` can suppress a would-be hint rather than producing a citation outside the declared chunk.
+
+```mermaid
+flowchart TD
+    A["LangChain retriever and splitter"] --> B["from_langchain_documents or from_langchain_chunks"]
+    B --> C["SourceDocument or SourceChunk list"]
+    C --> D["normalize_sources"]
+    D --> E["PreparedCitationCorpus passages and candidates"]
+    E --> F["Smith-Waterman alignment"]
+    F --> G["Rebase offsets and slice parent text"]
+    G --> H["Citation and EvidenceSpan results"]
+```
+
+LangChain conversion followed by the shared normalization, alignment, and rebasing path.
 
 ### Missing Offsets
 
@@ -286,7 +305,17 @@ The adapter does not segment, tokenize, or index anything by itself. It is a one
 - **Do not forget `add_start_index=True` on the splitter.** Without it, the chunk adapter falls back to chunk-local offsets and citations will not point at the parent document.
 - **Do not pass `Document` objects with empty `page_content` and expect citations to come back.** They will not, and the resulting `SourceDocument` will be useless to the alignment pipeline. Filter or skip them at the retrieval layer.
 - **Do not rely on `metadata` for citation output.** The pipeline does not surface it on `Citation` or `SpanCitations`. If you need to expose the source path or page number in your final answer, carry it through your own code.
-- **Do not pass `from_langchain_documents` the same `Document` twice.** The adapter does not deduplicate. Two copies of the same source produce independent `SourceDocument` objects, and `align_citations` will not realize they point at the same parent.
+- **Do not pass `from_langchain_documents` the same `Document` twice.** The adapter does not deduplicate. Two copies produce independent list entries with the same `id` (or different fallback ids) and the same text. Alignment ranking does drop exact-repeat citations keyed by `(source_id, evidence_spans)` and caps citations per `source_id` at `max_citations_per_source` (default 2), so an exact duplicate is unlikely to surface twice in results — but two *different* spans from overlapping chunks of the same parent are distinct keys and can both be returned. Deduplicate or merge overlapping chunks at the retrieval layer if duplicate evidence would confuse your UI.
+
+## Tests
+
+`tests/test_integrations.py` covers the LangChain surface:
+
+- **Without the library installed**, `test_from_langchain_documents_raises_without_library` and `test_from_langchain_chunks_raises_without_library` assert that both adapters raise `ImportError` matching "langchain-core is required" rather than returning a partial list; the `TestTypeChecksWithoutLibraries` cases assert `is_langchain_document` returns `False` for plain dicts and strings.
+- **With `langchain-core` installed** (the `TestLangChainIntegration` class is skipped otherwise), `test_from_langchain_documents_basic`, `test_from_langchain_documents_custom_id_key`, `test_from_langchain_documents_fallback_to_index`, and `test_from_langchain_documents_preserves_metadata` exercise the `id_key` lookup, the index fallback, and metadata preservation; `test_from_langchain_chunks_with_offsets` and `test_from_langchain_chunks_custom_offset_keys` exercise `start_key` / `end_key`; and `test_is_langchain_document_with_real_type` / `test_is_langchain_document_with_non_document` exercise the type guard.
+- **End to end**, `test_langchain_with_align_citations` converts a `Document` with `from_langchain_documents` and asserts that `align_citations` returns a citation whose `source_id` matches the metadata-derived id.
+
+There is no dedicated test for the `full_text_key` → `document_text` validation path or for chunk rebasing through `from_langchain_chunks` into parent-absolute `Citation` offsets; the rebase itself is exercised by the custom-sources tests. Splitter-produced `start_index` metadata is likewise covered only indirectly, through hand-built `Document` objects with explicit offsets.
 
 ## See Also
 

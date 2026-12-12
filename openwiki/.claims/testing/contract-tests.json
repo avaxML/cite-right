@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:302dd2838f6d2cc1b956733b26d15b11e1ae3513ce701ee64f63e099fb2dc26f",
+  "pageVersion": "sha256:dbd9aac7a216ecb806330a15ba2421f439d6b211e9df538ba854abdba9e1b2c0",
   "claims": [
     {
       "id": "claim_e0fd2468ba7544ffb3420812ef5699a0",
@@ -22,11 +22,11 @@
     },
     {
       "id": "claim_4bc9a14cb69546cd80d6c8cc77837869",
-      "statement": "The contract is enforced on three Rust entry points: align_pair_details (6 integers plus match count), align_pair_blocks_details (same plus match_blocks for multi_span_evidence=True), and align_best_details (7-element tuple selecting across a candidate list with deterministic tie-breaking).",
+      "statement": "The alignment contract is enforced on the full *_details surface of cite_right._core: align_pair_details (6 integers plus match count), align_pair_blocks_details (same plus match_blocks for multi_span_evidence=True), align_batch_details and align_batch_blocks_details (input-ordered, with and without blocks), align_best_details (7-element tuple selecting across candidates with deterministic tie-breaking), and align_topk_details (the top-k slice of the same ordering, whose first element align_best_details must equal).",
       "evidence": [
         {
           "resource": "repo://src/cite_right/_core.pyi",
-          "version": "repo-file-v1:sha256:4f437437e50ab896ab92fc0684268316d2c381116780197fab33872e576389c5"
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
         },
         {
           "resource": "repo://src/cite_right/core/aligner_rust.py",
@@ -135,10 +135,98 @@
           "version": "repo-file-v1:sha256:4addd71f0e42faa3ba3b577c227e1cabe713c5810a7af762a9158aac7b6dff7e"
         }
       ]
+    },
+    {
+      "id": "claim_c4f91b4bb2d04af386ff5b0a77160a29",
+      "statement": "test_backend_status_parity.py lifts parity from tuples to whole spans: test_builders_agree compares status, source_id, answer_coverage, and content_coverage (to 1e-9) across Python/Rust aligners, Python/Rust prepare, and a custom-tokenizer corpus against a Python reference, asserts rust_corpus presence matches use_rust and is None for custom tokenizers, and test_native_builders_admit_reordered_claim proves via monkeypatch dispatch order (prepared then legacy) that both native builders admit a reordered paraphrase as partial with answer_coverage 4/11 and content_coverage 5/6, while punctuation-only overlap never admits a citation on either backend.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/_core.pyi",
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
+        },
+        {
+          "resource": "repo://tests/test_backend_status_parity.py",
+          "version": "repo-file-v1:sha256:cab87da4f7722a74a93abeb393caca76f4d41eac079e049d2d439825aa160c31"
+        }
+      ]
+    },
+    {
+      "id": "claim_afc6694114474e77840316b7700ce090",
+      "statement": "Status semantics are derived in span_support.py: citation_status_reason returns no_candidate with no citation, contradiction if any contradiction check fires on the full candidate passage, supported only when answer_coverage meets the threshold and (with term aliases) content_coverage is 1.0, else below_coverage; build_span_citations maps reasons via _STATUS_BY_REASON (supported->supported, below_coverage and contradiction->partial, no_candidate->unsupported) and stores status_reason only when report_possible_source is on, with SpanCitations serialization dropping None diagnostic fields so diagnostics-off output is unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/results.py",
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py",
+          "version": "repo-file-v1:sha256:3dfab2ef463dc5c796ecb573f928b13838f5a45314d99add1dbfb80a228bc148"
+        },
+        {
+          "resource": "repo://tests/test_status_reasons.py",
+          "version": "repo-file-v1:sha256:37948f6543502af49bf21d4b44987562d21f6c228684fca96150fdf2b324ff8e"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7e889bf22154384b962339b6373a25a",
+      "statement": "test_status_reasons.py driven by status_reason_fixtures.py pins diagnostics parity exactly across backends and entry points: restatements land on declared sources with declared reasons, the three diagnostic fields match field-for-field across five backend/prepare/entry-point combinations, generic and boilerplate spans never receive a possible_source hint while specific claims do, quantity and polarity twins produce the declared contradiction checks against the full passage, and diagnostics-off serialization omits the fields entirely while leaving the base result identical.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/span_support.py",
+          "version": "repo-file-v1:sha256:3dfab2ef463dc5c796ecb573f928b13838f5a45314d99add1dbfb80a228bc148"
+        },
+        {
+          "resource": "repo://tests/status_reason_fixtures.py",
+          "version": "repo-file-v1:sha256:7d7bed495f7dad1f6c7ea61494ede3c6cd6aa8d666cca41949340b11f6465f96"
+        },
+        {
+          "resource": "repo://tests/test_status_reasons.py",
+          "version": "repo-file-v1:sha256:37948f6543502af49bf21d4b44987562d21f6c228684fca96150fdf2b324ff8e"
+        }
+      ]
+    },
+    {
+      "id": "claim_c00b18f09551407aa85dabe99092cd97",
+      "statement": "test_paraphrase_alias_fixtures.py with paraphrase_fixtures.py runs every restatement fixture through all four use_rust/backend combinations at the deployment threshold, with and without aliases: positives are supported only with aliases (otherwise BASE_POSITIVE_STATUSES), changed-detail twins are never supported, all four paths produce identical status/source/coverage observations with evidence equal to the exact source slice, and monkeypatched dispatch proves legacy vs prepared native builder routing; the wrong-source ranking case is a strict xfail documenting that the contradictory passage still outranks the agreeing one.",
+      "evidence": [
+        {
+          "resource": "repo://tests/paraphrase_fixtures.py",
+          "version": "repo-file-v1:sha256:b8ab9e6a5a92869fac463f4bc6187b7ab81ff7910f499893cd3ebb2adf674b85"
+        },
+        {
+          "resource": "repo://tests/test_paraphrase_alias_fixtures.py",
+          "version": "repo-file-v1:sha256:4cb5b25d7bcd5ba761c9baa2b7d6cdc02a1c0a2f9dea0e9e093683f83d3d0f47"
+        }
+      ]
+    },
+    {
+      "id": "claim_7cd0d0f0f1904df1927dd1c6af964e57",
+      "statement": "test_term_aliases.py pins the alias mechanism: invalid groups raise ValueError naming the offending term (empty, multi-word, unnormalized, function-word, and before/after opposites), valid aliases normalize coverage identically across Python, legacy-native, and prepared-native paths without mutating the tokenizer vocabulary, group/pair reordering serializes byte-identically and replays identically, unused aliases do not displace literal candidates, and curly-apostrophe negation survives alias resolution.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_term_aliases.py",
+          "version": "repo-file-v1:sha256:31a73e566eea2a57663ba2505d0d975a84eab7d2034ee4a6d7b9ef1cbe83235d"
+        }
+      ]
+    },
+    {
+      "id": "claim_dedcdf71cbde4405a077155e43a41686",
+      "statement": "test_tokenizer_rust_parity.py pins Rust prepare to the Python SimpleTokenizer across all eight normalize_numbers/percent/currency flag combinations: Rust vocabulary and candidate token IDs equal the Python tokenizer's per combination, and end-to-end quantity controls stay supported for equivalent restatements (grouped numbers, percent and currency compatibility forms, en-dash ranges) while every changed-quantity control (amount, sign, spacing, label, direction) is partial and never supported on both prepare paths.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/_core.pyi",
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
+        },
+        {
+          "resource": "repo://tests/test_tokenizer_rust_parity.py",
+          "version": "repo-file-v1:sha256:94f524fe50584d7b4e4eb486ee9d0bac21aa3e4b77f1d9c0a1a321c087cb8b77"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T00:56:58.843Z"
   }
 }

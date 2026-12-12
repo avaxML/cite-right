@@ -1,22 +1,26 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3b8c5ec1dd3b6957d9dc27d2b220d46ea780b728bd5e8e7a02b036529a01a3c4",
+  "pageVersion": "sha256:af504a695be3d1a9d4c238b163ba03b82ccbb57a47495d96eb76b22d0d6ff0e1",
   "claims": [
     {
       "id": "claim_bdd136ee0dd1493c809f4a4342180383",
-      "statement": "Cite-Right 0.4.0 ships an optional native extension at cite_right._core that reimplements prepare, the inverted index, and Smith-Waterman alignment in Rust, published as abi3 wheels (abi3-py311) including linux/aarch64 plus an sdist.",
+      "statement": "Cite-Right 0.5.0 ships an optional native extension at cite_right._core that reimplements prepare, the inverted index, and Smith-Waterman alignment in Rust, published as abi3 wheels (abi3-py311) including linux/aarch64 plus an sdist.",
       "evidence": [
         {
+          "resource": "repo://.github/workflows/wheels.yml",
+          "version": "repo-file-v1:sha256:20995975ead46eb464053dcd709c3cff4b8713bcb26faff2137bc14899dfeb69"
+        },
+        {
           "resource": "repo://rust_core/Cargo.toml",
-          "version": "repo-file-v1:sha256:7624cfdebb94a5757a882917d8295c13b17233d19627f9590ee0af377c6d9bad"
+          "version": "repo-file-v1:sha256:14e7a563d53de5901bf8bfdcaed0d139ac5f5bc95be151d3ecc75cbc73f9cecf"
         },
         {
           "resource": "repo://rust_core/src/lib.rs",
-          "version": "repo-file-v1:sha256:007205c3e5595e8f4fb446db55b9bd5b0f356a7459bfa3ce164578c34f960d85"
+          "version": "repo-file-v1:sha256:2adba63ffdf3abc932a6f6fa426fe85a4a228643bed18598014fd908660f226d"
         },
         {
           "resource": "repo://src/cite_right/_core.pyi",
-          "version": "repo-file-v1:sha256:4f437437e50ab896ab92fc0684268316d2c381116780197fab33872e576389c5"
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
         }
       ]
     },
@@ -30,7 +34,7 @@
         },
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         }
       ]
     },
@@ -40,7 +44,7 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/core/prepared_corpus.py",
-          "version": "repo-file-v1:sha256:ed1affccdd3e7e2367f6807e8e33608aaa762b17ee7e460a9266430d0463dfee"
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
         }
       ]
     },
@@ -50,7 +54,7 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/core/prepared_corpus.py",
-          "version": "repo-file-v1:sha256:ed1affccdd3e7e2367f6807e8e33608aaa762b17ee7e460a9266430d0463dfee"
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
         }
       ]
     },
@@ -60,11 +64,11 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         },
         {
           "resource": "repo://src/cite_right/core/prepared_corpus.py",
-          "version": "repo-file-v1:sha256:ed1affccdd3e7e2367f6807e8e33608aaa762b17ee7e460a9266430d0463dfee"
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
         }
       ]
     },
@@ -74,7 +78,7 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         }
       ]
     },
@@ -84,11 +88,11 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         },
         {
           "resource": "repo://src/cite_right/core/prepared_corpus.py",
-          "version": "repo-file-v1:sha256:ed1affccdd3e7e2367f6807e8e33608aaa762b17ee7e460a9266430d0463dfee"
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
         }
       ]
     },
@@ -98,21 +102,25 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         }
       ]
     },
     {
       "id": "claim_cb8b6c2b8515447fb463372691d7c304",
-      "statement": "The Rust inverted index uses conjunctive rare-token intersect: query tokens are sorted by posting count, the intersection of the rarest tokens is taken first, and the result is capped at max_candidates, implemented by both InvertedIndex.query and PreparedCorpus.query_index.",
+      "statement": "The Rust inverted-index query sorts index-present query tokens by posting count, seeds from the rarest token, and intersects with the second-rarest token, accepting the intersection when it has at least 3 candidates (or only two tokens exist); otherwise it keeps the rarest token's candidates and OR-expands with up to five more rare tokens when fewer than 32 candidates remain, sorting by score then index and capping at max_candidates. Both InvertedIndex.query and PreparedCorpus.query_index use this rarest-first intersect/expand query.",
       "evidence": [
         {
           "resource": "repo://rust_core/src/inverted_index.rs",
           "version": "repo-file-v1:sha256:2f838775b4ad0ff79fc7759c1426fcd395a8ccbafd992dbcbd596c6505637747"
         },
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://rust_core/src/prepared_corpus.rs",
+          "version": "repo-file-v1:sha256:bffaaf5c7c50ce6a26c9bc5f41b9c56ce2705f35ed35d9088ef202e592789331"
+        },
+        {
+          "resource": "repo://src/cite_right/_core.pyi",
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
         }
       ]
     },
@@ -126,11 +134,11 @@
         },
         {
           "resource": "repo://rust_core/src/lib.rs",
-          "version": "repo-file-v1:sha256:007205c3e5595e8f4fb446db55b9bd5b0f356a7459bfa3ce164578c34f960d85"
+          "version": "repo-file-v1:sha256:2adba63ffdf3abc932a6f6fa426fe85a4a228643bed18598014fd908660f226d"
         },
         {
           "resource": "repo://rust_core/src/prepared_corpus.rs",
-          "version": "repo-file-v1:sha256:3f781f66dcada1e2b69e592dc252fca60569e7888679c6341666356efe4382d1"
+          "version": "repo-file-v1:sha256:bffaaf5c7c50ce6a26c9bc5f41b9c56ce2705f35ed35d9088ef202e592789331"
         },
         {
           "resource": "repo://rust_core/src/smith_waterman.rs",
@@ -161,10 +169,140 @@
           "version": "repo-file-v1:sha256:2dd58bb3adeccf04d2f9ec4e7a5e247ade4043ab8b0f405cbefaf279ca0fc001"
         }
       ]
+    },
+    {
+      "id": "claim_2c2ddca6ae40483e8872bb842a6c3476",
+      "statement": "Since 0.5.0 the internal rust_tokenize_and_prepare binding takes normalize_numbers, normalize_percent, and normalize_currency as required keyword-only booleans from the Python SimpleTokenizer's TokenizerConfig, and Rust prepare applies the same flag-gated normalization (including compatibility percent/currency forms) so Rust and Python token IDs agree.",
+      "evidence": [
+        {
+          "resource": "repo://rust_core/src/lib.rs",
+          "version": "repo-file-v1:sha256:2adba63ffdf3abc932a6f6fa426fe85a4a228643bed18598014fd908660f226d"
+        },
+        {
+          "resource": "repo://src/cite_right/_core.pyi",
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py",
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
+        },
+        {
+          "resource": "repo://src/cite_right/text/tokenizer.py",
+          "version": "repo-file-v1:sha256:1dc9e1d6550a89328360e568c7b4e94374c629bfbe45a550751051bdf466f0db"
+        }
+      ]
+    },
+    {
+      "id": "claim_a531757d3d4d4779a9d892ab4e372e5e",
+      "statement": "cite_right._core is private/internal; per span citations.py tries PreparedCorpus.build_citations first when a rust_corpus is present and the aligner is RustSmithWatermanAligner, then the legacy JSON rust_build_citations_fast, then the Python _build_python_citations path, with a native-builder exception falling through to the next path.",
+      "evidence": [
+        {
+          "resource": "repo://rust_core/src/lib.rs",
+          "version": "repo-file-v1:sha256:2adba63ffdf3abc932a6f6fa426fe85a4a228643bed18598014fd908660f226d"
+        },
+        {
+          "resource": "repo://rust_core/src/prepared_corpus.rs",
+          "version": "repo-file-v1:sha256:bffaaf5c7c50ce6a26c9bc5f41b9c56ce2705f35ed35d9088ef202e592789331"
+        },
+        {
+          "resource": "repo://src/cite_right/_core.pyi",
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py",
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
+        }
+      ]
+    },
+    {
+      "id": "claim_332b8eb43f4445c2896aecc887fe8de9",
+      "statement": "Both native citation builders require query_stopword_ids (per-span query token IDs excluded from content coverage) and accept optional alias_remap (equivalent token IDs canonicalized for alignment and coverage); for rust_build_citations_fast both are keyword-only, while PreparedCorpus.build_citations takes query_stopword_ids positionally with alias_remap defaulting to None.",
+      "evidence": [
+        {
+          "resource": "repo://rust_core/src/lib.rs",
+          "version": "repo-file-v1:sha256:2adba63ffdf3abc932a6f6fa426fe85a4a228643bed18598014fd908660f226d"
+        },
+        {
+          "resource": "repo://rust_core/src/prepared_corpus.rs",
+          "version": "repo-file-v1:sha256:bffaaf5c7c50ce6a26c9bc5f41b9c56ce2705f35ed35d9088ef202e592789331"
+        },
+        {
+          "resource": "repo://src/cite_right/_core.pyi",
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py",
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ab5f7444b894fe0b0786bc50a853a93",
+      "statement": "Both native builders mirror Python's content-coverage admission rule identically: after removing query_stopword_ids and canonicalizing alias IDs, content_token_coverage is the fraction of non-stop answer tokens present in the passage (with multiplicity), and a citation requires content_coverage > 0 plus sequential answer coverage or passage content coverage meeting min_answer_coverage; content_coverage is reported in Citation.components on both paths.",
+      "evidence": [
+        {
+          "resource": "repo://rust_core/src/citation_fast.rs",
+          "version": "repo-file-v1:sha256:6bbd869a34ee2779769ef1a505f4dc2b2d67a81779496b493c10523c0dd4e7e8"
+        },
+        {
+          "resource": "repo://rust_core/src/content_coverage.rs",
+          "version": "repo-file-v1:sha256:f641890efd96235ebe50c311dbce9cba103ec29ca246363f74f96884502c5c63"
+        },
+        {
+          "resource": "repo://rust_core/src/prepared_corpus.rs",
+          "version": "repo-file-v1:sha256:bffaaf5c7c50ce6a26c9bc5f41b9c56ce2705f35ed35d9088ef202e592789331"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py",
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
+        }
+      ]
+    },
+    {
+      "id": "claim_11c0097754384faaafe89a0deabfb6f2",
+      "statement": "AliasRemap is a frozen native object wrapping the dict[int, int] of canonical token IDs; PreparedCitationCorpus.align constructs AliasRemap(term_aliases.ids) only when term_aliases is enabled and the resolved aligner is RustSmithWatermanAligner, the builders remap answer and candidate token IDs for alignment and coverage, and alias retrieval uses rust_corpus.get_candidate_postings when a Rust corpus is present.",
+      "evidence": [
+        {
+          "resource": "repo://rust_core/src/term_aliases.rs",
+          "version": "repo-file-v1:sha256:8934785fedb900fca47feee19011bca925914fe41a633c72187d0aca8c2d3a07"
+        },
+        {
+          "resource": "repo://src/cite_right/_core.pyi",
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py",
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a15fd4e6f9a4cf4a952d5c868430565",
+      "statement": "Even on the Rust prepare path PreparedCitationCorpus.inverted_index remains None; the inverted index lives inside rust_corpus and is queried via rust_corpus.query_index rather than a standalone InvertedIndex field.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py",
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
+        }
+      ]
+    },
+    {
+      "id": "claim_8aca089f8d3d442ba7dbcccaf8045407",
+      "statement": "Rust/Python alignment parity is enforced by tests/test_alignment_rust_parity.py (pair/batch/best/top-k details with and without match blocks, including equal-score tie-breaks) and tests/test_tokenizer_rust_parity.py (Rust prepare vocabulary and candidate token IDs matching the Python tokenizer across all eight TokenizerConfig flag combinations).",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_alignment_rust_parity.py",
+          "version": "repo-file-v1:sha256:4addd71f0e42faa3ba3b577c227e1cabe713c5810a7af762a9158aac7b6dff7e"
+        },
+        {
+          "resource": "repo://tests/test_tokenizer_rust_parity.py",
+          "version": "repo-file-v1:sha256:94f524fe50584d7b4e4eb486ee9d0bac21aa3e4b77f1d9c0a1a321c087cb8b77"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T00:56:58.843Z"
   }
 }

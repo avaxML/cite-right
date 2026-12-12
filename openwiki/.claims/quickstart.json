@@ -1,38 +1,46 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:0e380a39068e28d3f15bd55c182458d6a154ae5c97bc326f9c5b6f02cccdf0ed",
+  "pageVersion": "sha256:d2c0ee801c88fd3e16f39fd585da60e1410c086aa9037b214e600143600ffe42",
   "claims": [
     {
       "id": "claim_8836b2de293648a6847bc9847850d700",
       "statement": "This page is an agent-only routing map for the documentation tree under openwiki/. It is not published to the public site.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/__init__.py",
-          "version": "repo-file-v1:sha256:d5aee04ba747603020968cca58ba3c52dd717454f78f5fe6fbfdfd3353bb8a3c"
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L172-L199",
+          "version": "repo-lines-v1:sha256:978f62c66738c436c7f61bf49c83221bb9b3069d0eae22bb46326ee96ec7d668:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZTQzOWE0NzUwMzQyN2E0Yzc5ZjliZDNjM2MzZmMxZjkzZmQxZTdiNGM3YTE1MWQ1YWZhZDA0MDJkMWE4ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNzA1YmQzODM1MzI1YzNlMzQwYzBlOTg2NDI2YjRkZTY2NjQ0ODFkMTAxYzdjYTVlZmZiYmFlNWE5NDlmNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1N2Y0NmUzYjJhZWY3NzgzYTk2ZjBkYjAwZWVkOTI3OTg5ODg5OWJlZGRmZTJlNzZmNmIxMjRiZjA0ZDQ0MTkifQ"
         },
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L24-L52",
+          "version": "repo-lines-v1:sha256:3b58a8195d5b38449d7f921c5eaa74952ae7dd0287cec20a3b1d3c3003c355a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhOGVmNzgzZDdjMTYxMjY5MjVjZjZiYTI1Y2Y0NjI5MTgzYTA4OGNlZWVkZTExYWJiNGNhZmJiNzg5ZGIxZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MTFkMGFlZjE1YWE3MWE0ZGJlMTgyYTNjMjY4OGU4MDJiNTk1ZDRjNTI4ZjZlZDEwZWIwNTdmZWQyMTVkMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWJhYzYxYzYxOGRhZTdmZTVhMWIwMWIyZWViMzc4ODZlYWNkMzczMDBhMDFhZDk2NDQ5MjkwYjliMmFkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYjM4MTg3ODBlYzEzM2IwMGFhYmU0MTdhMjUzZDk3NTI1ZWNhYjVjOGRiZjIzNzJjYWMyYjhjNDE0ODhmNzcifQ"
         }
       ]
     },
     {
       "id": "claim_417781d72b9d4f35918bdf7a2c4e944f",
-      "statement": "The openwiki/ tree contains exactly 16 public pages under the listed Public Paths (excluding the auto-generated Home at openwiki/index.md) and 2 agent-only pages under openwiki/testing/.",
+      "statement": "The openwiki/ tree contains exactly 17 public content pages plus a real Home page at openwiki/index.md (18 public paths in total, listed in INSTRUCTIONS.md Public Paths and PUBLIC_PATHS) and 2 agent-only pages under openwiki/testing/.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/__init__.py",
-          "version": "repo-file-v1:sha256:d5aee04ba747603020968cca58ba3c52dd717454f78f5fe6fbfdfd3353bb8a3c"
+          "resource": "repo://mkdocs.yml#L79-L106",
+          "version": "repo-lines-v1:sha256:5ab879b656020329a684faa3e1c47bf8a7f2473f03b2a0431c314aa0ec36b331:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYTVkZTZkNDk4MGY0MWMzYTIyN2QyN2Q3YWU2YzhjMzJkMWM0MDkxODQ3NjU5OWQ1NzQ0ZjQ2MmFlNDMyNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkODA0OWJiNzI1Njg5ZDM1OTc4ZjllNDcxMWFmOTM1ZmY1ZDMyYjcwNGE3OTA5MTA0MTdlNWMxMDg2OGEzMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZjMyNDEyYjBlZTAxMDNlNWZlMTJkNDM5ZWQwMWQ2M2Q1YjkxNDJhNmU3YzJlNTRlN2ZiYTU2NTJiYmZmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L24-L52",
+          "version": "repo-lines-v1:sha256:3b58a8195d5b38449d7f921c5eaa74952ae7dd0287cec20a3b1d3c3003c355a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhOGVmNzgzZDdjMTYxMjY5MjVjZjZiYTI1Y2Y0NjI5MTgzYTA4OGNlZWVkZTExYWJiNGNhZmJiNzg5ZGIxZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MTFkMGFlZjE1YWE3MWE0ZGJlMTgyYTNjMjY4OGU4MDJiNTk1ZDRjNTI4ZjZlZDEwZWIwNTdmZWQyMTVkMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWJhYzYxYzYxOGRhZTdmZTVhMWIwMWIyZWViMzc4ODZlYWNkMzczMDBhMDFhZDk2NDQ5MjkwYjliMmFkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYjM4MTg3ODBlYzEzM2IwMGFhYmU0MTdhMjUzZDk3NTI1ZWNhYjVjOGRiZjIzNzJjYWMyYjhjNDE0ODhmNzcifQ"
         }
       ]
     },
     {
       "id": "claim_b67bfd4336984d4ab547bd325328ab5d",
-      "statement": "The 16 public pages are: getting-started/installation.md, getting-started/quickstart.md, concepts/how-it-works.md, concepts/citation-alignment.md, concepts/hallucination-detection.md, concepts/fact-verification.md, configuration/citation-config.md, configuration/presets.md, configuration/tokenizers.md, configuration/segmenters.md, integrations/langchain.md, integrations/llamaindex.md, integrations/custom-sources.md, advanced/multi-span-evidence.md, advanced/embedding-retrieval.md, advanced/rust-acceleration.md, advanced/performance-tuning.md (Home at openwiki/index.md is auto-generated and excluded from the 16).",
+      "statement": "The 17 public content pages are: getting-started/installation.md, getting-started/quickstart.md, concepts/how-it-works.md, concepts/citation-alignment.md, concepts/hallucination-detection.md, concepts/fact-verification.md, configuration/citation-config.md, configuration/presets.md, configuration/tokenizers.md, configuration/segmenters.md, integrations/langchain.md, integrations/llamaindex.md, integrations/custom-sources.md, advanced/multi-span-evidence.md, advanced/embedding-retrieval.md, advanced/rust-acceleration.md, advanced/performance-tuning.md. Home at openwiki/index.md is the 18th public path and is a real Home page, not an auto-generated listing.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/__init__.py",
-          "version": "repo-file-v1:sha256:d5aee04ba747603020968cca58ba3c52dd717454f78f5fe6fbfdfd3353bb8a3c"
+          "resource": "repo://mkdocs.yml#L79-L106",
+          "version": "repo-lines-v1:sha256:5ab879b656020329a684faa3e1c47bf8a7f2473f03b2a0431c314aa0ec36b331:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYTVkZTZkNDk4MGY0MWMzYTIyN2QyN2Q3YWU2YzhjMzJkMWM0MDkxODQ3NjU5OWQ1NzQ0ZjQ2MmFlNDMyNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkODA0OWJiNzI1Njg5ZDM1OTc4ZjllNDcxMWFmOTM1ZmY1ZDMyYjcwNGE3OTA5MTA0MTdlNWMxMDg2OGEzMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZjMyNDEyYjBlZTAxMDNlNWZlMTJkNDM5ZWQwMWQ2M2Q1YjkxNDJhNmU3YzJlNTRlN2ZiYTU2NTJiYmZmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L24-L52",
+          "version": "repo-lines-v1:sha256:3b58a8195d5b38449d7f921c5eaa74952ae7dd0287cec20a3b1d3c3003c355a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhOGVmNzgzZDdjMTYxMjY5MjVjZjZiYTI1Y2Y0NjI5MTgzYTA4OGNlZWVkZTExYWJiNGNhZmJiNzg5ZGIxZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MTFkMGFlZjE1YWE3MWE0ZGJlMTgyYTNjMjY4OGU4MDJiNTk1ZDRjNTI4ZjZlZDEwZWIwNTdmZWQyMTVkMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWJhYzYxYzYxOGRhZTdmZTVhMWIwMWIyZWViMzc4ODZlYWNkMzczMDBhMDFhZDk2NDQ5MjkwYjliMmFkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYjM4MTg3ODBlYzEzM2IwMGFhYmU0MTdhMjUzZDk3NTI1ZWNhYjVjOGRiZjIzNzJjYWMyYjhjNDE0ODhmNzcifQ"
         }
       ]
     },
@@ -51,36 +59,48 @@
       "statement": "Public-to-public links use relative paths (for example ../concepts/how-it-works.md). Public pages must never link to openwiki/testing/ or to this routing page, must never use /openwiki/ or openwiki/ prefixes in reader-facing hrefs, and must never use the words wiki, MkDocs, or OpenWiki in prose.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://docs/index.md#L1-L40",
+          "version": "repo-lines-v1:sha256:4bbacf12997b54d0fa62c66f057f6bf77993c7d0ef05658c46aa54d54ea23782:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZTk5MDcxYjY0NzU5N2YzZGNkMzRkMjExNzM3NzIwOTkwMjg3OTlhMDIyODFmNWRkOGI1MDZlYzdhMTRjODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5ZDRiMGNkNjkyOTk4YTZlZDM4MDFhMjM1Y2YxOTQ4YTFmZTY5ZGQxNWQzYzVlYmU4YTk3MzY1Yzg2NTg0OGEifQ"
+        },
+        {
+          "resource": "repo://mkdocs.yml#L79-L106",
+          "version": "repo-lines-v1:sha256:5ab879b656020329a684faa3e1c47bf8a7f2473f03b2a0431c314aa0ec36b331:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYTVkZTZkNDk4MGY0MWMzYTIyN2QyN2Q3YWU2YzhjMzJkMWM0MDkxODQ3NjU5OWQ1NzQ0ZjQ2MmFlNDMyNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkODA0OWJiNzI1Njg5ZDM1OTc4ZjllNDcxMWFmOTM1ZmY1ZDMyYjcwNGE3OTA5MTA0MTdlNWMxMDg2OGEzMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZjMyNDEyYjBlZTAxMDNlNWZlMTJkNDM5ZWQwMWQ2M2Q1YjkxNDJhNmU3YzJlNTRlN2ZiYTU2NTJiYmZmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L94-L160",
+          "version": "repo-lines-v1:sha256:e0d1db67de7bd9251ae19851272e6604d476934c543476ab9704fa38a6764db7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZTI5YjE0ODM5MmRhZTg0MmM4N2E2MmJhNmE4Mjc5MjA3NmI5MTMzMjE5NGVjMWQ0N2M0NGQ2MDAwZWFmN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjNzM4NjQxYTAxNzM5ODMwNjUzYjQ2MGFmYzU0NTJhOTI1Y2RlODRmMDEzMGZhZDM1NGRhNjkzNWI5OTQ5NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5MTk0YTU2OGQ1Y2NhNzA3MjcyNDI5NjJiM2EyODA5Yzc5NmU3M2FkYWMzNmU3MjBhODNmNWZlYWI0MzI1NWQifQ"
         }
       ]
     },
     {
       "id": "claim_8e77047c6d1248259835869966d4252c",
-      "statement": "After a successful OpenWiki update, scripts/publish_openwiki_to_docs.py copies the public paths from openwiki/ into docs/. The openwiki/testing/ pages and openwiki/quickstart.md itself are not part of that copy.",
+      "statement": "After a successful OpenWiki update, scripts/publish_openwiki_to_docs.py copies the 18 public paths from openwiki/ into docs/, stripping OKF front matter and rewriting openwiki/ hrefs to MkDocs-relative paths. The openwiki/testing/ pages and openwiki/quickstart.md itself are not part of that copy.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L1-L15",
+          "version": "repo-lines-v1:sha256:a7ac4acfee03642eebbac2adbfa10dd36dc1f8603a17873b63cd0baef82af89b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ODJjYmRiNGM4YjA3NTE4YmY0ODZjNTg5OTBmYzM5MTc4M2FhMjBhOTE2YmZiMjdhZDIxMWViMWQ1YzM2NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNjNmNDYyODVlYWY1NDI4MGZmYzhmYTU0Zjk5ZGQ5MDUwNTQ4Y2U0Y2IyN2YwMTI3ZWE1MzRiYzkxZDcxMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyMjVjMWM2NzY4YWExMDA0OTRhOTEzZTQ1YzdlYmRmNTA5NmUwN2JmODdiNzBhY2NlYmIzNTVjNDY4NTVlYjgifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L172-L199",
+          "version": "repo-lines-v1:sha256:978f62c66738c436c7f61bf49c83221bb9b3069d0eae22bb46326ee96ec7d668:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZTQzOWE0NzUwMzQyN2E0Yzc5ZjliZDNjM2MzZmMxZjkzZmQxZTdiNGM3YTE1MWQ1YWZhZDA0MDJkMWE4ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNzA1YmQzODM1MzI1YzNlMzQwYzBlOTg2NDI2YjRkZTY2NjQ0ODFkMTAxYzdjYTVlZmZiYmFlNWE5NDlmNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1N2Y0NmUzYjJhZWY3NzgzYTk2ZjBkYjAwZWVkOTI3OTg5ODg5OWJlZGRmZTJlNzZmNmIxMjRiZjA0ZDQ0MTkifQ"
         }
       ]
     },
     {
       "id": "claim_4fa69a8085d14f27a39a9a8487c4b017",
-      "statement": "Reader or public-page questions route to openwiki/index.md (Home) and the 16 public pages. Pipeline work routes to openwiki/concepts/how-it-works.md. Python/Rust parity work routes to openwiki/testing/contract-tests.md. Optional-dependency test work routes to openwiki/testing/pytest-markers.md.",
+      "statement": "Reader or public-page questions route to openwiki/index.md (Home) and the 17 public content pages. Pipeline work routes to openwiki/concepts/how-it-works.md. Python/Rust parity work routes to openwiki/testing/contract-tests.md. Optional-dependency test work routes to openwiki/testing/pytest-markers.md.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L24-L52",
+          "version": "repo-lines-v1:sha256:3b58a8195d5b38449d7f921c5eaa74952ae7dd0287cec20a3b1d3c3003c355a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhOGVmNzgzZDdjMTYxMjY5MjVjZjZiYTI1Y2Y0NjI5MTgzYTA4OGNlZWVkZTExYWJiNGNhZmJiNzg5ZGIxZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MTFkMGFlZjE1YWE3MWE0ZGJlMTgyYTNjMjY4OGU4MDJiNTk1ZDRjNTI4ZjZlZDEwZWIwNTdmZWQyMTVkMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWJhYzYxYzYxOGRhZTdmZTVhMWIwMWIyZWViMzc4ODZlYWNkMzczMDBhMDFhZDk2NDQ5MjkwYjliMmFkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYjM4MTg3ODBlYzEzM2IwMGFhYmU0MTdhMjUzZDk3NTI1ZWNhYjVjOGRiZjIzNzJjYWMyYjhjNDE0ODhmNzcifQ"
         },
         {
-          "resource": "repo://tests/conftest.py",
-          "version": "repo-file-v1:sha256:ccd858c3a1f0fedc877c9c0138442a9f247a067168eebf5e3c45250701c1a294"
+          "resource": "repo://tests/conftest.py#L21-L33",
+          "version": "repo-lines-v1:sha256:684c79cf448cc0bc3acd51426f21774776ee3b37fc8e448ec6198332818c6f9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0MDNhNmZmOWE4OTMzNGIxNmQwMDRjOWRmMTI5ZjRlNzFiMGI0M2I2ODM5ZTU0M2I2ZTY1MGVlZTc1YmVlMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZGZmODBmMzM1MDNkMTAwYjM3MWY5MjFkNWJjZjQ2OTVjNmFhOWIyZWJmNDNkNmM3ODFkODcwNjQ3MWE5MDkifQ"
         },
         {
-          "resource": "repo://tests/test_alignment_rust_parity.py",
-          "version": "repo-file-v1:sha256:4addd71f0e42faa3ba3b577c227e1cabe713c5810a7af762a9158aac7b6dff7e"
+          "resource": "repo://tests/test_alignment_rust_parity.py#L1-L60",
+          "version": "repo-lines-v1:sha256:d9b5724ee3ff601ab12ea57579dbdd686ce8944bd042fee0e16afab2f518a268:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYWE2YjJiNDk1Yzc1NjMzYzk1OGI1OGE2NTM1YmQ2NTU4YTRjYmQwZjI0ODc4NDMwZDBjNzg5ZDg0ODZmYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxOTM1OTI2MGFkMmM4YTEwMzIyZmU1YjgzOGZiMDE0N2FmZDhkZmEyNzRlMDhkYjJjYzVmYzkwOGFlZWI1ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMmNhNzA2MWY2NDU2ZGQxNDUzOTVjOTE1ZDg3N2Y2NTRjODMyZGRiNTAwZWRjZTZmMjNiZTM1NDYzYWRiNGQifQ"
         }
       ]
     },
@@ -89,22 +109,34 @@
       "statement": "Public pages must use the install name cite-right and the import package cite_right, address the reader as you, give one H1 followed by a short opening paragraph and ## Title Case sections, put a small runnable example before a long theory dump, and never use the words wiki, MkDocs, or OpenWiki.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/__init__.py",
-          "version": "repo-file-v1:sha256:d5aee04ba747603020968cca58ba3c52dd717454f78f5fe6fbfdfd3353bb8a3c"
+          "resource": "repo://docs/index.md#L1-L40",
+          "version": "repo-lines-v1:sha256:4bbacf12997b54d0fa62c66f057f6bf77993c7d0ef05658c46aa54d54ea23782:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZTk5MDcxYjY0NzU5N2YzZGNkMzRkMjExNzM3NzIwOTkwMjg3OTlhMDIyODFmNWRkOGI1MDZlYzdhMTRjODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5ZDRiMGNkNjkyOTk4YTZlZDM4MDFhMjM1Y2YxOTQ4YTFmZTY5ZGQxNWQzYzVlYmU4YTk3MzY1Yzg2NTg0OGEifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L1-L12",
+          "version": "repo-lines-v1:sha256:985afbc469ac5c3e2e3df8fad1940fc20baeffdf578ac90ab098544f11ce14f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzYmE1NWVkMTU1ZjhhYTZjMmY5YmEyNGE4M2RiOGNiNzkxMmZiYmYxMzk3YWM1MjliNTkyNGI2NTIxYmY4MGIifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/__init__.py#L1-L30",
+          "version": "repo-lines-v1:sha256:fe4742c50cf4a7f683f6faa79927095de28070931d87b126d8136378a53eaaef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5Yjc2NDRjOWM4NTA2NTVlMDllOTNlMTFmZmE2OWU0NjdlMGY3Njk3Y2ZjNDEyMTViODUwY2M2MjU5MjUyOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4OTUwOGY2OTkyNTdkMDRiMWZkZjE4YzI1NDk4MjllYzhhNTViM2RjNjg2NjQ5YjI0YjVkM2JkOTUwMWZjYzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkMzFjZTUyZWU5MzMxODlmZWI1YTM0NjUyMDEzOGVhNTdlOGEwY2EzMWYwN2IzZjA2NzI5OTRjY2M3M2ZiODkifQ"
         }
       ]
     },
     {
       "id": "claim_9c1f3e4d346f4d0d8df55fae16216d4b",
-      "statement": "Status literals on public pages are exactly \"supported\", \"partial\", or \"unsupported\". The literal is \"partial\", never \"partially_supported\". \"partial\" means low answer coverage or contradiction.",
+      "statement": "Status literals on public pages are exactly \"supported\", \"partial\", or \"unsupported\". The literal is \"partial\", never \"partially_supported\". \"partial\" means a cited span fails a support check: below-coverage, contradiction, or (with term aliases declared) incomplete content coverage.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/contradiction.py",
-          "version": "repo-file-v1:sha256:5f870270ce8b2894f091ffa07622602eb2fd6046b371a5cef88a5ee6b5ed7a67"
+          "resource": "repo://src/cite_right/core/results.py#L330-L370",
+          "version": "repo-lines-v1:sha256:ec44b077db28a7323f13d235bb59b9c698e12deba88236d98f57603aa7977efe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiMDc4NzI5ZmY2N2RlYjA4MzMxYTgzYTAxMzAxNjdjMGEzMWJmNjM3YTlhMDk4ZWZjMWNlMTM5YTM0Y2RhYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZTg4NGEyNjM1MjJlMjgyYTQ3NjI4NTM4OWUxODkwOTQxYjE5NjExZTVhYWZjOTY4MTYwZTg5YmM0OTBjYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNTMwZWRlNGYzZTg4MmQ2ZTg1ZTllNmE3N2JiYTI5NTk5OTk3MWU2NTk5NGU0ZTA0MWJjMDAzYjE1NzhkMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMzA2NDAyODQ2NTg1Y2Q0ZTJkMzdkYWQ4ZTc0ZDNkZGI0ZmMyMjFjYzcwZjk0ODI1NzM1MjE3ODgxYWYxMGEifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/citation_config.py",
-          "version": "repo-file-v1:sha256:85c8a0da601ce7345b778f16be6217717a9d4f503de80f7c89eff32cfb66afff"
+          "resource": "repo://src/cite_right/core/span_support.py#L100-L145",
+          "version": "repo-lines-v1:sha256:d0448d484538bf4e9deea1e4fd32da0aa5fae66825f9c8c4686fd738c359862b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOTJjNDJiODcwM2IwMjYxY2VkMTJkNDkxZDQ5ZDNiN2UyZTlhZDRhNGM0ZDIyYWIxYjNjMmQ4ZTBhNGFmMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5YjU5OWM4ZGFmNjVkOGQyM2E2ZmJlMTNmOGQwNjc1MDgzYjViNWM2NTFlNjg4ZjNlOWZlYzQyNmYyYjg0NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3YTY0OGJlNTVlMTQxNDU2MGZmY2Q4NmU3N2M2ZTAyODA0YjE5ZDViZTczZjRmNDU0ZmM3ODFjMjgyM2E1NTcifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L33-L36",
+          "version": "repo-lines-v1:sha256:507fe3605d882e0f6b8f5bebd61b5292b99e689c597d369dd203b05fe656609e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUzN2M1MGMxN2EwNjUzZWFjNjUyOGJkYjE3YmRjYmI3MzIzZDU5NGNmODJmZDU4ZDE4MjcwN2NhYzM5ZmFjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwNjNlMjk2ZDZjODQwYzQ3MzJlNDBhZTRlYzFmZjQzNDI4Y2QzYmYwMzEyZjdiM2ZmZGMyZGJlYWM3MWVkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI1MzQ5MGI1ZDVjNDdlYjU0YjJkMmFlMGQyOGYzYTI4NTVjZThmZWYxMjA1OGViODYxZGUwN2Y3YTJkM2M0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRiZWEwNDgwMGIxMjU4YWIzMTI2M2Q3NDM3MWMwMTA5NThlZTI4NzdiMTMyMTRlZjcyOTljMmZhZjdmNDBkZCJ9"
         }
       ]
     },
@@ -120,23 +152,31 @@
     },
     {
       "id": "claim_35b247039a484215acab280d047570d0",
-      "statement": "Openwiki/INSTRUCTIONS.md lists invariants that every public page touching them must preserve: public API align_citations and PreparedCitationCorpus with default supported_answer_coverage=0.6; half-open char_start/char_end with the source.text[char_start:char_end] == evidence equality; default/Rust path uses inverted index with rare-token intersect and Smith-Waterman localization; fallback path leaves inverted_index=None and uses lexical selection; embedder path may add non-index windows that still need Smith-Waterman and retrieval_support is not a Citation; Rust prepare still runs with an embedder when SimpleTokenizer and SimpleSegmenter are in use; contradiction downgrades to \"partial\" with citations, never \"unsupported\"; content-word overlap can emit a citation when sequential Smith-Waterman coverage is low; Data2txt field:value gets a second Smith-Waterman pass with gap_score=0.",
+      "statement": "Openwiki/INSTRUCTIONS.md lists invariants that every public page touching them must preserve: public API align_citations and PreparedCitationCorpus with default supported_answer_coverage=0.6; half-open char_start/char_end with the source.text[char_start:char_end] == evidence equality; default/Rust path uses inverted index with rare-token intersect and Smith-Waterman localization (on a Rust-prepared corpus the index lives in rust_corpus with Python-side inverted_index=None); fallback path leaves inverted_index=None with no rust_corpus and uses lexical selection; embedder path may add non-index windows that still need Smith-Waterman and retrieval_support is not a Citation; Rust prepare still runs with an embedder when SimpleTokenizer and SimpleSegmenter are in use; contradiction downgrades to \"partial\" with citations, never \"unsupported\"; content-word overlap can emit a citation when sequential Smith-Waterman coverage is low; Data2txt field:value gets a second Smith-Waterman pass with gap_score=0.",
       "evidence": [
         {
-          "resource": "repo://rust_core/src/lib.rs",
-          "version": "repo-file-v1:sha256:007205c3e5595e8f4fb446db55b9bd5b0f356a7459bfa3ce164578c34f960d85"
+          "resource": "repo://src/cite_right/citations.py#L1046-L1070",
+          "version": "repo-lines-v1:sha256:62e0356f36744bb90b8488f1d0ee95479c182d7ec135952feeb53ab0fa62b631:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0YTA0MmZiYjEyZDM2NWE4ODU2ZWYzNTVkODZiZTBiOTU0ODc4ZWUwZTU0OTgwZGMwOTY2MGM0M2I0YjNlNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyMWMyMjgyMzI1YWYzMmQwM2MyMjQwYThkNzE5MzNjODk4OGFlMTBiZGM5MDg4NmMwNDI3ODAyZWI3ZTAyMmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiZmYwM2Q3YTYwZjQ1YmNhNmI3MjY3ODg1ZTdhMzczZmQxYTRhYTcwMzdhOGViNTMxMWQ5Y2I0MzZlZmYwNzEifQ"
         },
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://src/cite_right/citations.py#L1272-L1324",
+          "version": "repo-lines-v1:sha256:57ce88352a2ad63f55c8e348dcf4cc5e5a0a962da619ff243e64763d02fcaff3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZmIwYTQ2MjBlZDhjNDY4NGZlZjVhY2FjNjY2NDViZjk1OTkyOGVjMzdlMDM3Njc3NzJlOGIwMzNlZmYwZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiMDhjYjVjYjUyNjQyNDhlOTczOTdhMDY5M2EyMDJkNjMzNWU1MTkwMzQwYzQ4MmRlOTVlMjcwMGIxZjZmMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MjJlZGJkMGYyMDEyM2QzYWEyNjM2YmZiNGMyMmMzY2RkZmJiZTBmYjZlYmYyYmI5MjE4ZjM4NTVmY2IwNmQifQ"
         },
         {
-          "resource": "repo://src/cite_right/contradiction.py",
-          "version": "repo-file-v1:sha256:5f870270ce8b2894f091ffa07622602eb2fd6046b371a5cef88a5ee6b5ed7a67"
+          "resource": "repo://src/cite_right/citations.py#L750-L800",
+          "version": "repo-lines-v1:sha256:ad79308e8f99f3e4e2a6ed3a6929589e54408c171f3730894dd62f62750c5e9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjN2QzOTNmMzUzODYyZjJhOWY5YzQ5ZTRmMTk3NzZjOGQ3MDcxZGI0YzlmNjkwMjQ5ZGFmYjExNDE2ZWY3YTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MzNhNzc2MGQ0OTM3NjM2ZTczODUzMzFhMzUxZmMyMWU2N2RmOTA5NWM5YjQxMzg1OTU0NDk0NWMzMDQ1ZTAifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py",
-          "version": "repo-file-v1:sha256:ed1affccdd3e7e2367f6807e8e33608aaa762b17ee7e460a9266430d0463dfee"
+          "resource": "repo://src/cite_right/core/citation_config.py#L72-L95",
+          "version": "repo-lines-v1:sha256:770a459670b2be75b45bcadb5a6d1d62b851fda64b4de82a9c0cfa3a8ceb38d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZmI1YWExMTFjZmY2ODE2OTNlMGQ2YzFjNGFkZjVkYWYxYWNkNDA3NDZkZTE4ZmY2YzJmYzQwMGRjYzgxM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3MmFmY2MxMmFkYTE4MzRkMzkyZTI1MzM3OTlhZGYzNTkzOTAzZGMxOGI5MDU4ZDlhNzU5MWQ2ZjYzMDZhOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxOWViYmUwOTU0N2VhYTcwMThjYzE0Y2Y3ZGM1YWMyNDI0NzhjODI1OGZiYmJlYzkxOTEyMTQxZTM2NTc2NGIifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L147-L294",
+          "version": "repo-lines-v1:sha256:38b6b4f7baf77e9f9145623d135b6211ce0dcae7c122c14427860bb5e2eabfa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ4LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4YmViN2ZlNDUzZjg0M2RjMGMxYWRiM2VmYzFmOGE3OTIwOTVkMWMxZDM5M2VhNWFhMDUxYWQ2OTRlNjI2NWQ4IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzOGZiOTFkOWY5NWU1OThmODQyZTNmMzBkMGI4OGFiYWMyMDVjODRjZWU3Yjc2Nzg3NTMyNjdmYTc5ODlkZTEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2YmNjYTc4Y2FhOTRkNTMxZWQ0NmVhZWI0NTkzOThhZjUyY2I0OTFjMWExYzA5NGNhYmZhMDRmMjJkNmFkMjM4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0OWY1NjY2MjE1Nzk3YzEyMDUxNzE2OTdlNmI0NTJlNDMzMDI0MThjYjBhMThmMGVlODFhZWJlY2FkOGIzZTVhIn0"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L114-L145",
+          "version": "repo-lines-v1:sha256:9ae97018be093c8f9aa06b218e3ecadb9c7efa81775cb8e6bb8e2b3549b970ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxZjMzOWE1YjE3NTY3YmFhNWVkODk5OGYwOWEwYmNlYThkNjU5ZjI5MWUxOWRiODc1NzU4YjZiYTU2NTQ3NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5YjU5OWM4ZGFmNjVkOGQyM2E2ZmJlMTNmOGQwNjc1MDgzYjViNWM2NTFlNjg4ZjNlOWZlYzQyNmYyYjg0NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5YzQ2YTVjZGU0OGE0NmJiNmRhMDNhMzdiMzI1ZmRjYjJkYWU4OTkwNmY0NGM0ZDhkY2Y1OWE3MDEyYWI2NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3YTY0OGJlNTVlMTQxNDU2MGZmY2Q4NmU3N2M2ZTAyODA0YjE5ZDViZTczZjRmNDU0ZmM3ODFjMjgyM2E1NTcifQ"
         }
       ]
     },
@@ -145,14 +185,162 @@
       "statement": "Agents must not generate a second public tree such as architecture/, operations/, or workflows/. Extra depth for agents belongs under openwiki/testing/ or not at all.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/__init__.py",
-          "version": "repo-file-v1:sha256:d5aee04ba747603020968cca58ba3c52dd717454f78f5fe6fbfdfd3353bb8a3c"
+          "resource": "repo://mkdocs.yml#L79-L106",
+          "version": "repo-lines-v1:sha256:5ab879b656020329a684faa3e1c47bf8a7f2473f03b2a0431c314aa0ec36b331:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYTVkZTZkNDk4MGY0MWMzYTIyN2QyN2Q3YWU2YzhjMzJkMWM0MDkxODQ3NjU5OWQ1NzQ0ZjQ2MmFlNDMyNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkODA0OWJiNzI1Njg5ZDM1OTc4ZjllNDcxMWFmOTM1ZmY1ZDMyYjcwNGE3OTA5MTA0MTdlNWMxMDg2OGEzMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZjMyNDEyYjBlZTAxMDNlNWZlMTJkNDM5ZWQwMWQ2M2Q1YjkxNDJhNmU3YzJlNTRlN2ZiYTU2NTJiYmZmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L24-L52",
+          "version": "repo-lines-v1:sha256:3b58a8195d5b38449d7f921c5eaa74952ae7dd0287cec20a3b1d3c3003c355a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhOGVmNzgzZDdjMTYxMjY5MjVjZjZiYTI1Y2Y0NjI5MTgzYTA4OGNlZWVkZTExYWJiNGNhZmJiNzg5ZGIxZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MTFkMGFlZjE1YWE3MWE0ZGJlMTgyYTNjMjY4OGU4MDJiNTk1ZDRjNTI4ZjZlZDEwZWIwNTdmZWQyMTVkMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWJhYzYxYzYxOGRhZTdmZTVhMWIwMWIyZWViMzc4ODZlYWNkMzczMDBhMDFhZDk2NDQ5MjkwYjliMmFkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYjM4MTg3ODBlYzEzM2IwMGFhYmU0MTdhMjUzZDk3NTI1ZWNhYjVjOGRiZjIzNzJjYWMyYjhjNDE0ODhmNzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2ea9af037e24804a3d7c64da5f833f2",
+      "statement": "The current release is 0.5.0: cite_right.__version__ and pyproject.toml both say 0.5.0, requires-python is >=3.11, core dependencies are numpy>=1.24 and pydantic>=2.0, and 0.5.0 ships abi3-py311 wheels, linux/aarch64 wheels, and an sdist.",
+      "evidence": [
+        {
+          "resource": "repo://docs/index.md#L52-L70",
+          "version": "repo-lines-v1:sha256:20f9b3b8f3d20c32c04dc0dcb58ac44686a915ee24259aefefe6011229dd5198:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyMThhOGY2YjE1ZGY4NDY2MmMwMDQ0NTY3NjhlZTI3OTFlNThmYjY3MDY2NTc3ZjQxYzY1MDhlMDM1Y2NiZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVmMjkzZTNhZTNkYTRlNTFiN2YxYjUwNGQ1NjI0MTk0YjRjZGQ2NGQwNzRkODMzNTg0M2NmNGJiNDQ2MWIzMTAifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L1-L20",
+          "version": "repo-lines-v1:sha256:56a083ba898e22647002397e623979c54d393365657406c40c982480e31d4759:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMmE4MWMzODM2ZWRlZjJkMGJhMTFkMjM1M2ZiNmRhYmM3NzcxNTBhN2NhODNlYTBkOWU5YTcwMzEzZmVhYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MWI5ZTRlYTRhNjFjNDNlYTAyMDY2YzA4OTcyZjBiY2QxNTMyMTBlNmYyZWRhMzQ1YTc5Y2NiNjE3Y2U5NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkZWE3MWRjYWMzM2YxMTdkOGNiZjg1M2NlZGFkNDVkOWIzN2JkMWI3ZTkyN2RmMzFhMTUzYjM0NjkyOGY4MmQifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/__init__.py#L56-L139",
+          "version": "repo-lines-v1:sha256:ae25a58a63e971d45ef729a2c149771525fc26a1e2ea38df48a2770321b8f3ad:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0OTk3NTVmNDM4NzRkY2E4MTU2NGFkOTgyMzdlZmUwNGMwMjcxODgyZWZlZjE4MGRmZDFjMDBiOTliOGI2NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3NjFiM2MwOTIzZTFjNGQzZWJmOGM5ZTA3MzdkNGU4YWMxNjNhNzNmMzhkMjY3NWNjMGNmNTBhY2IyYjM1M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b9aa795a29f429fb64496ac731737f4",
+      "statement": "mkdocs.yml has 22 nav entries: the 18 public paths copied from openwiki/ (Home plus 17 content pages), plus four docs-only entries that are neither generated under openwiki/ nor copied by the publish script - the 0.5.0 upgrade guide at docs/upgrading/0.5.md and the three docs/api/ mkdocstrings pages (api/core-functions.md, api/data-models.md, api/configuration.md).",
+      "evidence": [
+        {
+          "resource": "repo://mkdocs.yml#L79-L106",
+          "version": "repo-lines-v1:sha256:5ab879b656020329a684faa3e1c47bf8a7f2473f03b2a0431c314aa0ec36b331:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwYTVkZTZkNDk4MGY0MWMzYTIyN2QyN2Q3YWU2YzhjMzJkMWM0MDkxODQ3NjU5OWQ1NzQ0ZjQ2MmFlNDMyNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkODA0OWJiNzI1Njg5ZDM1OTc4ZjllNDcxMWFmOTM1ZmY1ZDMyYjcwNGE3OTA5MTA0MTdlNWMxMDg2OGEzMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZjMyNDEyYjBlZTAxMDNlNWZlMTJkNDM5ZWQwMWQ2M2Q1YjkxNDJhNmU3YzJlNTRlN2ZiYTU2NTJiYmZmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L24-L52",
+          "version": "repo-lines-v1:sha256:3b58a8195d5b38449d7f921c5eaa74952ae7dd0287cec20a3b1d3c3003c355a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhOGVmNzgzZDdjMTYxMjY5MjVjZjZiYTI1Y2Y0NjI5MTgzYTA4OGNlZWVkZTExYWJiNGNhZmJiNzg5ZGIxZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0MTFkMGFlZjE1YWE3MWE0ZGJlMTgyYTNjMjY4OGU4MDJiNTk1ZDRjNTI4ZjZlZDEwZWIwNTdmZWQyMTVkMjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNWJhYzYxYzYxOGRhZTdmZTVhMWIwMWIyZWViMzc4ODZlYWNkMzczMDBhMDFhZDk2NDQ5MjkwYjliMmFkZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwYjM4MTg3ODBlYzEzM2IwMGFhYmU0MTdhMjUzZDk3NTI1ZWNhYjVjOGRiZjIzNzJjYWMyYjhjNDE0ODhmNzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_45179ecbe2c84189aed7421e6fd88d4f",
+      "statement": "The 2 agent-only pages are openwiki/testing/pytest-markers.md and openwiki/testing/contract-tests.md. They are denser than the public pages, may mention openwiki/ paths, and are never published to the public site.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L172-L199",
+          "version": "repo-lines-v1:sha256:978f62c66738c436c7f61bf49c83221bb9b3069d0eae22bb46326ee96ec7d668:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZTQzOWE0NzUwMzQyN2E0Yzc5ZjliZDNjM2MzZmMxZjkzZmQxZTdiNGM3YTE1MWQ1YWZhZDA0MDJkMWE4ZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNzA1YmQzODM1MzI1YzNlMzQwYzBlOTg2NDI2YjRkZTY2NjQ0ODFkMTAxYzdjYTVlZmZiYmFlNWE5NDlmNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1N2Y0NmUzYjJhZWY3NzgzYTk2ZjBkYjAwZWVkOTI3OTg5ODg5OWJlZGRmZTJlNzZmNmIxMjRiZjA0ZDQ0MTkifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L54-L70",
+          "version": "repo-lines-v1:sha256:c65b71ea3a54779a0fbff9ddf2c9c4a9705b5f49ca12aced168babbc08c590e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzg2NWU0ODYwNzUwNjM0OTAwY2ZiOGFkN2EyYWFiMmFiN2JiZDFhMTM0MWRiMzQ5ZWQyZDRmMzdmMWRlZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyZDdlZjBkZTZkNjRlY2IyY2UyMDY3NGQ1YjBhYWJmYjg0M2FmYjYzYzYwZDNlMmRkODFkYzkxYzFkMzEzMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2YjA1OTc1NzU2NWM4NDI5N2Y0ZWVlODc0NTAwYmE3MjVkZmQwZTJiODdkNDBiMDdkODNhNGU1YTk2NWMxNDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_365096348c0a460e80ac16f1f01a0a7e",
+      "statement": "The only allowed measured numbers on public pages are: 50-case pack with no embedder, p50 wall about 12.4ms versus about 175.8ms in 0.3.1 (roughly 14x), spp 81.3% versus 83.4%; RAGTruth test 2,675 answers, false-supported on gold hallucinations about 1.6%, unsupported precision about 14%. Any other latency or quality figure must be omitted.",
+      "evidence": [
+        {
+          "resource": "repo://docs/advanced/performance-tuning.md#L1-L80",
+          "version": "repo-lines-v1:sha256:c09c0c7e961f0447d6a4986fcf824ddd16d1c53c1a950f28d9198b86442a15ec:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllYWQxNDY5NWVhZGMyOWQ4ODhjY2JhM2M3YTE5NjY4MmQ5ODk5MTk4ZTE4YTlkY2FlYzE1MTk1MzI1NTZlM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZDI4Yjg0ODZjYTU5YTE1Nzg1Yzc0MDhhYzc1MjE1NTQ4N2NiYTFiZGRmYmM3ZmQ0MzkzMmJkMDc0NWQwMjAifQ"
+        },
+        {
+          "resource": "repo://docs/concepts/hallucination-detection.md#L1-L80",
+          "version": "repo-lines-v1:sha256:790dbdc5e3ce7161c1812d830ff94ea1ab8c8179284caa100e7dd300bd1d977b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NzdmYzFiMzFhN2EwNTQwMzVhNzRjNGI5OTFiOTZkZDllZWE4M2MyN2JmZmNhOWY1MWEyNjBmYjk2YTdmMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiMGMwY2I1ZDJhNzA5ODZmM2VlMWU4ZmQxNjMzZWYwYjMyMTMyOTk5Y2I4MzllOTdiYjdlZDlkNWE4NzExZDkifQ"
+        },
+        {
+          "resource": "repo://docs/index.md#L35-L45",
+          "version": "repo-lines-v1:sha256:ea3bb056897dc6adb7f017198a7a82e740417096cea07d2382e969bb65b4056c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZDUwOWRjMzE0ZTI2MWE2NTgxNjIwNDZkYjFkN2Y5YTRlZjJjMTBlNGY4NGE3MGQ1YjQ4ZjgzNDA2NDNjM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzMmZkZGNmMjFiZGQ2ZTk0NTkwOWMwYzdlOTQxYjI3OWY2NjMxNWU1MjMxMTIyNjMwMGYwMWNmNjYxNTZhZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxYTRkOTBlMTgzYTk1NWVlOGJmNTQyY2NmODc3ODEzY2ZmMDA1NGY5NGJjMTU2MjgxNjM0MmI5NDgyNGQ5YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1OTIyZWFkMzU1YzZkYjE5MDgwMmE5ZjNmNjg4NWRmMzEyMWZhOWQ1MGZlODMyNjc3MjdlYmZkZTg1NjJkZmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39da334fe3ed486a85833c99ccd2a5a3",
+      "statement": "In 0.5.0, CitationConfig adds the opt-in fields report_possible_source=False and term_aliases=() with alias validation; with aliases declared, supported also requires content_coverage == 1.0 on the best citation, and report_possible_source exposes status_reason, contradiction_checks, and a possible_source hint on non-supported spans without changing the status mapping.",
+      "evidence": [
+        {
+          "resource": "repo://docs/upgrading/0.5.md#L23-L39",
+          "version": "repo-lines-v1:sha256:de414a4d69fcc07a94a89869e7f0ea92fd22a82bcf9d1979d59ee8c1c4dd4947:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNjIzMGNhNzU4N2UyY2U0Yzg0OGMzN2ZlMWFiNDVhZDRkYzc4OTI5MzgzNGRhMjMyZjJmOGQ2YzgyYTQ0ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiMmQ4YThiOThkYjhkZGRhMjU3N2VlNmE2Y2EzNWY4YzcwMDA1NGQ5MDkxOWZhZWJkNGViZGExNjdmOWQ1ZWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwMGRiMDM3ZTYzZDM5NzY2NmFiMDUyNjM1YzE5ZTY4YTU4NThlOGEzZTQ3NzM3OWQ0YmU4NzE2MjMyYWUwZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMzY4MmQ2NTI5OTk1MjhjODRhOGZkMTlmMjc3MTQzMDZmMmE3YTk2MTIxZDQ2YzQ0NDljN2U5ZWQ1M2M1MzQifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L95-L125",
+          "version": "repo-lines-v1:sha256:43c4b3aa876970c95e82963c20c6df8a02191438cbb53a418ca8ab2eabc50712:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ZmI1YWExMTFjZmY2ODE2OTNlMGQ2YzFjNGFkZjVkYWYxYWNkNDA3NDZkZTE4ZmY2YzJmYzQwMGRjYzgxM2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NDJkY2M1OTBkNzY5ZjNiNjdlMTZhZjQ5ZTZiYmU3NmVkY2JjNWYzOGNmZDM2MTZkNWU3ZTA3NjQwZmNlZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwNmUyY2QwNjc3YjhkMTM1MTI1NDQxYmMzZWNjNDViNDhiYzU2NDliYjUzYzIzMGZiYjYyNWE4OWY4MmIxOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFjNGNiZDJjMjVjYmQ0NDRmZDE0ZDEyOGEwNDJhMTZjMDg4MzQ1ZjczYjQ5YzI4NTNjZDRkNWE5NzI0ZTQzNzEifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L128-L145",
+          "version": "repo-lines-v1:sha256:9e0ff96c1699dea06cfcb7634241042aeefda9cf85174971b845ba494821959b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0NWFkZDQ2MTVjOGFiZGMzMGQ4OWQwMmJjMmZkMzMzMjU1NGZhZmIzZWRmNjgyYzk5Mzc3NGNjMDMwNTJmMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5YjU5OWM4ZGFmNjVkOGQyM2E2ZmJlMTNmOGQwNjc1MDgzYjViNWM2NTFlNjg4ZjNlOWZlYzQyNmYyYjg0NzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3YjBlYmRjMGQ0OTQxNDUwOTk2M2UxYWQ1YjU0ZmU5YzkxNjJiMGJkYjBiMDRmZTQ4ZmJiOGE5YzJjODFhMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3YTY0OGJlNTVlMTQxNDU2MGZmY2Q4NmU3N2M2ZTAyODA0YjE5ZDViZTczZjRmNDU0ZmM3ODFjMjgyM2E1NTcifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L33-L36",
+          "version": "repo-lines-v1:sha256:507fe3605d882e0f6b8f5bebd61b5292b99e689c597d369dd203b05fe656609e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUzN2M1MGMxN2EwNjUzZWFjNjUyOGJkYjE3YmRjYmI3MzIzZDU5NGNmODJmZDU4ZDE4MjcwN2NhYzM5ZmFjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwNjNlMjk2ZDZjODQwYzQ3MzJlNDBhZTRlYzFmZjQzNDI4Y2QzYmYwMzEyZjdiM2ZmZGMyZGJlYWM3MWVkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI1MzQ5MGI1ZDVjNDdlYjU0YjJkMmFlMGQyOGYzYTI4NTVjZThmZWYxMjA1OGViODYxZGUwN2Y3YTJkM2M0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRiZWEwNDgwMGIxMjU4YWIzMTI2M2Q3NDM3MWMwMTA5NThlZTI4NzdiMTMyMTRlZjcyOTljMmZhZjdmNDBkZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ff9303893950459399b716a247c4b898",
+      "statement": "The Python/Rust parity contract now has four layers: alignment-tuple parity in tests/test_alignment_rust_parity.py, backend status and coverage parity in tests/test_backend_status_parity.py, status semantics and diagnostics in tests/test_status_reasons.py with tests/status_reason_fixtures.py, and tokenizer and alias semantics in tests/test_tokenizer_rust_parity.py, tests/test_paraphrase_alias_fixtures.py / tests/paraphrase_fixtures.py, and tests/test_term_aliases.py.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_alignment_rust_parity.py#L1-L60",
+          "version": "repo-lines-v1:sha256:d9b5724ee3ff601ab12ea57579dbdd686ce8944bd042fee0e16afab2f518a268:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhYWE2YjJiNDk1Yzc1NjMzYzk1OGI1OGE2NTM1YmQ2NTU4YTRjYmQwZjI0ODc4NDMwZDBjNzg5ZDg0ODZmYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxOTM1OTI2MGFkMmM4YTEwMzIyZmU1YjgzOGZiMDE0N2FmZDhkZmEyNzRlMDhkYjJjYzVmYzkwOGFlZWI1ZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkMmNhNzA2MWY2NDU2ZGQxNDUzOTVjOTE1ZDg3N2Y2NTRjODMyZGRiNTAwZWRjZTZmMjNiZTM1NDYzYWRiNGQifQ"
+        },
+        {
+          "resource": "repo://tests/test_backend_status_parity.py#L1-L40",
+          "version": "repo-lines-v1:sha256:a639a432fdfd9d7346f9814791263686c8eed68cb3d82ddaac63be97a252939d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmZTc5ZGMzNzdmNGZlMGE0ZTkzYzUyZGJjODhjZmM4ZDkzMDM4NTg3YmM0YTg4MmU0NzkyNmUzYzNiNmQ5ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZjE2ZDQ0ZDRiZmUzNmM3NDkzYjRkNTgyZjAyNzNkY2M1Y2RiMDMwNzJkM2RmNTQ4MGU2M2UyMGY3Y2Y2NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMDExYTRkNzc4YjZkMjc4Y2NiNzIwNDc2NGQ1OTZlNGIwMTNhY2EzODcwZTUzZmQ5NzE5YjY5ZWQ4N2FkMGYifQ"
+        },
+        {
+          "resource": "repo://tests/test_status_reasons.py#L1-L40",
+          "version": "repo-lines-v1:sha256:4bbc64e5746646f8b5a012b6f47953694f5eaf411f8f19b221ee79363ad4f15f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxYmE0NzI1M2MzOThkNTRmY2M2MThjYzg0OWE2YWY0ZWQzODIzNTI4ZTg5YTE0N2M5ODgyZjRiNDVlYzUxODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczMDZlYjllMDI4OTE5NjdmNGU5ZjY4MDY5MzU4ODljZWI2ZGFmY2I0MzgyYTdhY2U0YTNkMmU3ZWIxNmFkMjIifQ"
+        },
+        {
+          "resource": "repo://tests/test_term_aliases.py#L1-L40",
+          "version": "repo-lines-v1:sha256:d31bd9550dc4ccfb00fdbd9c2e401112389954646ebde250872be02c0a97097c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMTEzYTRiOTUxN2I3YTVhY2JlYjkzNjIyZDY2NjEyNWVjOTI3YjJhOTRiNjc0ZjJmMzE0YjljNTczOGMyOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyYmYzZjZkYzY0ZTAyMzg0OGJhYTIyNDRjYTFlZTc5YjI2OWMxYzYwNjM1ODQxNDQ2MmFkMDViMTdlNDA3NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMGNlOWE4M2NiNDJmYTE0MzA0OGI1ZjhjZmY4YWFhZjhhZDliY2RkM2IxM2RhYzZhZWVjMTRiMjhlZjY3OGIifQ"
+        },
+        {
+          "resource": "repo://tests/test_tokenizer_rust_parity.py#L1-L40",
+          "version": "repo-lines-v1:sha256:3feadddf7a80645e876b3b7de23144496746d88c379906e77cf84e93cb345624:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NWI1N2U1MTY2OTYyOTdlNDQwMDI0ZTZmMGU1YjZjMTI0YmRkYTEyNjJiNmM5YzI0ZTYwNzE1MWQyNzJiNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiZWU5MWY2ZmVkMjY3ZTkxOWNkZGQ1NmIwZmY1ODBiOTMwM2QyMWEzMzBmMzRjNGY3NzUzOGFkNTZhNzM5OWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1e424b002fe45b8889d1c398a8c488a",
+      "statement": "Marker registration in tests/conftest.py is not gating: pytest_configure only makes the seven marker names known, pyproject.toml does not redeclare them, and actual skipping comes from the requires_* skip decorators, the rust_core/rust_core_with_blocks/spacy_nlp fixtures, importorskip, and local gates.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L70-L79",
+          "version": "repo-lines-v1:sha256:3cb3b4eeb5efc03aa7da25281e0e520c78acf0b391267c5d856a8d1b124108b0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwOTMwMzZmYzFhYzg0NDdiM2M3MGU1Yzc1YTcxMjVhOWRiZjUyZDA2MzcyNjBhZTNmZDlhMjVmOGRiMzQyZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMmVmNzlhNDkwMTJlMGE0ZWNhNjUwZDRiNGYwNGFkYzA1YjIxM2NjYzg0NjA1NGY2OGI1YThlZDIwMjM1MzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYmU2NjkwZTI4NmU3ZTk3YTY5ZTRkYTI2YWY3OTExZGNiMWFlZjE1NWUyYWY1YmQwZWIzNjkzYWVhNGY4NDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0NzEwOWI4ZTJjZjEyY2VjNThhOGJlNjg1NGRhMjU3YmZkZWJmYjBmNWE0NTVhMWIzM2MyMTdhYzVlMzYwMjYifQ"
+        },
+        {
+          "resource": "repo://tests/conftest.py#L21-L33",
+          "version": "repo-lines-v1:sha256:684c79cf448cc0bc3acd51426f21774776ee3b37fc8e448ec6198332818c6f9b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ0MDNhNmZmOWE4OTMzNGIxNmQwMDRjOWRmMTI5ZjRlNzFiMGI0M2I2ODM5ZTU0M2I2ZTY1MGVlZTc1YmVlMTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3ZGZmODBmMzM1MDNkMTAwYjM3MWY5MjFkNWJjZjQ2OTVjNmFhOWIyZWJmNDNkNmM3ODFkODcwNjQ3MWE5MDkifQ"
+        },
+        {
+          "resource": "repo://tests/conftest.py#L40-L100",
+          "version": "repo-lines-v1:sha256:b9aec402d91db5ffd80b1ed07bee9bfaaf5658cf92b6c188ee412ee256418584:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NGJlOGFlYTRlNGU5Mzc5ZmJjNTJlY2NmMWI4YTMxODYwNjY2N2U4ZGM4YzlkNzEwZjhjMzA4YzA5YTUxYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlY2EyYmIwZWRiNGFjMGQ0YzQ0MmYzOTRlMDM2ZGE0ZjUyMDQ1NmU2NzE3ZmZlNmRjNTUwZDE2ZGI0NjhhMGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlMDFlMDk4MTAyZTc0NDkxMDA0NTI1ODE4YmQyNTE5MjEwMTU2ZGUxYmZlMzY2YWQ3OWE2ZGIzODY2Zjc0NzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5aef0bb6c8694ffeb907f945278dbdc8",
+      "statement": "The internal cite_right._core surface declared in src/cite_right/_core.pyi includes align_pair, align_pair_details, align_pair_blocks_details, align_best, align_best_details, align_topk_details, align_batch_details, align_batch_blocks_details, rust_tokenize_and_prepare, rust_build_citations_fast, PreparedCorpus.build_citations (both builders require query_stopword_ids and accept an optional AliasRemap), AliasRemap, InvertedIndex, and PreparedCorpus accessors such as query_index and get_candidate_tokens; align_batch_with_match_blocks is not declared there.",
+      "evidence": [
+        {
+          "resource": "repo://docs/upgrading/0.5.md#L40-L51",
+          "version": "repo-lines-v1:sha256:e567ae176bfd55e8116668baad809b272fcf36ff7f7df32a7671ca0ed89f48aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMzQ2M2E5YWNlYjNmZjQxODdmYTBjZTJmYWQyNTc3NGYwMTNlZmRhMzI5M2M5NTAxMTE4MjliYjc3MjQ0NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YzE5MTMwZGVkODI5YzMwYWQ5NmU1NGE0OTNjODdkODMwM2Y0ODAyNTM0NzE0MGVmYTAyYWZmNTZlMWM3ODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMjdiMDdjYzk4YjMyNjJhZDZlNWVmZjZkOGMzOTMyYzA2MGQ5ZWRmN2ZkNDJkNDdjNmJhNzAzMDIyNDFkN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/_core.pyi#L125-L268",
+          "version": "repo-lines-v1:sha256:b3501238fc2bdeedc1572191606741cd1e6eee015c99825168b2f0667e9c8427:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQ0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI1YjkzZTNjZGNjNjVkNDBjNzc1ZjhkMTYwMWM4NTNmYTRmY2E5ZmJhMzcxYjI4MzI1NzUzMGJhMWQ0OTk1ZmY1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxZDc1ZTcyOTk2Yjc0ZjBmMjI0YWE0MGI0MmEwMzhlYTdiMjNkYzA2MzU4M2JjYTU0NjYyYWZkYmVkNjdmYWJiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1Y2UxM2Y2MzE4ZTE3Y2RmYTlmZGY4ZmUwODVhM2NiYWQ1NjM5YmEzYTllMzRmNmY2NmQ0Y2EzNDQ0OWQ1YjQ3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T00:56:58.843Z"
   }
 }

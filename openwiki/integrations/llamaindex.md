@@ -1,26 +1,36 @@
 ---
 type: integration-guide
 title: LlamaIndex Integration
-description: How to feed LlamaIndex retrievers into Cite-Right — convert TextNode and NodeWithScore lists to SourceDocument with from_llamaindex_nodes, preserve chunk offsets with from_llamaindex_chunks, and call align_citations. Covers the id_key fallback, the file_name default, start_char_idx handling, and LLAMAINDEX_AVAILABLE.
+description: How to feed LlamaIndex retrievers into Cite-Right — convert TextNode and NodeWithScore lists to SourceDocument with from_llamaindex_nodes, preserve chunk offsets with from_llamaindex_chunks, and call align_citations. Covers the id_key fallback, the file_name default, start_char_idx handling, chunk source_index and declared-end diagnostics, and LLAMAINDEX_AVAILABLE.
 tags: [llamaindex, integration, from-llamaindex-nodes, from-llamaindex-chunks, source-document, source-chunk, text-node, node-with-score, file-name, start-char-idx, align-citations, rag, retriever, query-engine, is-llamaindex-available]
 verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-26T03:32:47.432Z
+  - by: openwiki/0.9.0
+    at: 2026-12-12T00:56:58.843Z
 sources:
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
   - id: openwiki-source-0d7249770abeac51acffd6d9
     resource: repo://src/cite_right/__init__.py
+  - id: openwiki-source-9420301e9a6eeb80c89f2f99
+    resource: repo://src/cite_right/citations.py
+  - id: openwiki-source-376cf838d701ccf9f40efc03
+    resource: repo://src/cite_right/core/citation_config.py
+  - id: openwiki-source-b3431af41a97a9253d6038b0
+    resource: repo://src/cite_right/core/prepared_corpus.py
   - id: openwiki-source-32f69dac67cf7ab0d63041c2
     resource: repo://src/cite_right/core/results.py
+  - id: openwiki-source-5efe25e83718d5c05dbced26
+    resource: repo://src/cite_right/core/span_support.py
   - id: openwiki-source-6bdbae01887b73d94b8375db
     resource: repo://src/cite_right/integrations.py
-generated: {by: "openwiki/0.4.0", at: "2026-08-26T03:32:47.432Z"}
+  - id: openwiki-source-fa870c43cb320c9eee84e785
+    resource: repo://tests/test_integrations.py
+generated: { by: "openwiki/0.9.0", at: "2026-12-12T00:56:58.843Z" }
 ---
 
 # LlamaIndex Integration
 
-LlamaIndex retrievers hand back `TextNode` and `NodeWithScore` objects from `llama_index.core.schema`, each with a `get_content()` method and a `metadata` dict. Cite-Right ships two adapter functions that turn those into `SourceDocument` and `SourceChunk` so you can call `align_citations` on the result without rewriting your pipeline. The adapters live in `src/cite_right/integrations.py` and are also exported from the top-level `cite_right` package.
+LlamaIndex retrievers hand back `TextNode` and `NodeWithScore` objects from `llama_index.core.schema`. Cite-Right ships two adapter functions that turn those into `SourceDocument` and `SourceChunk` so you can call `align_citations` on the result without rewriting your pipeline: each adapter unwraps a `NodeWithScore` wrapper to its inner node, then reads `get_content()` and the `metadata` dict from that node. The adapters live in `src/cite_right/integrations.py` and are also exported from the top-level `cite_right` package.
 
 This page walks the two conversions, the `id_key` and `start_key` / `end_key` knobs, what happens when offsets are missing, and the full pattern for a LlamaIndex query engine plus a `CustomQueryEngine` subclass. The underlying I/O contract is in [Citation Alignment](../concepts/citation-alignment.md); the chunk-rebase offset convention is in [Custom Sources](custom-sources.md). The parallel LangChain adapters are in [LangChain Integration](langchain.md).
 
@@ -29,7 +39,7 @@ This page walks the two conversions, the `id_key` and `start_key` / `end_key` kn
 The LlamaIndex adapters import `llama_index.core.schema` at module load. If that package is not present, the import paths are still exported but resolve to `None`, the `LLAMAINDEX_AVAILABLE` flag is `False`, and the adapter functions raise `ImportError` with a hint.
 
 ```bash
-pip install "cite-right[llamaindex]==0.4.0"
+pip install "cite-right[llamaindex]==0.5.0"
 ```
 
 The extra is `llama-index-core>=0.11.0` (see `pyproject.toml`). You do not need the full LlamaIndex distribution; `llama-index-core` is enough to use the adapters with any LlamaIndex retriever or query engine (`VectorStoreIndex`, `SimpleDirectoryReader`, the `llama-index-integrations` readers, etc.).
@@ -60,7 +70,7 @@ if isinstance(obj, LlamaIndexNode):
 
 ## Converting Nodes
 
-`from_llamaindex_nodes(nodes, *, id_key="file_name")` takes a sequence of LlamaIndex `TextNode` or `NodeWithScore` objects and returns a list of `SourceDocument`. The text comes from `node.get_content()`, the metadata is passed through unchanged, and the `id` is read from `node.metadata[id_key]` — falling back to the node's integer index stringified when that key is missing.
+`from_llamaindex_nodes(nodes, *, id_key="file_name")` takes a sequence of LlamaIndex `TextNode` or `NodeWithScore` objects and returns a list of `SourceDocument`. The text comes from the unwrapped node's `get_content()`, the node's `metadata` dict is handed through to `SourceDocument.metadata` unchanged (the adapter adds, removes, and transforms no keys), and the `id` is `str(node.metadata[id_key])` — falling back to the node's integer index stringified when that key is missing.
 
 The function unwraps `NodeWithScore` transparently: when the element has a `.node` attribute (the `NodeWithScore` shape that `Retriever.retrieve` returns), the adapter reads `get_content()` and `metadata` off the inner node and discards the score wrapper.
 
@@ -81,7 +91,7 @@ nodes = retriever.retrieve("What were the quarterly results?")
 sources = from_llamaindex_nodes(nodes)
 
 # Generate answer and get citations
-answer = generate_answer(query, nodes)
+answer = generate_answer("What were the quarterly results?", nodes)
 results = align_citations(answer, sources)
 ```
 
@@ -141,7 +151,7 @@ for source, node in zip(sources, nodes):
 
 ### Metadata Preservation
 
-The full `node.metadata` dict is copied onto the resulting `SourceDocument.metadata`. Cite-Right does not read it during alignment — it is opaque to the pipeline — but your application code can read it back to recover anything the retriever or splitter attached: file names, page numbers, retrieval scores, custom tags.
+The node's `metadata` dict is handed through to the resulting `SourceDocument.metadata` unchanged — the adapter filters and transforms no keys. Cite-Right does not read it during alignment — it is opaque to the pipeline — but your application code can read it back from the `SourceDocument` objects you keep to recover anything the retriever or splitter attached: file names, page numbers, custom tags.
 
 ```python
 sources = from_llamaindex_nodes(nodes)
@@ -151,7 +161,7 @@ for source in sources:
     print(f"ref_doc_id={source.metadata.get('ref_doc_id')}")
 ```
 
-Metadata round-trips through `align_citations` unchanged, so it is the right place to keep any retriever-specific extras you want to expose in your final answer payload.
+Metadata lives on the `SourceDocument` (and `SourceChunk`) you built, not on the alignment results: `normalize_sources` does not copy it into its internal normalized sources, and `Citation` / `SpanCitations` carry no metadata field. Keep your own reference to the converted sources (or a lookup by `source_id`) and read the extras back from there when you build your final answer payload.
 
 ## Working With NodeWithScore And Raw TextNode
 
@@ -203,7 +213,9 @@ from_llamaindex_chunks(
 ) -> list[SourceChunk]
 ```
 
-`start_key` and `end_key` default to `"start_char_idx"` and `"end_char_idx"`, matching the LlamaIndex splitter convention. If the node has `start_char_idx` but no `end_char_idx`, the adapter computes the end as `start + len(content)`, so a single-offset splitter still produces a valid `SourceChunk` range.
+`start_key` and `end_key` default to `"start_char_idx"` and `"end_char_idx"`, matching the LlamaIndex splitter convention. If the node has `start_char_idx` but no `end_char_idx`, the adapter computes the end as `start + len(content)`, so a single-offset splitter still produces a valid `SourceChunk` range. Explicit `None` values are also treated as missing: a `None` start becomes `0` and a `None` end becomes `len(content)` — note the asymmetric end fallback, which uses `len(content)` rather than `start + len(content)`.
+
+`from_llamaindex_chunks` also sets each chunk's `source_index` to its position in the input sequence, so `Citation.source_index`, `RetrievalSupport.source_index`, and `PossibleSourceMatch.source_index` identify the chunk within the converted list. The chunk's `doc_char_end` additionally becomes `declared_doc_char_end` during normalization and bounds the `possible_source` diagnostics: a hint whose passage end would fall beyond the declared chunk end is suppressed rather than reported. See [Custom Sources](custom-sources.md) for how the pipeline consumes these fields.
 
 ### Why from_llamaindex_chunks Omits document_text
 
@@ -225,12 +237,25 @@ parser = SimpleNodeParser()
 nodes = parser.get_nodes_from_documents(documents)
 # nodes have no start_char_idx / end_char_idx in metadata
 sources = from_llamaindex_chunks(nodes)
-# sources[0].doc_char_start == 0, doc_char_end == len(chunk.text)
+# sources[0].doc_char_start == 0, sources[0].doc_char_end == len(chunk text)
 ```
 
 ## End-To-End RAG Pipeline
 
 The typical flow: load documents into a `VectorStoreIndex`, attach an LLM and embedder, retrieve nodes from a query, generate the answer, then convert the retrieved nodes and align citations. Cite-Right fits in after the LLM step; the retrieval and generation layers are unchanged.
+
+```mermaid
+flowchart TD
+    A["LlamaIndex index and retriever"] --> B["from_llamaindex_nodes or from_llamaindex_chunks"]
+    B --> C["SourceDocument or SourceChunk list"]
+    C --> D["normalize_sources"]
+    D --> E["PreparedCitationCorpus passages and candidates"]
+    E --> F["Smith-Waterman alignment"]
+    F --> G["Rebase offsets and slice source text"]
+    G --> H["Citation and EvidenceSpan results"]
+```
+
+LlamaIndex conversion followed by the shared normalization, alignment, and rebasing path into parent-document citations.
 
 ```python
 from llama_index.core import VectorStoreIndex, SimpleDirectoryReader, Settings
@@ -352,7 +377,7 @@ The same pattern holds for `as_chat_engine`, sub-question query engines, and any
 
 ## Metadata Filtering
 
-LlamaIndex retrievers support pre-filtering on metadata. The filter does not affect the adapter — the nodes that come back are still `TextNode` or `NodeWithScore`, and the conversion is unchanged. The full metadata, including any filter criteria and the values they matched on, is preserved on the resulting `SourceDocument.metadata`.
+LlamaIndex retrievers support pre-filtering on metadata. The filter does not affect the adapter — the nodes that come back are still `TextNode` or `NodeWithScore`, and the conversion is unchanged. Whatever metadata those nodes carry is preserved on the resulting `SourceDocument.metadata`.
 
 ```python
 from llama_index.core.vector_stores import MetadataFilter, MetadataFilters
@@ -374,7 +399,7 @@ The adapters are permissive on the input side and strict on the integration boun
 
 1. **Missing `llama-index-core`.** `from_llamaindex_nodes` and `from_llamaindex_chunks` call `_require_llamaindex()`, which raises `ImportError` with the install hint. The function never returns a half-built list.
 2. **Missing `id_key` metadata.** Falls back to `str(idx)`, where `idx` is the node's position in the input sequence. You get a stable id per call but no connection to your real source row. Pass `id_key` explicitly when your loader uses a non-default name.
-3. **Missing offsets in chunk conversion.** Falls back to `0` and `start + len(content)`. The resulting `SourceChunk` is valid but its offsets do not point at the parent. There is no post-hoc recovery.
+3. **Missing offsets in chunk conversion.** A missing start falls back to `0` and a missing end to `start + len(content)`; explicit `None` values fall back to `0` and `len(content)` respectively. The resulting `SourceChunk` is valid but its offsets do not point at the parent. There is no post-hoc recovery.
 4. **Empty nodes.** A `TextNode(text="")` produces a `SourceDocument` with empty text. `align_citations` will not produce a citation against an empty source, but it will not crash either. Filter empty nodes at the retrieval layer if you want to skip them entirely.
 5. **Empty result list.** When retrieval returns no nodes, the adapter returns an empty list. Your application should treat that as "no relevant sources found" rather than passing an empty list to `align_citations`.
 
@@ -390,13 +415,23 @@ if not any(s.text.strip() for s in sources):
 
 The `is_llamaindex_node(obj)` guard is also useful at the boundary between your retriever and the adapter, so you can detect retriever outputs that are not `TextNode` or `NodeWithScore` and route them to `from_dicts` instead.
 
+## Tests
+
+`tests/test_integrations.py` covers the LlamaIndex surface:
+
+- **Without the library installed**, `test_from_llamaindex_nodes_raises_without_library` and `test_from_llamaindex_chunks_raises_without_library` assert that both adapters raise `ImportError` matching "llama-index-core is required" rather than returning a partial list; `TestTypeChecksWithoutLibraries` asserts `is_llamaindex_node` returns `False` for plain dicts and strings, and `TestAvailabilityChecks` asserts `is_llamaindex_available()` mirrors `LLAMAINDEX_AVAILABLE`.
+- **With `llama-index-core` installed** (the `TestLlamaIndexIntegration` class is skipped otherwise), `test_from_llamaindex_nodes_basic` and `test_from_llamaindex_nodes_with_node_with_score` exercise the basic conversion and the `NodeWithScore` unwrap; `test_from_llamaindex_nodes_custom_id_key` exercises the `id_key` lookup; `test_from_llamaindex_chunks_with_offsets` exercises `start_char_idx` / `end_char_idx` against hand-built `TextNode` objects; and `test_is_llamaindex_node_with_text_node`, `test_is_llamaindex_node_with_node_with_score`, and `test_is_llamaindex_node_with_non_node` exercise the type guard.
+- **End to end**, `test_llamaindex_with_align_citations` converts a `TextNode` with `from_llamaindex_nodes`, asserts that `align_citations` returns results over the converted sources, and that the converted `SourceDocument.id` is the `file_name` metadata value.
+
+There is no dedicated test for the `None`-offset fallbacks in `from_llamaindex_chunks`, for chunk rebasing through `from_llamaindex_chunks` into parent-absolute `Citation` offsets, or for the index-fallback `id` when `file_name` is missing (the missing-key fallback is exercised through the LangChain and `from_dicts` suites); the rebase itself is covered by the custom-sources tests. `SimpleDirectoryReader` / `SentenceSplitter` offset conventions are likewise covered only indirectly, through hand-built `TextNode` objects with explicit metadata.
+
 ## What Cite-Right Does Not Touch
 
-`metadata` is opaque to the alignment pipeline. Cite-Right does not index it, does not score on it, and does not emit it on the resulting `Citation` or `SpanCitations`. Round-trip retrieval scores, file paths, and page numbers back to the user through your own application code. The same is true of the `id` you used to build the `SourceDocument` — that is your handle for joining citations back to your retrieval layer.
+`metadata` is opaque to the alignment pipeline. Cite-Right does not index it, does not score on it, and does not emit it on the resulting `Citation` or `SpanCitations`. Carry retrieval scores, file paths, and page numbers back to the user through your own application code, reading them from the `SourceDocument` / `SourceChunk` objects you kept. The same is true of the `id` you used to build the `SourceDocument` — that is your handle for joining citations back to your retrieval layer.
 
 The adapter does not segment, tokenize, or index anything by itself. It is a one-line mapping from `TextNode` to `SourceDocument` (or `SourceChunk`); all of the alignment work happens inside `align_citations` on the same path described in [Citation Alignment](../concepts/citation-alignment.md).
 
-The `NodeWithScore` score attribute is read by the unwrap but is not copied into the resulting `SourceDocument`. If you need it on the citation side, copy it into `metadata` yourself before the alignment call.
+The `NodeWithScore` score attribute is not copied into the resulting `SourceDocument` (or `SourceChunk`); the unwrap only reads `get_content()` and `metadata` from the inner node. If you need it on the citation side, copy it into `metadata` yourself before the alignment call.
 
 ## Common Pitfalls
 
@@ -406,7 +441,7 @@ The `NodeWithScore` score attribute is read by the unwrap but is not copied into
 - **Do not expect `document_text` validation to run through the chunk adapter.** The adapter omits `document_text`; if you have the parent in memory, build `SourceChunk` directly so the slice-equality check fires.
 - **Do not pass nodes with empty `text` and expect citations to come back.** They will not, and the resulting `SourceDocument` will be useless to the alignment pipeline. Filter or skip them at the retrieval layer.
 - **Do not rely on `metadata` for citation output.** The pipeline does not surface it on `Citation` or `SpanCitations`. If you need to expose the source path or page number in your final answer, carry it through your own code.
-- **Do not pass the same node twice.** The adapter does not deduplicate. Two copies of the same source produce independent `SourceDocument` objects, and `align_citations` will not realize they point at the same parent.
+- **Do not pass the same node twice.** The adapter does not deduplicate. Two copies of the same source produce independent `SourceDocument` objects with different list positions (and chunk `source_index` values). Alignment ranking does drop exact-repeat citations keyed by `(source_id, evidence_spans)` and caps citations per `source_id` at `max_citations_per_source` (default 2), so an exact duplicate is unlikely to surface twice in results — but two *different* spans from overlapping chunks of the same parent are distinct keys and can both be returned. Deduplicate or merge overlapping nodes at the retrieval layer if duplicate evidence would confuse your UI.
 
 ## See Also
 
