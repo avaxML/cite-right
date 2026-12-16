@@ -53,7 +53,7 @@ After installing, download a spaCy language model. The small English model is en
 python -m spacy download en_core_web_sm
 ```
 
-A custom tokenizer or segmenter takes the lexical fallback path: `PreparedCitationCorpus.from_sources` leaves `inverted_index=None` and `_select_candidates` uses lexical prefilter on each span. spaCy segmentation is therefore also the switch to enter that fallback path intentionally.
+A custom tokenizer or source segmenter takes the lexical fallback path: `PreparedCitationCorpus.from_sources` leaves `inverted_index=None` and `rust_corpus=None`, and `_select_candidates` uses lexical prefilter on each span. Using `SpacySegmenter` as the source segmenter is therefore also a way to enter that fallback path intentionally. `SpacyAnswerSegmenter`, by contrast, segments the answer at align time and does not change the prepare gate in `from_sources`.
 
 ### HuggingFace
 
@@ -106,7 +106,7 @@ except ImportError:
     print("Rust extension is not available, using pure Python")
 ```
 
-When the extension is active, the default `PreparedCitationCorpus` builds an inverted index and uses rare-token intersect to choose which source windows get Smith-Waterman. When the extension is missing, the same corpus falls back to lexical prefilter and pure-Python Smith-Waterman. Either way, the public API and the resulting `status` values are the same.
+When the extension is active, the default `PreparedCitationCorpus` keeps its inverted index inside `rust_corpus` and uses rare-token intersect to choose which source windows get Smith-Waterman. When the extension is missing, the same corpus falls back to lexical prefilter and pure-Python Smith-Waterman. Either way, the public API and the resulting `status` values are the same.
 
 ## Wheels And Platform Notes
 

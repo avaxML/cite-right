@@ -36,7 +36,9 @@ The first sentence should align with the source. The second and third have no so
 
 In the context of retrieval-augmented generation, hallucination usually means generated content that cannot be traced back to the retrieved sources. That may occur when the model draws on parametric knowledge rather than the provided context, when it makes logical leaps not supported by the text, or when it generates plausible-sounding but unfounded claims.
 
-Cite-Right does not classify those cases with a trained detector. It analyzes citation alignment results. Answer spans that produce citations are `"supported"` or `"partial"`. Spans with no surviving citation are `"unsupported"`. Cheap contradiction (negation, number, leftover n-gram slot, entity swap) downgrades to `"partial"`, never `"unsupported"`. The status literal is `"partial"`, never `"partially_supported"`.
+Cite-Right does not classify those cases with a trained detector. It analyzes citation alignment results. Answer spans that produce citations are `"supported"` or `"partial"`. Spans with no surviving citation are `"unsupported"`. Cheap contradiction checks — negation, number, entity swap, temporal/polarity, number-context (the same number in a different slot, the leftover n-gram case), and control-target mismatches — run against the full candidate passage behind the top-ranked citation. Any hit downgrades the span to `"partial"`, never `"unsupported"`. The status literal is `"partial"`, never `"partially_supported"`.
+
+That split is enforced on `SpanCitations` itself: a model validator rejects `"unsupported"` with citations and rejects `"supported"` or `"partial"` without at least one citation, so status and citation presence cannot drift apart. Classification is driven by the top-ranked (primary) citation, with contradiction taking precedence over coverage; when that primary citation is `"supported"`, only secondary citations that also classify as supported survive as citations, and the rest are demoted to retrieval support rather than counting as span evidence.
 
 Treat `"unsupported"` as "no localized citation survived," not as a high-precision hallucination label. The library overflags on RAGTruth, so an `"unsupported"` tag is a recall-promising signal that a span needs a second look, not a calibrated probability that the span is fabricated.
 
@@ -63,6 +65,8 @@ flowchart TD
 ```
 
 `SpanCitations` is the single shared input surface. The convenience helpers build it via `align_citations` and then call `compute_hallucination_metrics` internally, so the rollup logic is identical whether you call the metrics function or one of the helpers.
+
+Every `SpanCitations` also carries the diagnostics that explain its status. `status_reason` is one of `"supported"`, `"below_coverage"`, `"contradiction"`, or `"no_candidate"`, mapping to `"supported"`, `"partial"`, `"partial"`, and `"unsupported"` respectively. `contradiction_checks` names every check that fired against the top citation's passage, and `possible_source` is a retrieval hint for a non-supported span that does not establish support. These fields are populated only when `CitationConfig.report_possible_source` is `True`; by default they are `None`, omitted from serialization, and the status and citations are unchanged. When diagnostics are off, the rollup sees only status and citations, so the gated fields never affect groundedness.
 
 ## HallucinationMetrics
 
@@ -278,9 +282,9 @@ def log_hallucination_metrics(query, answer, metrics):
 
 `compute_hallucination_metrics` and `verify_facts` are complementary surfaces, not alternatives. `compute_hallucination_metrics` rolls the alignment results up to a single groundedness score and a hallucination rate. It is the right tool for a quality gate, a dashboard, or a regression test.
 
-`verify_facts` is the right tool when you need to point at the exact claim that failed. It splits the answer into atomic claims first, so a sentence that combines a verified fact with an unverified one no longer hides the unverified half behind a single `"partial"`. See [Fact Verification](fact-verification.md) for the per-claim view.
+`verify_facts` is the right tool when you need to point at the exact claim that failed. By default it uses `SimpleClaimDecomposer`, which treats each answer span as a single atomic claim; splitting coordinated clauses into separate claims requires the optional spaCy decomposer (install with `cite-right[spacy]`). With splitting enabled, a sentence that combines a verified fact with an unverified one no longer hides the unverified half behind a single `"partial"`. See [Fact Verification](fact-verification.md) for the per-claim view.
 
-The two share the underlying `align_citations` output, so running both on the same answer is not a doubling of work if you already have the `SpanCitations`; for one-shot use, calling `verify_facts` once and reading the metrics is usually simpler than calling `align_citations` and then `compute_hallucination_metrics` separately.
+The two surfaces use `align_citations` but do not share one computed result. `compute_hallucination_metrics` consumes a `SpanCitations` list you already have, whereas `verify_facts` decomposes the answer into claims and re-runs alignment separately for each claim text, then thresholds the best citation's `answer_coverage` (default verified at `0.6`, partial at `0.3`) into `"verified"`, `"partial"`, or `"unverified"` — so a contradicted claim can still read `"verified"` there if its coverage is high, even though the span rollup would downgrade it to `"partial"`. Running both therefore doubles alignment work; pick the surface that matches the granularity you need.
 
 ## Limitations
 
@@ -289,6 +293,8 @@ Hallucination detection identifies answer content that lacks localized source su
 Unsupported precision is about 14% on RAGTruth test. Grounded paraphrases are less overflagged than in 0.3.1 (content-word overlap can emit a citation when sequential Smith-Waterman coverage is low), but the tagger still overflags relative to gold hallucination labels. In practice, treat `"unsupported"` as "no localized citation survived," and treat the hallucination rate as a recall signal for human review rather than a calibrated probability.
 
 The detection is limited to explicit textual alignment plus the cheap contradiction checks above. Logical inferences that are correct but not stated in sources will often be marked as unsupported. Applications requiring inference verification need additional techniques beyond citation alignment.
+
+The durable test coverage for this rollup lives in `tests/test_hallucination.py` (metrics computation, empty input, config defaults, and `align_citations` integration), `tests/test_status_reasons.py` (status-reason and contradiction-check diagnostics across backends and entry points), and `tests/test_paraphrase_support.py` (the regression pinning contradiction to `"partial"`, not `"unsupported"`).
 
 ## Related Pages
 

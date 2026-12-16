@@ -1,12 +1,16 @@
 ---
 type: configuration
 title: Tokenizers
-description: Tokenizer options for the citation alignment pipeline — SimpleTokenizer (default, Unicode NFKC and case-fold with original character offsets), HuggingFaceTokenizer, and TiktokenTokenizer. The Tokenizer protocol, the TokenizedText offset contract, the optional TokenizerConfig normalization knobs, and the rule that a custom tokenizer forces the lexical fallback path with no inverted index.
-tags: [configuration, tokenizer, simple-tokenizer, huggingface-tokenizer, tiktoken-tokenizer, tokenizer-config, tokenized-text, unicode-nfkc, case-fold, char-offsets, lexical-fallback, inverted-index, rust-prepare, subword, bpe, token-protocol]
+description: Tokenizer options for the citation alignment pipeline — SimpleTokenizer (default, Unicode NFKC and case-fold with original character offsets), HuggingFaceTokenizer, and TiktokenTokenizer. The Tokenizer protocol, the TokenizedText offset contract, the optional TokenizerConfig normalization knobs, and the rule that a custom tokenizer forces the lexical fallback path with no Rust corpus.
+tags: [configuration, tokenizer, simple-tokenizer, huggingface-tokenizer, tiktoken-tokenizer, tokenizer-config, tokenized-text, unicode-nfkc, case-fold, char-offsets, lexical-fallback, inverted-index, rust-prepare, rust-parity, subword, bpe, token-protocol, term-aliases, fork, vocabulary]
 verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-26T03:32:47.432Z
+  - by: openwiki/0.9.0
+    at: 2026-12-16T03:18:30.098Z
 sources:
+  - id: openwiki-source-91f3630f8a21f16b6af8a13e
+    resource: repo://rust_core/src/inverted_index.rs
+  - id: openwiki-source-f762c80deee345dbca7f4201
+    resource: repo://rust_core/src/prepare.rs
   - id: openwiki-source-0d7249770abeac51acffd6d9
     resource: repo://src/cite_right/__init__.py
   - id: openwiki-source-9420301e9a6eeb80c89f2f99
@@ -17,13 +21,17 @@ sources:
     resource: repo://src/cite_right/core/prepared_corpus.py
   - id: openwiki-source-32f69dac67cf7ab0d63041c2
     resource: repo://src/cite_right/core/results.py
+  - id: openwiki-source-64eba7506278a1c3adec867d
+    resource: repo://src/cite_right/text/term_aliases.py
   - id: openwiki-source-5aae6732a9c8e118a74dd279
     resource: repo://src/cite_right/text/tokenizer_huggingface.py
   - id: openwiki-source-280e6689245ed27fbc16e8ee
     resource: repo://src/cite_right/text/tokenizer_tiktoken.py
   - id: openwiki-source-ccf29287cebbf95d80aebc2f
     resource: repo://src/cite_right/text/tokenizer.py
-generated: {by: "openwiki/0.4.0", at: "2026-08-26T03:32:47.432Z"}
+  - id: openwiki-source-3e26afa3cc5a306b47c12606
+    resource: repo://tests/test_tokenizer_rust_parity.py
+generated: { by: "openwiki/0.9.0", at: "2026-12-16T03:18:30.098Z" }
 ---
 
 # Tokenizers
@@ -102,14 +110,14 @@ If those invariants are violated, the construction raises `ValueError`. The cita
 
 The tokenization is a single pass over the text. Spans are produced by `_iter_token_spans` (an `lru_cache(maxsize=10000)` helper), then each span is normalized by `_normalize_token_cached` (also cached). The two caches mean repeated calls on the same text are cheap.
 
-Token boundaries come from three rules:
+Token boundaries come from three rules (classification is done on the NFKC-folded, case-folded, punctuation-folded form of each character, so fullwidth digits and symbols tokenize like their ASCII forms while spans still slice the original text):
 
 - A run of digits, optionally with internal `.` or `,` between two digit characters, is a number token.
 - A single `%`, `$`, `€`, or `£` is its own token.
 - A run of word characters (Unicode alphanumerics), optionally containing apostrophes and hyphens that are bracketed by word characters on both sides, is a word token.
 - Anything else is skipped (whitespace, standalone punctuation, combining marks attached to a word ride along on the word token).
 
-Token normalization applies, in order, Unicode NFKC, case-folding, and a punctuation map that folds curly quotes and a range of dash variants (U+2010 through U+2013, U+2212) to their ASCII counterparts. So `"company’s"`, `"state–of–the–art"`, and `"STRASSE"` tokenize to the same IDs as their ASCII or lower-cased forms. The `token_spans` always point into the original text, not the normalized one, so the citation rebase stays correct.
+Token normalization applies, in order, Unicode NFKC, case-folding, and a punctuation map that folds curly quotes (`U+2018`, `U+2019`, `U+02BC`) and a range of dash variants (U+2010 through U+2013, U+2212) to their ASCII counterparts. So `"company’s"`, `"state–of–the–art"`, and `"STRASSE"` tokenize to the same IDs as their ASCII or lower-cased forms. The `token_spans` always point into the original text, not the normalized one, so the citation rebase stays correct.
 
 Three optional knobs on `TokenizerConfig` control domain-specific normalization on top of that:
 
@@ -130,7 +138,20 @@ tokenizer = SimpleTokenizer(TokenizerConfig(
 ))
 ```
 
-`SimpleTokenizer` builds its vocabulary lazily: `_vocab` maps each normalized token to a stable integer ID, and `_next_id` advances on first sight. Two `SimpleTokenizer` instances started from the same `TokenizerConfig` will assign the same IDs to the same normalized tokens only if they have seen them in the same order. The Rust prepare path overwrites `_vocab` from the Rust `PreparedCorpus.get_vocab()` so the Python tokenizer's vocabulary matches the index that was actually used to prepare the corpus.
+`SimpleTokenizer` builds its vocabulary lazily: `_vocab` maps each normalized token to a stable integer ID, and `_next_id` advances on first sight. Two `SimpleTokenizer` instances started from the same `TokenizerConfig` will assign the same IDs to the same normalized tokens only if they have seen them in the same order. The Rust prepare path overwrites `_vocab` and `_next_id` from the Rust `PreparedCorpus.get_vocab()` so the Python tokenizer's vocabulary matches the candidates and inverted index that were actually used to prepare the corpus — after a Rust prepare, tokenizing an answer reuses the Rust-assigned IDs for source tokens and only extends the vocabulary for genuinely new answer tokens.
+
+Two small public helpers exist for vocabulary-sensitive callers:
+
+- `vocabulary()` returns a read-only `MappingProxyType` view of `_vocab`, so term-alias compilation can resolve alias words without letting callers mutate the shared namespace.
+- `fork()` returns a shallow copy with an independent `_vocab` dict (same config, same `_next_id`). `PreparedCitationCorpus` forks the tokenizer when compiling `CitationConfig.term_aliases`, so alias interning does not pollute the corpus tokenizer's IDs.
+
+### Rust parity requirement
+
+When the Rust prepare path runs, the Rust tokenizer in `rust_core/src/prepare.rs` must produce exactly the same normalized vocabulary — and the same candidate token IDs — as the Python `SimpleTokenizer` for every combination of the three `TokenizerConfig` flags. Python owns the defaults; the Rust `NormalizeFlags` struct only mirrors the three booleans the caller supplies. A parity break here is silent until alignment: answer tokens would carry different IDs than the indexed source tokens, and Smith-Waterman would simply find fewer matches.
+
+`tests/test_tokenizer_rust_parity.py` enforces this end to end (Rust-gated via `requires_rust`). It tokenizes a corpus of tricky quantity and punctuation cases (grouped numbers, fullwidth and Arabic-Indic digits, fullwidth percent/currency forms, curly apostrophes and dashes) under all eight flag combinations and asserts that the Rust vocabulary equals the set of Python normalized tokens, that Rust-prepared candidate IDs equal the Python tokenizer's IDs on the same text, and that align results (status, matches, evidence) agree between the Rust and Python prepare paths. The same file also checks that quantity restatements ("2410.12" vs "2,410.12", "25 percent" vs "25﹪", "$10" vs "10 euro"-style currency swaps) stay supported on both backends, and that genuine quantity changes never become supported.
+
+One known intentional divergence to keep in mind: the Rust word scanner also absorbs underscores into word tokens (`business_stars` stays one token under Rust prepare), while the Python scanner splits on underscores. Structured-field retry code deliberately retokenizes such candidates with the Python tokenizer. Do not "fix" parity tests by assuming underscore handling matches.
 
 ## HuggingFaceTokenizer
 
@@ -139,7 +160,7 @@ tokenizer = SimpleTokenizer(TokenizerConfig(
 Install the extra before importing:
 
 ```bash
-pip install "cite-right[huggingface]==0.4.0"
+pip install "cite-right[huggingface]==0.5.0"
 ```
 
 The constructor accepts either a `tokenizers.Tokenizer` or a `transformers.PreTrainedTokenizerBase`. `_check_tokenizer_type` discriminates the two paths. Anything else raises `TypeError` with a message that names both expected types.
@@ -156,10 +177,10 @@ print(tokenizer.tokenize("Hello, world!").token_ids)
 
 `tokenize(text)` dispatches to one of two private paths:
 
-- For a `transformers` tokenizer, it calls the tokenizer with `return_offsets_mapping=True` and reads the `(start, end)` spans from the result. Special tokens (those with `(0, 0)` offsets) are filtered out.
-- For a `tokenizers.Tokenizer` instance, it calls `tokenizer.encode(text, add_special_tokens=...)` and reads `.ids` and `.offsets` from the encoding. Tokens with empty spans (`start == end`) are filtered out.
+- For a `transformers` tokenizer, it calls the tokenizer with `return_offsets_mapping=True` and reads the `(start, end)` spans from the result. If `add_special_tokens=True`, tokens at `(0, 0)` whose IDs are in `all_special_ids` are filtered out (the comment in the code says "keep special tokens if explicitly requested", but the loop in fact `continue`s past them); a `(0, 0)` token that appears with `add_special_tokens=False` would be appended as-is and then fail `TokenizedText` validation.
+- For a `tokenizers.Tokenizer` instance, it calls `tokenizer.encode(text, add_special_tokens=...)` and reads `.ids` and `.offsets` from the encoding. Tokens with empty spans (`start == end`) are filtered out unconditionally.
 
-The `add_special_tokens=False` default is intentional: `[CLS]`, `[SEP]`, and similar markers have empty character spans in the source text, so they would always fail the `TokenizedText` invariant that `start < end`. Set `add_special_tokens=True` only if you want those markers in the token stream and have a downstream reason to keep them.
+The `add_special_tokens=False` default is intentional: `[CLS]`, `[SEP]`, and similar markers have empty character spans in the source text, so they would always fail the `TokenizedText` invariant that `start < end`. Set `add_special_tokens=True` only if you want those markers in the token stream and have a downstream reason to keep them — and note the filtering asymmetry above.
 
 `HuggingFaceTokenizer` is the right choice when you want alignment to use the same tokenization as a model you control (BERT, RoBERTa, a domain-specific encoder). The shared vocabulary means an answer span and a source span tokenize to overlapping ID sequences, which is what Smith-Waterman matches on.
 
@@ -170,10 +191,10 @@ The `add_special_tokens=False` default is intentional: `[CLS]`, `[SEP]`, and sim
 Install the extra before importing:
 
 ```bash
-pip install "cite-right[tiktoken]==0.4.0"
+pip install "cite-right[tiktoken]==0.5.0"
 ```
 
-The constructor takes `encoding_name` (default `"cl100k_base"`, used by GPT-4, GPT-3.5-turbo, and `text-embedding-ada-002`) or a pre-initialized `tiktoken.Encoding`. With no `tiktoken` installed, the constructor raises `ImportError` pointing at `cite-right[tiktoken]`. The `encoding_name` property returns the resolved encoding name.
+The constructor takes `encoding_name` (default `"cl100k_base"`, used by GPT-4, GPT-3.5-turbo, and `text-embedding-ada-002`) or a pre-initialized `tiktoken.Encoding` (keyword-only `encoding=`; when supplied, `encoding_name` is ignored). With no `tiktoken` installed, the constructor raises `ImportError` pointing at `cite-right[tiktoken]`. The `encoding_name` property returns the resolved encoding name.
 
 ```python
 from cite_right import TiktokenTokenizer
@@ -183,24 +204,29 @@ tokenizer = TiktokenTokenizer("p50k_base")           # Codex
 tokenizer = TiktokenTokenizer("r50k_base")           # GPT-3 davinci/curie
 ```
 
-The interesting part is the byte-to-character mapping. `tiktoken` operates on UTF-8 bytes, but `TokenizedText` needs Python character offsets. The tokenizer encodes the text, builds a `byte_to_char` lookup by walking the UTF-8 byte stream once, then for each BPE token it decodes the single token to bytes and maps the byte range to a character range through that table. The result is a list of `(char_start, char_end)` pairs that always sum to a non-empty character slice in the original text.
+The interesting part is the byte-to-character mapping. `tiktoken` operates on UTF-8 bytes, but `TokenizedText` needs Python character offsets. The tokenizer encodes the text with `allowed_special="all"`, builds a `byte_to_char` lookup by walking the UTF-8 byte stream once, then for each BPE token it decodes the single token to bytes and maps the byte range to a character range through that table. The result is a list of `(char_start, char_end)` pairs that always sum to a non-empty character slice in the original text. Because `allowed_special="all"` is used, literal special-token text in the input (for example `<|endoftext|>`) is encoded as that special token rather than as ordinary BPE pieces.
 
 If a BPE token somehow maps to a zero-width character span (a degenerate text / encoding combination), the tokenizer raises `ValueError` explaining that exact span tracing is not reliable for that combination. In practice this only shows up with synthetic inputs; ordinary UTF-8 text is fine.
 
 `TiktokenTokenizer` is the right choice when you want alignment to use the same tokenization as a GPT-family model. The vocabulary is large, so spans are short and matches on a paraphrase are more likely to localize.
 
-## The Lexical Fallback
+## The Prepare Paths and the Lexical Fallback
 
-The default / Rust path runs an inverted index over source windows with a rare-token intersect; Smith-Waterman still localizes `char_start` / `char_end` on the hits. That path is gated on both the tokenizer and the segmenter being the simple defaults: in `PreparedCitationCorpus.from_sources`, `_from_sources_rust` only runs when `isinstance(tokenizer, SimpleTokenizer)` and `isinstance(source_segmenter, SimpleSegmenter)`. The same condition determines whether `rust_corpus` is populated.
+Tokenization choice decides which prepare path builds the corpus, because the Rust prepare path reimplements `SimpleTokenizer` (and `SimpleSegmenter`) in Rust.
 
-If you pass any other tokenizer (`HuggingFaceTokenizer`, `TiktokenTokenizer`, or a custom class), `PreparedCitationCorpus.from_sources` takes the Python prepare path. It builds `source_passages`, `candidates`, and `idf` from the supplied tokenizer, leaves `inverted_index=None` and `rust_corpus=None`, and `_select_candidates` uses the lexical prefilter over `Candidate.token_set` (an IDF-weighted overlap) plus optional embedding extras. Smith-Waterman still runs on the chosen candidates; the index only chooses the windows.
+In `PreparedCitationCorpus.from_sources`, `_from_sources_rust` runs only when **all** of these hold: `use_rust=True`, the Rust extension is importable (`RUST_PREPARE_AVAILABLE`), `isinstance(tokenizer, SimpleTokenizer)`, and `isinstance(source_segmenter, SimpleSegmenter)`. If the Rust call itself raises, the failure is printed to stderr and prepare falls back to the Python path.
 
-A practical consequence: a non-default tokenizer disables the index-accelerated path on the prepared corpus. The citation pipeline still works, and offsets are still correct, but the per-candidate selection step is no longer index-accelerated. For long-lived corpora, this is usually fine because `PreparedCitationCorpus.from_sources` is called once and the result is reused; for one-shot align calls, prefer the defaults unless you specifically need subword tokenization.
+- **Rust path:** `rust_tokenize_and_prepare` tokenizes all sources sequentially with one Rust `SimpleTokenizer`, segments and windows them in parallel, builds candidates plus a Rust inverted index, and computes IDF. Python then overwrites the tokenizer's `_vocab`/`_next_id` from `rust_corpus.get_vocab()`, builds lightweight `Candidate` shells with empty token lists (tokens are fetched on demand from the Rust corpus at alignment time), and stores `inverted_index=None` — the index lives inside `rust_corpus`. Candidate seeding at query time goes through `rust_corpus.query_index(...)`.
+- **Python path:** `build_source_passages`, `build_candidates` (tokenize each source once, slice per passage), and `compute_idf` run in Python with whatever `Tokenizer` was supplied. Both `inverted_index` and `rust_corpus` stay `None`, and `_select_candidates` uses the lexical prefilter over `Candidate.token_set` (IDF-weighted overlap, `log((n+1)/(df+1))+1`) plus optional embedding extras. Smith-Waterman still runs on the chosen candidates; the prefilter only chooses the windows.
+
+Note the query-time split: on the Rust path, `query_index` sorts the answer tokens by rarity (posting count), seeds from the rarest token, intersects with the second-rarest when that leaves at least three candidates (or when there are exactly two tokens), and otherwise expands with up to five more rare tokens before truncating to `max_candidates_lexical`. If the index seeds nothing, selection falls back to the lexical prefilter, fetching Rust candidate tokens on demand. On the Python path there is no index at all — lexical scores are computed over every candidate's `token_set`.
+
+A practical consequence: any non-`SimpleTokenizer` (HuggingFace, Tiktoken, or a subclass that is not exactly handled by the `isinstance` check — note a `SimpleTokenizer` subclass *does* pass `isinstance`) disables the Rust-prepare path, and so does a custom `source_segmenter` or `use_rust=False`, even with the default tokenizer. The citation pipeline still works and offsets are still correct, but candidate seeding is no longer index-accelerated. For long-lived corpora this is usually fine because `from_sources` runs once; for one-shot align calls, prefer the defaults unless you specifically need subword tokenization.
 
 ```python
 from cite_right import PreparedCitationCorpus, TiktokenTokenizer
 
-# Forces the lexical fallback path: inverted_index=None, rust_corpus=None
+# Forces the Python prepare path: inverted_index=None, rust_corpus=None
 corpus = PreparedCitationCorpus.from_sources(
     sources,
     tokenizer=TiktokenTokenizer(),
@@ -208,6 +234,10 @@ corpus = PreparedCitationCorpus.from_sources(
 ```
 
 `align_citations` and `PreparedCitationCorpus.from_sources` accept the tokenizer in the same place: as a keyword-only `tokenizer` parameter. When `align_citations` is called with a non-default `tokenizer`, it forwards the tokenizer to `PreparedCitationCorpus.from_sources` so the same fallback rule applies.
+
+## Term Aliases Require SimpleTokenizer
+
+`CitationConfig.term_aliases` is the one configuration that silently assumes whole-word token IDs. When aliases are declared, `PreparedCitationCorpus.align` (via `_alias_context`) raises `ValueError` ("term_aliases requires SimpleTokenizer whole-word token IDs") unless the corpus tokenizer is a `SimpleTokenizer`. Alias compilation then forks the tokenizer (see `fork()` above) and resolves each declared word through the read-only `vocabulary()` view, so HuggingFace subwords and Tiktoken BPE pieces cannot be used with declared aliases. If you need aliases, keep the default tokenizer; if you need BPE/subword tokenization, leave `term_aliases` unset.
 
 ## Custom Tokenizers
 
@@ -220,10 +250,10 @@ Any class that implements `tokenize(text) -> TokenizedText` conforms to the `Tok
 
 Anything more elaborate (a vocabulary with a custom mapping, subword IDs, a learned tokenizer) is fine as long as the offset contract holds. The downstream code only touches `token_ids` (for Smith-Waterman matching) and `token_spans` (for offset rebase and `evidence` slicing).
 
-A custom tokenizer takes the lexical fallback path described above: `PreparedCitationCorpus.from_sources` leaves `inverted_index=None` and `rust_corpus=None`, and `_select_candidates` uses the lexical prefilter. The public API is unchanged: pass the tokenizer to `align_citations` or `PreparedCitationCorpus.from_sources`.
+A custom tokenizer takes the Python prepare path described above: `PreparedCitationCorpus.from_sources` leaves `inverted_index=None` and `rust_corpus=None`, and `_select_candidates` uses the lexical prefilter. The public API is unchanged: pass the tokenizer to `align_citations` or `PreparedCitationCorpus.from_sources`.
 
 ```python
-from cite_right import Segment, Segmenter, TokenizedText, align_citations
+from cite_right import TokenizedText, align_citations
 
 
 class LowercaseWordTokenizer:
@@ -267,10 +297,10 @@ Two non-obvious traps when writing a custom tokenizer:
 
 ## Choosing A Tokenizer
 
-Reach for the default `SimpleTokenizer` unless you have a concrete reason to change. It is dependency-free, fast, keeps the inverted-index path on, and handles the Unicode and number normalization that the citation pipeline relies on (so `"café"`, `"CAFÉ"`, and `"cafe\u0301"` tokenize to the same ID, and `"$5"` and `"5 dollars"` share the number side).
+Reach for the default `SimpleTokenizer` unless you have a concrete reason to change. It is dependency-free, fast, keeps the Rust-prepare path on, and handles the Unicode and number normalization that the citation pipeline relies on (so `"café"`, `"CAFÉ"`, and `"cafe\u0301"` tokenize to the same ID, and `"$5"` and `"5 dollars"` share the number side).
 
 Reach for `HuggingFaceTokenizer` when you want alignment to use the same tokenization as a specific encoder model. The most common reason is that you are scoring the answer with a model that has its own vocabulary, and you want the citation's tokens to line up with the model's tokens.
 
 Reach for `TiktokenTokenizer` when you want BPE tokenization that matches a GPT-family model. The cl100k base is the right default; switch to `p50k_base` or `r50k_base` only when matching a specific older model.
 
-Reach for a custom tokenizer when the built-in tokenization is wrong for your domain (highly multilingual text, code with custom identifiers, scientific notation that does not match the simple number rules). Remember the lexical fallback: a custom tokenizer turns off the inverted-index path on the prepared corpus, so for very large corpora you may want to keep the simple defaults and post-process the text instead.
+Reach for a custom tokenizer when the built-in tokenization is wrong for your domain (highly multilingual text, code with custom identifiers, scientific notation that does not match the simple number rules). Remember the consequences: a custom tokenizer turns off the Rust-prepare path (lexical candidate seeding instead of the inverted index), and `CitationConfig.term_aliases` will raise `ValueError` at align time. For very large corpora you may want to keep the simple defaults and post-process the text instead.

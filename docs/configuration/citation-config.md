@@ -25,7 +25,7 @@ config = CitationConfig.balanced().model_copy(update={"top_k": 5})
 
 ## Status And Thresholds
 
-Status is one of `"supported"`, `"partial"`, or `"unsupported"`. It depends on the best exact citation's `answer_coverage` and, when aliases are configured, its `content_coverage`. The contradiction check uses the full candidate passage and downgrades the span to `"partial"` when it fires. So source `"The vaccine is safe and effective."` paired with answer `"The vaccine is not safe."` resolves to `"partial"` with citations.
+Status is one of `"supported"`, `"partial"`, or `"unsupported"`. It depends on the best-ranked (primary) exact citation's `answer_coverage` and, when aliases are configured, its `content_coverage`. The overall citation `score` ranks citations and therefore chooses the primary, but the score itself does not decide `"supported"` versus `"partial"`, and neither does embedding similarity. The contradiction check uses the full candidate passage and downgrades the span to `"partial"` when it fires. So source `"The vaccine is safe and effective."` paired with answer `"The vaccine is not safe."` resolves to `"partial"` with citations.
 
 The thresholds below decide where the line falls.
 
@@ -57,33 +57,31 @@ config = CitationConfig(
 )
 ```
 
+Admission works in two steps. First, `_should_use_alignment` admits a candidate only when the raw alignment score meets `min_alignment_score`, the aligned token span is non-empty, `content_coverage` over the full candidate passage is greater than `0.0`, and the candidate meets `min_answer_coverage` either on sequential Smith-Waterman `answer_coverage` or on content-word `content_coverage`. Shared punctuation alone therefore no longer admits a citation. Second, classification (below) decides whether an admitted citation supports the span or leaves it `"partial"`.
+
+Every citation produced by the current builders exposes `Citation.components["content_coverage"]`: the fraction of answer content tokens found in the full candidate passage, counting repeated occurrences with multiplicity. Stopwords and punctuation-only tokens are excluded based on the answer token offsets, so restated wording can be admitted on scattered content words that sequential alignment alone would miss. This component is reported whether or not aliases are configured, but it only gates `"supported"` when `term_aliases` is non-empty (see [Caller-supplied term aliases](#caller-supplied-term-aliases)). Update exact-component-key checks and stored snapshots to include it.
+
 ## Status diagnostics
 
-`CitationConfig(report_possible_source=True)` adds two fields to each
-returned span. `status_reason` is `supported`, `below_coverage`,
-`contradiction`, or `no_candidate`. `below_coverage` means the best citation
-missed the answer coverage threshold or the full content coverage requirement
-when aliases are enabled. `contradiction_checks` lists all
-checks that fired against the best citation's passage. It is empty when
-no check fired or when no citation was admitted.
+`CitationConfig(report_possible_source=True)` adds diagnostic fields to each returned span without changing the underlying result. Enabling it preserves `status`, `citations`, `retrieval_support`, and evaluation scores; the equality tests compare whole results with only the diagnostic fields excluded.
 
-For partial and unsupported spans, `possible_source` points to the passage
-most likely to be the source. Verify the claim against the passage before
-citing it, since a related but different claim can produce a hint. The
-heuristic skips spans of up to three tokens and common heading, metadata,
-overview and generic instruction forms. The top retrieval candidate must
-share at least two distinct literal non-function word tokens with the answer. Its
-positive lexical score must meet `min_answer_coverage` or its positive cosine
-similarity must meet
-`min_embedding_similarity`. The hint reports the larger of those two scores.
-When alias retrieval supplies the lexical score, the hint uses that score.
-The hint reports the source ID, source index, and half-open character range
-of the passage.
+- `status_reason` is `supported`, `below_coverage`, `contradiction`, or `no_candidate`. It maps to `status` as supported→`"supported"`, below_coverage and contradiction→`"partial"`, and no_candidate→`"unsupported"`. `below_coverage` means the best citation missed the answer coverage threshold or the full content coverage requirement when aliases are enabled. Contradiction takes precedence over below-coverage.
+- `contradiction_checks` lists every check that fired against the best citation's passage, in evaluation order: `has_negation_mismatch`, `has_number_mismatch`, `has_entity_swap`, `has_temporal_polarity_mismatch`, `has_number_context_mismatch`, `has_control_target_mismatch`. It is an empty list when no check fired or when no citation was admitted. When diagnostics are off, classification stops at the first fired check instead of collecting all of them.
+- `possible_source` (next subsection) is attached only to partial and unsupported spans; a missing hint is omitted.
 
-Enabling diagnostics preserves status, citations, retrieval support, and
-evaluation scores. The default configuration omits all three diagnostic
-fields from serialized results. A missing hint is also omitted with diagnostics
-enabled.
+With the default `report_possible_source=False`, all three fields are unset on `SpanCitations` and omitted from serialized results. The flag itself is likewise omitted from a serialized `CitationConfig` while it is `False`, and appears when it is `True`.
+
+### Possible source hints
+
+For partial and unsupported spans, `possible_source` points to the passage most likely to be the source: the first entry of the ranked candidate selection. Verify the claim against the passage before citing it, since a related but different claim can produce a hint. The hint never establishes support and never flips `status`.
+
+A hint is withheld unless all of these hold:
+
+- The answer span is not short or boilerplate. Spans of up to three tokens are skipped, as are title-case or all-caps fragments without terminal punctuation and common heading, metadata, overview, and generic-instruction forms (Markdown list, quote, emphasis, and task-list prefixes are stripped before this check). A specific claim that merely follows such a preamble can still qualify.
+- The candidate passage shares at least two distinct literal word tokens with the answer that are not function words (stopwords plus `whether`) and contain a letter. Alias-only matches do not count as anchors.
+- The candidate's positive lexical score meets `min_answer_coverage`, or its positive embedding cosine meets `min_embedding_similarity`. When the lexical score came from the inverted index rather than alias retrieval, it is recomputed as IDF-weighted token overlap (`fsum` over the shared token set divided by the answer total) so the hint score is stable across backends and corpus reuse; an alias-retrieval score is used as supplied. The hint reports the larger of the qualifying lexical and embedding scores.
+
+The hint reports the source ID, source index, and half-open character range of the passage, offset by any chunk base offset and validated against the chunk's declared bounds. A hint can therefore be produced from embedding similarity alone even when `max_retrieval_support=0` leaves `retrieval_support` empty.
 
 ## Passage Windowing
 
@@ -104,9 +102,11 @@ Larger windows improve recall on multi-sentence claims at the cost of more candi
 
 Candidate selection is index-first on the default / Rust path: an inverted index over source windows plus a rare-token intersect chooses which windows move on to Smith-Waterman. Smith-Waterman still localizes `char_start` / `char_end`; the index only chooses the windows.
 
+When a query contains a declared alias term, alias retrieval takes over the lexical step instead: `TermAliases.lexical_scores` combines the postings of every member of each matching group as one term (with a log-IDF-style weight for group members present in the sources) and supplies those scores to `_select_candidates`, which caps them with `max_candidates_lexical` before adding embedding extras. If no active alias term appears in the answer, selection falls through to the normal index or lexical path.
+
 A custom tokenizer or segmenter takes the lexical fallback path. `PreparedCitationCorpus.from_sources` then leaves `inverted_index=None` and `_select_candidates` uses the older lexical prefilter. With an embedder set, `_add_embedding_candidates` may add non-index windows to the candidate set on either path. Those extras still need Smith-Waterman.
 
-Lexical scores are filled only for inverted-index seeds, so embedding-only extras keep `lexical_score == 0.0` and rely on `min_embedding_similarity` to surface as `retrieval_support`.
+On the inverted-index path, lexical scores are filled only for inverted-index seeds, so embedding-only extras keep `lexical_score == 0.0` and rely on `min_embedding_similarity` to surface as `retrieval_support`.
 
 | Field | Default | Effect |
 |-------|---------|--------|
@@ -143,15 +143,15 @@ spans = align_citations(
 )
 ```
 
-Each group must have at least two distinct single words after NFKC normalization and casefolding. A word may appear in only one group. Numbers, negation and polarity markers are invalid. `before` and `after` must be in separate groups if both appear.
+Each group must have at least two distinct single words after NFKC normalization and casefolding. A word may appear in only one group. Numbers, negation and polarity markers are invalid. `before` and `after` must be in separate groups if both appear. Invalid groups raise `ValueError` naming the offending term, including when supplied through `model_copy(update={"term_aliases": ...})` on a frozen config, which revalidates the update. Groups and terms are stored in sorted order, so equivalent declarations serialize identically; the default `()` is omitted from serialized configurations but present in the field schema with default `[]`.
 
-Equivalence is symmetric. An answer-only term can match a declared group member in the passage. For a query containing a declared term, lexical retrieval combines the postings for each group as one term and retains the configured candidate caps. Both backends use the same equivalence in Smith-Waterman and content coverage. A group containing a stopword participates in alignment but contributes no content-word overlap. Evidence and character offsets use the original passage.
+Equivalence is symmetric. An answer-only term can match a declared group member in the passage. For a query containing a declared term, lexical retrieval combines the postings for each group as one term and retains the configured candidate caps. Both backends use the same equivalence in Smith-Waterman and content coverage: answer and passage token IDs are remapped to the group's canonical (smallest) term for alignment and coverage, while evidence text and character offsets still refer to the original passage. A group containing a stopword participates in alignment but contributes no content-word overlap.
 
-The entity check treats declared aliases as equivalent. The temporal check uses aliases when comparing the clauses on either side of literal `before` and `after` markers. With aliases enabled, the negation check recognizes typographic apostrophes. Number and number-context checks use the original words.
+The entity check treats declared aliases as equivalent, as does the control-target check. The temporal check uses aliases when comparing the clauses on either side of literal `before` and `after` markers, and with aliases enabled the negation check recognizes typographic apostrophes. Number and number-context checks use the original words.
 
 Declaring aliases also requires every content word of the answer to match in the best citation's candidate passage, either exactly or through a declared group. The check uses the citation's `content_coverage` over that passage. Unmatched content words keep a cited span `"partial"` even when `answer_coverage` meets the support threshold. Diagnostics report `"below_coverage"` unless a contradiction takes precedence.
 
-Aliases require the default `SimpleTokenizer` whole-word token IDs. You can use a custom segmenter with that tokenizer. The default value is `()`, which is omitted from serialized configurations.
+Aliases require the default `SimpleTokenizer` whole-word token IDs. You can use a custom segmenter with that tokenizer, and the tokenizer is forked internally so the caller's vocabulary is not mutated; a non-`SimpleTokenizer` tokenizer raises `ValueError` when the corpus aligns. The default value is `()`.
 
 ## Ranking And Tie-Breaking
 
@@ -160,7 +160,9 @@ After Smith-Waterman, surviving citations are sorted by `_citation_sort_key`. Th
 - `prefer_source_order=True` (default): earlier `source_index`, then earlier `char_start`, then longer evidence span, then `candidate_index`.
 - `prefer_source_order=False`: earlier `char_start`, then longer evidence span, then `source_index`, then `candidate_index`.
 
-After sorting, citations are deduplicated by `(source_id, evidence_spans)` tuple, capped by `max_citations_per_source`, and trimmed to `top_k`. `retrieval_support` is ranked independently by `retrieval_score` and trimmed to `max_retrieval_support`.
+The highest-ranked citation is then classified before any quotas are applied. If it is `"supported"`, every secondary citation is reclassified against the same support checks: secondaries that fail are demoted out of `citations` into `retrieval_support` (subject to `max_retrieval_support`), which frees their `top_k` or per-source slot for a lower-ranked supporting citation. If the primary is only `"partial"`, secondaries are not demoted this way; they remain citations subject to the quotas below, and the primary alone determines span status. Demoted entries are ranked with the other `retrieval_support` entries by their original citation score.
+
+After this classification pass, citations are deduplicated by `(source_id, evidence_spans)` tuple, capped by `max_citations_per_source`, and trimmed to `top_k`. `retrieval_support` is ranked independently by `retrieval_score` and trimmed to `max_retrieval_support`.
 
 ```python
 config = CitationConfig(prefer_source_order=True, top_k=3, max_citations_per_source=2)
@@ -181,6 +183,10 @@ config = CitationConfig(match_score=2, mismatch_score=-1, gap_score=-1)
 ```
 
 Higher (less negative) gap penalties produce more compact evidence with fewer skipped tokens. Lower gap penalties allow bridging across short gaps between matching regions. The structured-field pass over Data2txt hours, amenities, and similar field:value sources runs a second Smith-Waterman pass with `gap_score=0` only on the answer text; prose candidates keep the configured gap penalty.
+
+## Structured field rewrites
+
+Candidates from sources that look like flattened `field:value` lines (at least two such lines among the first ten non-empty lines, and at least half of them) get a retry when the first pass produced no citation for that candidate. The retry re-aligns the answer text alone, with en/em range dashes split into spaces, using a copy of the aligner with `gap_score=0` (only when the configured gap is negative and the aligner can be copied). The same admission gates apply — alignment score, `min_answer_coverage` on sequential or content coverage with positive content coverage, `require_all_answer_tokens_in_evidence`, and `min_final_score` — so faithful rewrites that reorder field values can become citations and then classify as `"supported"` or `"partial"` like any other citation, while invented values that match no field line still fail and stay `"unsupported"` unless another citation survives. A candidate newly cited by the retry is removed from `retrieval_support`.
 
 ## Citation Weights
 
@@ -233,22 +239,22 @@ The Rust and Python backends produce identical `evidence_spans` and `exact_evide
 
 ## Contradiction Interaction
 
-Status is decided on the best-ranked citation. The cheap contradiction check in `check_contradiction` runs over the full candidate passage (not the truncated Smith-Waterman evidence) and fires on:
+Status is decided on the best-ranked citation. The contradiction checks run over the full candidate passage (not the truncated Smith-Waterman evidence) and fire on:
 
-- Negation mismatch: one side has a negation marker, the other does not.
-- Number mismatch: numbers differ between the answer and the candidate.
-- Leftover n-gram slot: a shared number attaches to different content words in each side.
-- Entity swap compares casefolded names in corresponding local roles and honors declared aliases. Interface controls, headings, and unit codes need a name role to count.
-- Temporal or polarity mismatch covers paired markers such as BC and ago, as well as reversed `before` and `after` between matching clauses.
-- Control target mismatch catches different labels in matching click, press, or tap steps and honors declared aliases.
+- Negation mismatch (`has_negation_mismatch`): one side has a negation marker, the other does not.
+- Number mismatch (`has_number_mismatch`): a normalized answer quantity — sign, grouped digits, percent or currency unit included — has no equivalent in the passage. Equivalent amounts such as `1,200` and `1200` match, and some currency denominations may be omitted in a restatement.
+- Entity swap (`has_entity_swap`): casefolded names differ in corresponding local roles, or names exchange roles. Headings, interface controls, and unit codes need a name role to count; declared aliases are treated as equivalent.
+- Temporal or polarity mismatch (`has_temporal_polarity_mismatch`): paired markers such as BC vs ago or oppose vs support, and reversed `before` and `after` between matching clauses (compared with declared aliases canonicalized when aliases are enabled).
+- Number-context mismatch (`has_number_context_mismatch`): a shared number attaches to different content words in each side, or an amount's sign, percent marker, currency unit, label, or direction changes in a marked slot.
+- Control target mismatch (`has_control_target_mismatch`): different labels in matching click, press, or tap steps, honoring declared aliases.
 
-When any of those fire, the span is forced to `"partial"` even if `answer_coverage` clears `supported_answer_coverage`. Contradiction never produces `"unsupported"`; the citation survived, it just conflicts with the claim.
+When any of those fire, the span is forced to `"partial"` even if `answer_coverage` clears `supported_answer_coverage` (and even if full content coverage holds with aliases). Contradiction never produces `"unsupported"`; the citation survived, it just conflicts with the claim.
 
 ## Embedder-Aware Behavior
 
 When an embedder is passed, the candidate selector queries the index first, then `_add_embedding_candidates` adds high-cosine-similarity passages the index may have missed. Those extras still go through Smith-Waterman. Rust prepare still runs with the embedder on the default `SimpleTokenizer` + `SimpleSegmenter` path. The embedding index is built on the prepared candidates; lexical scores are filled only for inverted-index seeds.
 
-A passage the index or embedder selected but Smith-Waterman could not localize is exposed on `SpanCitations.retrieval_support`, not as a `Citation`, and never flips `status`. The relevant configuration levers are `min_embedding_similarity`, `max_candidates_embedding`, `max_candidates_total`, and `weights.embedding`.
+A passage the index or embedder selected but Smith-Waterman could not localize is exposed on `SpanCitations.retrieval_support`, not as a `Citation`, and never flips `status`. So are secondaries demoted on a `"supported"` span when they fail the primary support checks. The relevant configuration levers are `min_embedding_similarity`, `max_candidates_embedding`, `max_candidates_total`, and `weights.embedding`. With diagnostics on, embedding similarity can also qualify a `possible_source` hint through `min_embedding_similarity`.
 
 ```python
 from cite_right import CitationConfig, SentenceTransformerEmbedder, align_citations
@@ -268,7 +274,7 @@ See [Embedding Retrieval](../advanced/embedding-retrieval.md) for the full embed
 
 ## Custom Tokenizer Or Segmenter
 
-A custom tokenizer or segmenter takes the lexical fallback path. `PreparedCitationCorpus.from_sources` leaves `inverted_index=None` and `rust_corpus=None`, and `_select_candidates` uses the lexical prefilter plus optional embedding extras. Smith-Waterman still localizes. Citation builders identify stopwords and punctuation-only tokens from the tokenizer's answer-token offsets and report the non-stopword overlap in `Citation.components["content_coverage"]`. The public API is unchanged: `align_citations(answer, sources, config=...)` and `PreparedCitationCorpus.from_sources(sources, config=...)` work either way.
+A custom tokenizer or segmenter takes the lexical fallback path. `PreparedCitationCorpus.from_sources` leaves `inverted_index=None` and `rust_corpus=None`, and `_select_candidates` uses the lexical prefilter plus optional embedding extras. Smith-Waterman still localizes. Citation builders identify stopwords and punctuation-only tokens from the tokenizer's answer-token offsets and report the non-stopword overlap in `Citation.components["content_coverage"]`. The public API is unchanged: `align_citations(answer, sources, config=...)` and `PreparedCitationCorpus.from_sources(sources, config=...)` work either way. One exception: `term_aliases` requires a `SimpleTokenizer` (a custom segmenter is fine), so a custom tokenizer combined with aliases raises when the corpus aligns.
 
 ## Complete Defaults
 
@@ -323,6 +329,4 @@ Four class methods return pre-tuned configs. `balanced()` is identical to the de
 | `permissive()` | 5 | 0.15 | 0.4 | 0.0 | 0.25 | 200 | 3 | 5 | `False` |
 | `fast()` | 1 | 0.2 | 0.6 | 0.0 | 0.3 | 50 | 1 | 1 | `False` |
 
-`permissive()` still requires localized Smith-Waterman evidence for citations.
-Embedding similarity can contribute to retrieval support and possible source
-matches.
+`permissive()` still requires localized Smith-Waterman evidence for citations. Embedding similarity can contribute to retrieval support and possible source matches.

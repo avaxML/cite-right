@@ -94,7 +94,7 @@ for source in sources:
     path = source.metadata.get("source")
 ```
 
-Metadata round-trips through `align_citations` unchanged, so it is the right place to keep any retriever-specific extras you want to expose in your final answer payload.
+Metadata is preserved on the resulting `SourceDocument` (and copied verbatim by `from_langchain_documents`), so it is the right place to keep retriever-specific extras — but note `align_citations` does not emit `metadata` on `Citation` or `SpanCitations`, so surface those extras through your own application code keyed by `source_id`.
 
 ## Converting Chunks With Offsets
 
@@ -146,7 +146,14 @@ chunks = splitter.split_documents([full_doc])
 sources = from_langchain_chunks(chunks, full_text_key="full_text")
 ```
 
-Without `full_text_key`, the rebase still produces correct absolute offsets — `_slice_source_text` falls back to chunk-local slicing (`source.text[abs - base_doc_offset]`) when `full_text` is not supplied. The rebase contract is in [Custom Sources](custom-sources.md#chunk-rebase-and-the-evidence-equality-invariant).
+Chunks produced here participate in the same rebase contract as hand-built `SourceChunk`s: `normalize_sources` in `src/cite_right/core/prepared_corpus.py` stores `SourceChunk.doc_char_start` on `NormalizedSource.base_doc_offset`, and `_create_evidence_span` in `src/cite_right/citations.py` adds that base offset (plus the chunk-local passage offset) to every token span, so every resulting `Citation.char_start` / `char_end` — and each `EvidenceSpan`'s — is absolute in the parent document.
+
+The evidence equality invariant then holds in two flavors, depending on whether `document_text` was supplied:
+
+- **With `full_text_key` / `document_text`:** `_slice_source_text` re-slices evidence directly from the full parent text at the absolute offsets, so `parent_text[citation.char_start:citation.char_end] == citation.evidence` (likewise per `EvidenceSpan`).
+- **Without it:** `_slice_source_text` falls back to chunk-local slicing after subtracting the base offset, so `chunk_text[citation.char_start - doc_char_start : citation.char_end - doc_char_start] == citation.evidence`. The public offsets are still parent-absolute, but slicing the chunk text directly with them yields `""` (they are out of range for the chunk), so you need the parent text — or the base-offset subtraction — to slice.
+
+The `_validate_document_text_alignment` check in `src/cite_right/core/results.py` runs only when `document_text` is supplied, and then enforces `document_text[doc_char_start:doc_char_end] == text`, so turn `full_text_key` on whenever the parent is available to catch offset drift at construction. The full rebase contract is in [Custom Sources](custom-sources.md#chunk-rebase-and-the-evidence-equality-invariant).
 
 ### Missing Offsets
 
@@ -234,8 +241,9 @@ The adapters are permissive on the input side and strict on the integration boun
 
 1. **Missing `langchain-core`.** `from_langchain_documents` and `from_langchain_chunks` call `_require_langchain()`, which raises `ImportError` with the install hint. The function never returns a half-built list.
 2. **Missing `id_key` metadata.** Falls back to `str(idx)`, where `idx` is the document's position in the input sequence. You get a stable id per call but no connection to your real source row. Pass `id_key` explicitly when the loader uses a non-default name.
-3. **Missing offsets in chunk conversion.** Falls back to `0` and `start + len(page_content)`. The resulting `SourceChunk` is valid but its offsets do not point at the parent. There is no post-hoc recovery.
-4. **Empty documents.** A `Document(page_content="")` produces a `SourceDocument` with empty text. `align_citations` will not produce a citation against an empty source, but it will not crash either. Filter empty documents at the retrieval layer if you want to skip them entirely.
+3. **Missing offsets in chunk conversion.** Falls back to `0` and `start + len(page_content)`. The resulting `SourceChunk` is valid but its offsets do not point at the parent. There is no post-hoc recovery. Note the `start` fallback is evaluated against the *configured* `start_key` (`doc.metadata.get(start_key, 0)`), so a custom `start_key="begin"` with the value stored under `"start_index"` still lands at `0`.
+4. **Mismatched `document_text` (only when `full_text_key` is set).** `SourceChunk._validate_document_text_alignment` raises `ValueError` unless `document_text[doc_char_start:doc_char_end] == text` and the range fits inside `document_text`. A wrong `start_index`, a stale parent copy, or a missing key (which forwards `None` and skips validation) surfaces here — fix the splitter offsets or drop `full_text_key` to fall back to chunk-local slicing.
+5. **Empty documents.** A `Document(page_content="")` produces a `SourceDocument` with empty text. `align_citations` will not produce a citation against an empty source, but it will not crash either. Filter empty documents at the retrieval layer if you want to skip them entirely.
 
 For production pipelines, validate the conversion result before calling `align_citations`:
 
@@ -260,7 +268,8 @@ The adapter does not segment, tokenize, or index anything by itself. It is a one
 - **Do not pass a `Document` whose `id_key` is not set without an explicit `id_key` argument.** The default `id_key="source"` is right for the file-based loaders but not for every retriever. If you see `"0"`, `"1"`, ... as the `source_id` on your citations, the metadata key is wrong.
 - **Do not forget `add_start_index=True` on the splitter.** Without it, the chunk adapter falls back to chunk-local offsets and citations will not point at the parent document.
 - **Do not pass `Document` objects with empty `page_content` and expect citations to come back.** They will not, and the resulting `SourceDocument` will be useless to the alignment pipeline. Filter or skip them at the retrieval layer.
-- **Do not rely on `metadata` for citation output.** The pipeline does not surface it on `Citation` or `SpanCitations`. If you need to expose the source path or page number in your final answer, carry it through your own code.
+- **Do not rely on `metadata` for citation output.** The pipeline does not surface it on `Citation` or `SpanCitations`. If you need to expose the source path or page number in your final answer, carry it through your own code keyed by `source_id`.
+- **Do not slice chunk text with absolute offsets when `full_text_key` was not used.** Without `document_text`, `citation.char_start` / `char_end` are parent-absolute but `chunk.text[citation.char_start:citation.char_end]` is `""` — subtract `doc_char_start` first, or pass the full parent text via `full_text_key` so the invariant holds directly against it.
 - **Do not pass `from_langchain_documents` the same `Document` twice.** The adapter does not deduplicate. Two copies of the same source produce independent `SourceDocument` objects, and `align_citations` will not realize they point at the same parent.
 
 ## See Also

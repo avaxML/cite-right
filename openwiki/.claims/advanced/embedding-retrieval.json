@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6c88440b8a2f893b931b46e63a6cfc3f43b63072beb698e5aea8e97be4b4d9d2",
+  "pageVersion": "sha256:7bffa354960ae14cd56ea3a8697452420d329382780e6e9101abcd4b38e6d59f",
   "claims": [
     {
       "id": "claim_f59742df1cb9477488ec482b165b2820",
@@ -11,46 +11,62 @@
           "version": "repo-lines-v1:sha256:f2e26f1afc48232837e6e2bb8bb518adea546d520f38faa91505ea75c199945b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkyMThkYzRjZTk3MWNiZTNkMzhkNzc0MzBlNjM5OTE4ODg0ZGQ3N2Q3MTg0YzdiOTNkZmRjMmU5OTg2OTFiNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDllNGYzZWFlZGNhOGM1NzZkYmI3NmNiNzM4MzY2ZmNkNGM0YjRiOGI1NGE2MzhkMzQ2ZGQ2NDVhNTMwNDczYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTFlNTA5YTkxOTM4YWMyYmVjYWQ2ZTYzYjkyMDBmYjIwM2Y3MmJjZGQzYWEzMjE4YmU0YzU2YWY3ZDZmODUxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODFkY2I2NWJlNDBiNjU4YjhkOTY1OTk4ZTU0YmU1OTgyM2JkZThhZTBmODc2OTU3N2FlYTY0ZDAyYmM3MjYwOCJ9"
         },
         {
-          "resource": "repo://src/cite_right/__init__.py#L61-L61",
+          "resource": "repo://src/cite_right/__init__.py#L62-L62",
           "version": "repo-lines-v1:sha256:45778d1f870b8e43b35ca4ef6954001b46cf3f5aea327fa69d17aeb75a3d0024:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU3NzhkMWY4NzBiOGU0M2IzNWNhNGVmNjk1NDAwMWI0NmNmM2Y1YWVhMzI3ZmE2OWQxN2FlYjc1YTNkMDAyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDU3NzhkMWY4NzBiOGU0M2IzNWNhNGVmNjk1NDAwMWI0NmNmM2Y1YWVhMzI3ZmE2OWQxN2FlYjc1YTNkMDAyNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjY1MWJjNzIzODk2NTBhNGJkYTM2YTM5ZTE4NWM3OTYxNzg1Yzg0OTZkM2RmNzg4NTkyYjQ4OTM0ZmEzZmNhMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzkyM2ZkZmU4ZWY4ODg4NmY5N2Y2YmIzNjQ2ODE2YTlhNzU5YTg4ZWIxZWU2ZWQzOGNlNzU5MDUwYjU1YzQ4OSJ9"
         }
       ]
     },
     {
       "id": "claim_8970ef10d5cf4a5d8f21d64421587202",
-      "statement": "Candidate selection still starts from inverted-index seeds (or `rust_corpus.query_index` on the default Rust path), then `_add_embedding_candidates` can add non-index windows by querying the `EmbeddingIndex` with the answer-span vector, and every selected window still goes through Smith-Waterman alignment.",
+      "statement": "Candidate selection in `_select_candidates` still starts from inverted-index seeds (or `rust_corpus.query_index` on the default Rust path), then `_add_embedding_candidates` can add non-index windows by querying the `EmbeddingIndex` with the answer-span vector, and every selected window still goes through Smith-Waterman alignment. When term-alias retrieval is active, lexical seeds come from `_add_lexical_candidates` instead of the inverted index; the embedding expansion still runs after those seeds.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L1180-L1354",
-          "version": "repo-lines-v1:sha256:e5620c5b694172264e245bfca0513a87d2ce2c3c32acf629f6086c77977f16ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MTc1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4YmEwNWQ5MGVlYmJkYTJkYWJlNDU1MWZhZGI4ZjE1YWMxODlkZTY0NWQ0NjllZWE2NDlkNzk0MGM3OWViN2QyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzNzU3YTBhZDdjMTA4NTI0NTdmMjkwNTYxMjc4MTYyNmQxZGMxMmZlY2UzYWM2ODY5ZTJiYjY5OTE4ZTg5MTU5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIzNzFkMDY4ZGJkMDlmZDQzNjc0MTliZGIzN2VjMDUzZTIxYTY4Yzg0OTQwNDczZjRhOTU3ZDJiMGRiNDZhNGFhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzNzkzZjc4M2E0Yzk3ZTY4MmI3ZGM1M2YxZWFlMTNmYjc3YWYwM2RmNGE2ZDRiM2NkZDU3NjQ1YmJhOTBmNTljIn0"
+          "resource": "repo://src/cite_right/citations.py#L1270-L1328",
+          "version": "repo-lines-v1:sha256:73108930834621bc751937b9c981c002d591e56fb05306105d30d854a87dc706:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTA1ZDkwZWViYmRhMmRhYmU0NTUxZmFkYjhmMTVhYzE4OWRlNjQ1ZDQ2OWVlYTY0OWQ3OTQwYzc5ZWI3ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZWI3MDU4YjA5YTcyMmYxYTljOTEyNDFhMGFlYTNiYTUzMzI1MWU0ZTQ3MjYyOTIzMGEyMjI1MjdiMWU1MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MWQwNjhkYmQwOWZkNDM2NzQxOWJkYjM3ZWMwNTNlMjFhNjhjODQ5NDA0NzNmNGE5NTdkMmIwZGI0NmE0YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4YWY0YTE0MTM3MWYwMmVhMGNlMDZkZmVjOGU2NmU3Mjc1ODA1YTcyYjk3ZmFjYmJlZmJlMGUzMGFlOGM4YmUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L1431-L1448",
+          "version": "repo-lines-v1:sha256:b24523708f44449e5ba683fdfde3882e1bf96df1b8c710c52966ee67d5099bc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YTIwNTgyYjRlZmEyMDI0NTllNzRmYzk5ZTM0OWY2MjAyZTIzZjgwMDg2Y2E3Y2M1ZWM4OWRhZDkxNGY2ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiZjc1MjkwZWYxZmM5OTM2Yzk3ZGVjMzc0ZmIzOGI5ZGEzYWQxMWVkZjNiMzYxMGJhNzNkNzM2ODEyMzIyOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5YjkyOGEwMTU0M2YxYTM0ZTE2Njg0MjE2OTJiMGRhNzBmNzZmMzk3ZDU3ZTA4YTUwZDgzYmZhNTg0Nzc3ZTUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L675-L750",
+          "version": "repo-lines-v1:sha256:f98debbafb8503ffdd112e3e476e92de0f691a117b387085c29191de240b3895:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyZTc3ZjgyOWJiZjYzYjljMmRmNDAwNzBjOTg5OTliY2E1OGRiODQ4MTA2ZTdkNWVhZDUyNGFmMGYwZWQxY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZWIyYjEwNDRkMTI1NzZiYmFiYTQyZjdlNDM2YzRmYzQyMjFiYjFkYzdlNWJjMDQxODAwOGQzM2E2MDM2ZjkifQ"
         }
       ]
     },
     {
       "id": "claim_19234011cac84fb1a4f375ce74ac978c",
-      "statement": "Rust prepare still runs when an embedder is set, provided the tokenizer and segmenter are `SimpleTokenizer` and `SimpleSegmenter`; the embedding index is then built on those prepared candidates. A custom tokenizer or segmenter forces the Python prepare path.",
+      "statement": "Rust prepare still runs when an embedder is set, provided the tokenizer and segmenter are `SimpleTokenizer` and `SimpleSegmenter`; the embedding index is then built on those prepared candidates via `build_embedding_index`. A custom tokenizer or segmenter forces the Python prepare path, and a Rust prepare failure logs to stderr and falls back to Python without aborting the call.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L143-L292",
-          "version": "repo-lines-v1:sha256:656cf8fb6cc607868f545c6ba8276f828d3d587ca63842d2a5f0f76600b56d09:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2ZDE5ZDE1MTdhMmYyMzQ4MjM2ZGJjNTdhNTUzMDFhOGJiNjJmODBjY2JhNWIwMjgxN2Y0YzlkMGExZjJhY2UyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxNzJkN2MwMGUzMGNkZDU4NzIwNDFhNzUxMGFmNzAyYjEyM2ViZGExYzI0NjRlNGE0ZWI5ZjlmYmY2NjY0ZWZmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiYzJkMzhjZjJiNWJlMjZjZTYwNjgyN2I5ZjEzMmMwYTQxODc0NmZiM2I1NjkwZDlhYTMzZjc3NDI2MTM5ODlhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NDY3OGI1NjM4YWUxNzY3ZGVmYmFiNDMxNGFjMTk3YTc3NTYwMzllNjc3OWEzZWUxMjJkYzUxMWYxODNhMGQwIn0"
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L143-L190",
+          "version": "repo-lines-v1:sha256:dcba5acc434b65ef65cdf5d431532601d12857e81818793b3d0b6be48bda6ec5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViYzhiMjM5NjM5NmE1N2Y1MGNlMWJiYjVjMmM1NmRkNDU2YzRmZDA0ZmM1ZmMxYzJjNzRmNzVhOTgwZjE3NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlODMzOGJkZDQwZDdhYmE4YTU1NDE2MjNlYjliM2U3ZGEzMTE2MWI1NzdiNjVmMzAyZjg3Yzg0YmY1ZTJkNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxZDg3NGViZGU0YTQ0NmYwNzA5Mjg3YjhlMzU5Mzc1ZDRiNjVlMDQwMjUyZTZmMzE2MThkZTYyZGI1MTI5MDkifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L196-L298",
+          "version": "repo-lines-v1:sha256:25aaf96cb7d99ce09964001d5f62acb6256a000fd1fc8ef7d94bd167f52d2f96:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2YzY4ZjEwMjVkNDczYWJiZjcxZTcxMzA2ODAwMzAxZTM3OTA0OWNiZjk2ZWI0NGMyYTBhOGYzYTM3ZDA5MWI1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxNzJkN2MwMGUzMGNkZDU4NzIwNDFhNzUxMGFmNzAyYjEyM2ViZGExYzI0NjRlNGE0ZWI5ZjlmYmY2NjY0ZWZmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlOGNiNTIzMDY4ZmQ0ODY1M2Q3MGYxZDZkNTMyZDJlMjQyZmMyZjgxNTRmYWJlY2YxZGJlY2YxNDM1MmE1OTI3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NDY3OGI1NjM4YWUxNzY3ZGVmYmFiNDMxNGFjMTk3YTc3NTYwMzllNjc3OWEzZWUxMjJkYzUxMWYxODNhMGQwIn0"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L419-L427",
+          "version": "repo-lines-v1:sha256:3bd824deabfcbf972e5ac8e2b9d252389c80a3e7f05070a76ed3657a3cae0555:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmViZDk5MGM5Y2Y1ZjUxNjcxODk0Zjc1M2ZlOTY3MjU0OTk1ODlmNGFmNzQ4YmQ5YTMzMjhhZmY3YjE0ZjgwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjNkZjJhY2YwNmU4YzNmMDNjNzEzNWM2ZThhYzVhOWNhNTQzMmFiZTA2YTc0YWNhMGZkZDlhNTNhMDA4Zjk4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk1ZmU5NmRiM2E0YzcxYzQ0ZTY5MzFjMmM3NWY2NjdiMDdlNTJkNmExMzJkNzA3YzA1YTA1YTBmY2IyZTkwZCJ9"
         }
       ]
     },
     {
       "id": "claim_05fa7acaa1e14ced87af162a2e3b7c2a",
-      "statement": "`retrieval_support` is exposed on `SpanCitations` and is not a `Citation`; it never flips `status`, so a passage that survived candidate selection but did not localize keeps the span at `\"unsupported\"`.",
+      "statement": "`retrieval_support` is exposed on `SpanCitations` and is not a `Citation`; it never flips `status`, so a passage that survived candidate selection but did not localize keeps the span at `\"unsupported\"`. On a `\"supported\"` span, secondary citations that fail span support checks are demoted into `retrieval_support`, keeping their passage and weighted score, sharing the `max_retrieval_support` cap, and yielding to an existing entry for the same candidate.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L1553-L1568",
-          "version": "repo-lines-v1:sha256:afc8f24be114b3b9984600846936361bea90408496d700308dd27aceb99099a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYTg1ZmUzOTdhNTk1ZjQ3OTYxN2UwMjNlMmJhNDEyNjdmZjU5ZDg1ODczODgwMGY1Zjg1NDgyOTYzNjljM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4ZDc1ODI0MzljNDI2ZTY0ZjVkOWJlZmM4YTQyN2JkMDkxYWRlNzRkZDJmMzVlZWMyMTg1ODY4NjQ3NDlmNWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNTNhMWZhZTU3NDExMWEwY2QxZjRmMDZjOTBhY2Y2NjM2MGJiODIxMzVmYmUzZGY1ZmVhNGRlODUxMzA4NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1MzgxYThjZDRiODI0YzJhYmZmYzM1OTE2Mjk1Y2NmZGU0ODNhZWZjMjIwYTEzMDhmOGI1ZGIzNzJhNmZmMDAifQ"
+          "resource": "repo://src/cite_right/citations.py#L1616-L1677",
+          "version": "repo-lines-v1:sha256:4538cdc308cc78dab9edbf64c4f3e2178da134fc658eececa2f9891b28dcf52b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMGYyNDE4NjRkZWI0NTE1ZWUyMWY5NDA1YmE0YzhhNzg5NDM1MTYzNGM5NzM5NTliZjNjYjEwYzVkYzA2NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmM2JiZGM3NWQxYmY3OTU2YzMzNzIzYWQzOTkyNTMxZDZlYTc2NzA4YTBlNzgxYzAyZTA3YjFjMTdiYzFiNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MWUwMmE0ZjdmOTJhOTQxYzY3NTQyM2Q2OTk4YjgwYjI1MzMzOTFhNWEwZWFjYmI4Y2E1YmZkOGU0NGYyZTkifQ"
         },
         {
-          "resource": "repo://src/cite_right/citations.py#L728-L746",
-          "version": "repo-lines-v1:sha256:2a3b570b45f3bc8e990ec2dd73950e499c12a498a9444996ce7617d411a478d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzM5YTM0YjIwM2MwYjc4NWMwZWRlZWU2M2RkNWFmYWFlNDE0YjI5NjJkZDY2ZjIwYmY0NzNjZDE0MjJhNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNzZjZjNiYTdiN2I3OWUwNTY2YWExNDZjOTUyNTdlYjAxMzQwYjkyMWVkZjE3N2ZiNzg2OGQ3N2ViYTc3MDAifQ"
+          "resource": "repo://src/cite_right/citations.py#L801-L820",
+          "version": "repo-lines-v1:sha256:0adfbf53668abf9b748b4086a8d08754c05f5b81e6f794c6bf13a7d95d431fd9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyODE5MzAwMDg0MWFjOTI0ZGUzNzkxNzJiOGM2ODkyYWRmM2I3MWEwNzg2NzE4ZGNkZjAzNGRiZDkyZWRkZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmMzM4NTEzZWE5M2FkZTY1YjM3MDM2YTFiNjY5YzljMjU3MjRhZTkxMmM1ZWRkMjE1MzNhMTBmMWU3NzZiNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/results.py#L302-L348",
-          "version": "repo-lines-v1:sha256:06e0230233700c5999dbcd6f7b08193939225cc097a8f7c967d351d762022fe5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmODM2ZDdmMDdlYmZmZTRiMzJkNGRmY2QxOGYyMmYwYjhkZGRhYzZlM2UyYWM2MzczNTUyMDdhMDg1NWMxNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYWIwOTBiY2QxNjIwZmE2MmVhZWUxNTdhNzRmY2E2MzVhYTI5ZTEyY2JmZmQ2MThiNTc5MmQ4N2JjMDNhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNzA1ZWNhYjIyYjFkYjRkOGNmYTE4ZjQ2Y2I2MmEwMWNlMjBhYTA4NThhYWQ2ZDNiODVlNTEzNzA3ZmE4MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/cite_right/core/results.py#L294-L398",
+          "version": "repo-lines-v1:sha256:b3bb4fe2b506aa5595d4a0f96b1530cfa6c1521fb503d6b9950d2170bf459642:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxODQyZTFjOTU1NDFkMGY5MjlhYjc0MjQ1ZGU4ZDA2NGYwNTQ1NTM3Y2E5ZmU0MmJmMmYyZTA5NDZiOGU5ZDkyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhMmFiMDkwYmNkMTYyMGZhNjJlYWVlMTU3YTc0ZmNhNjM1YWEyOWUxMmNiZmZkNjE4YjU3OTJkODdiYzAzYTNmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwN2I0NTVkMzEyNWZmNmM0YWJjNGRmYmNhNGNiMGI2MjI1MmU3OTE2YzI2MzA1NDE3ZjQwNTk5MmM1Y2U3MGI4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
     },
@@ -59,11 +75,11 @@
       "statement": "Embedding-only `retrieval_support` entries still respect `min_embedding_similarity` (default 0.3); the check happens in `_build_retrieval_support_for_candidate` and rejects candidates whose `lexical_score <= 0.0` and `embed_score < cfg.min_embedding_similarity`.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L728-L746",
+          "resource": "repo://src/cite_right/citations.py#L803-L821",
           "version": "repo-lines-v1:sha256:2a3b570b45f3bc8e990ec2dd73950e499c12a498a9444996ce7617d411a478d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjYzM5YTM0YjIwM2MwYjc4NWMwZWRlZWU2M2RkNWFmYWFlNDE0YjI5NjJkZDY2ZjIwYmY0NzNjZDE0MjJhNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzNzZjZjNiYTdiN2I3OWUwNTY2YWExNDZjOTUyNTdlYjAxMzQwYjkyMWVkZjE3N2ZiNzg2OGQ3N2ViYTc3MDAifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L60-L60",
+          "resource": "repo://src/cite_right/core/citation_config.py#L71-L71",
           "version": "repo-lines-v1:sha256:9b9398fa6a00420be24d88f510ae63eab470e4c887b0b4f09ea9a2506ea118c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI5Mzk4ZmE2YTAwNDIwYmUyNGQ4OGY1MTBhZTYzZWFiNDcwZTRjODg3YjBiNGYwOWVhOWEyNTA2ZWExMThjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWI5Mzk4ZmE2YTAwNDIwYmUyNGQ4OGY1MTBhZTYzZWFiNDcwZTRjODg3YjBiNGYwOWVhOWEyNTA2ZWExMThjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQyZTFiMjFlOWIzYjA5OTg4YjhmODYzZmRkODY3M2M0NjFmZTgxYmY4ZDJjODEzZTA5ZjEwYmE5MjNmZTE1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2EyOGUyOWRhYjJhOTVlZjBmMGQ1MTdmOTQ3MzI4NTExMWUyM2E3MmRhNzNiYWFkNjEyZWYwNTkxN2E4MzBiNSJ9"
         }
       ]
@@ -73,11 +89,11 @@
       "statement": "Lexical scores are filled only for inverted-index seeds; embedding-only extras keep `lexical_score == 0.0` so a weak embedding hit below `min_embedding_similarity` does not appear as retrieval support.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L1211-L1219",
+          "resource": "repo://src/cite_right/citations.py#L1304-L1312",
           "version": "repo-lines-v1:sha256:b2eebdea329a38b3e07d4b5d3cf0873c97218e3a691ab067ff58f1f50cd0aa0b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmZlZjNjMjVjNjQ2ODBkMjFjNjI0Y2E5YmMzMjJlMjc2MjhmN2U4YjZlODVhNDgzZTE2N2M5Mjg0OGNiNjc0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMzNzBkMWNiOGZjMDkwYWU3MTRkM2RiNzQ0Zjc0Yjk3MDAxZmQ4ODY3NTI0MjIyN2JkNjE3NzI1ZGYyZDFiZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmNjMzBlNTVhMzJkM2E3NDk0ZGYyZWNkNjRkOWUwODBhMGI4NWE5ZTRhNjdmMzc3ODUzMTMwM2NiZDc0MTJiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWI1MTlhNGNmOWQ1YmQxYjc0Y2YzODUzNDkzY2MwMzAzM2MzN2ExMmMxOTQ0ZDRkM2Q0MDhhMDM2YjFmYzY3YSJ9"
         },
         {
-          "resource": "repo://src/cite_right/citations.py#L1338-L1354",
+          "resource": "repo://src/cite_right/citations.py#L1431-L1447",
           "version": "repo-lines-v1:sha256:4a2042275e7aea0ecf343b786dcfbca39e973467aebee1e7aa668ef8e67bffda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YTIwNTgyYjRlZmEyMDI0NTllNzRmYzk5ZTM0OWY2MjAyZTIzZjgwMDg2Y2E3Y2M1ZWM4OWRhZDkxNGY2ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NTdhMGFkN2MxMDg1MjQ1N2YyOTA1NjEyNzgxNjI2ZDFkYzEyZmVjZTNhYzY4NjllMmJiNjk5MThlODkxNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiZjc1MjkwZWYxZmM5OTM2Yzk3ZGVjMzc0ZmIzOGI5ZGEzYWQxMWVkZjNiMzYxMGJhNzNkNzM2ODEyMzIyOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTNmNzgzYTRjOTdlNjgyYjdkYzUzZjFlYWUxM2ZiNzdhZjAzZGY0YTZkNGIzY2RkNTc2NDViYmE5MGY1OWMifQ"
         }
       ]
@@ -114,11 +130,19 @@
     },
     {
       "id": "claim_374a30518cec4901980cb5ab88be7700",
-      "statement": "`CitationConfig` exposes `min_embedding_similarity` (default 0.3), `max_candidates_embedding` (default 200), `max_candidates_total` (default 400), and `CitationWeights.embedding` (default 0.5) to shape the embedder path; `permissive()` lowers the threshold to 0.25 and `fast()` drops `max_candidates_embedding` to 50.",
+      "statement": "`CitationConfig` exposes `min_embedding_similarity` (default 0.3), `max_candidates_embedding` (default 200), `max_candidates_total` (default 400), `CitationWeights.embedding` (default 0.5), and `max_retrieval_support` (default 3) to shape the embedder path; `permissive()` lowers the threshold to 0.25 and `fast()` drops `max_candidates_embedding` to 50. The removed `allow_embedding_only` and `supported_embedding_similarity` options are rejected at construction.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L13-L182",
-          "version": "repo-lines-v1:sha256:23b6455ec04e3adfe7e683fced5a1d3a4f1a37691c864419b72f3d42c19451b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjNjU3MWVhN2ZmMzRkMzgwNDAyMTg1OGYzNjQ2ZDlmZmY1Mzc1YzcyYzU1NDZmZTk4M2I3ZjU1NGYyYzgxNDNlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1OTA5YTUzYTYxOGQwMjhlMWQzMDAwYzBhN2FiY2VlY2JlNWZiMzdmNGU1MTFlZmU0NjY0M2ZhZDZlNjY4NzJmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4NTQxMjczMDlmZGUyYmVlMTlkMzg2NTFkZDllOWZiYmZkMzNhOTBjNmI3NTg5ODY2ODMzNzdlNWJjYzc1MjllIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmMTgzOGQ1M2I4YjI0ZWM3YmJjZTE2ODQ4ZTUwNzYwNDhjMWJjZjU1ZDhjYTU2OTJkYTZlMzY3ZGJjMGFhNTc1In0"
+          "resource": "repo://src/cite_right/core/citation_config.py#L162-L173",
+          "version": "repo-lines-v1:sha256:ac729570a9b2a0134963d84430e173d7435eeab605ff52cb44120c56f2a1acaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMjkzYzM4ZTVhNDVmMjk3YTcxYTZmNWViYWM4OTkxYjZhNzY5NjM3ODM2YzA1OGM1OTBhNTAyNzBlZWJjMmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmMGQ5MjMzM2ExNDBiZDU0NTQ3MDhiYjRkOTA2MzZmZTc4Y2RhYTMyOTAwODA3NzQxM2I5NDlmMWVlMmU4OGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczZGViYmZiNjdkYjVjMGU3NDRlYTRiNmU0N2M2ZmRiMTc0MzliZTA2NzBiYWJmOWEwNzdjMWEyZDZiYTNkMTkifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L20-L85",
+          "version": "repo-lines-v1:sha256:e23e1cccd96aa83e84e7c3adb7cc7652a01d66908fcc4907f02ed855abe9edaf:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwMWE1YTM4Y2JjNDBjZTQ4M2I3Y2U5MTc2YzQwMWVlNDBiZjA3ZDUyMWE1NjdhMmQwNjZhZTViYWM4ZDJiNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNzYzOWQxODk5MGY2YWZiODY0NTdhNGQ3MzQzODBmNjA0ZGM3ZGE2ZmVhY2FmM2RmNDRlZjk2NWRjOWY3M2UifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L205-L257",
+          "version": "repo-lines-v1:sha256:4be844d26fdc5d4afe1dc43cd377881047d1e4b04a22fd9066e0d44b21e4a225:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlN2E2NTYxNDQ4Zjg1ZTBlZTRkNWEwMTc2MTFlNDQ5NTU3NzFmOGEyNTg0MmYwZjI1N2FmN2E2NzUwOThmNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNjgwY2ZmZWE3YjJlYWRlNDRmZDBmZWFlMzAzNzMyMDk5ODY4YWZjYzYzOWExYTZhNzgzNThjYWU0ZGIzMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxODM4ZDUzYjhiMjRlYzdiYmNlMTY4NDhlNTA3NjA0OGMxYmNmNTVkOGNhNTY5MmRhNmUzNjdkYmMwYWE1NzUifQ"
         }
       ]
     },
@@ -127,14 +151,66 @@
       "statement": "Selected candidates are ranked by `max(embedding_score, lexical_score)` and capped by `max_candidates_total`, so a strong embedder hit on a non-seed window can still make the cut while keeping a stable ordering with the lexical seeds.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L1357-L1373",
+          "resource": "repo://src/cite_right/citations.py#L1450-L1466",
           "version": "repo-lines-v1:sha256:6e9b2a144007f78dfb1e5d84fcb798493f5d28266a443fbb5140500b617a9414:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYmU1M2FjNDY2M2YzNTZjM2QxNjIzNDQ1ZjY2YjEwNjVlNjI2ZTk0OGM5ZTMxZTljZjU2NzY0MDFkZDRjNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMjNiNTZiOWUxZDFiMzgyOGRiOGU0ZWMyMzc1YWZlNTBmNTg1ODc5ZjU2YjU1NGRhNmNiNmExNzZlYjFiNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MWFiMTMzMWZkOTljZmQzYzdjNTI4Y2VmNTUzMDk5MWRiMzc3NmQxYmQwZWQzOGU5MDBiNmFjY2ZkYzEwZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MTJkZDg1YWMyMGNiY2E2YjQ2MzY1YWYzZWEwMTEwYjViMzAxZWUwODI2ODdjMzVhYWI3MTY3MDc4YjcxOWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75fb1c2e379e4edbaebb9163f4aee431",
+      "statement": "On a non-supported span with `report_possible_source=True`, `SpanCitations.possible_source` can report the top retrieval passage. It requires at least two shared content words and either lexical score at least `min_answer_coverage` or embedding score at least `min_embedding_similarity`.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L139-L175",
+          "version": "repo-lines-v1:sha256:116d51ccfdc01d476397600d38b9422485f356a3f2cafb4ad53ba8a20051b944:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNzY2NmI4MjM2MmQ2MGIwNGYyYzczNTI4NGUxOGUxYTlhOTQ2ZTZkZDY3MzlhMjkzZTJjYWQ1MzEyZTVkYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4YjEzZDViYWNjNDc0MDRmNTc0NDhmZDFlYTFkZWQ2YmQ0YzkxNTQ0MmFmNjQzZDVkYTNmZTU2MDFmNjU0YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlYjJjZTFkOTRjYmM3MjQ2ZGIzYzVlYWVkYTU3N2NiNDIzMTE1ZmExOGVhODdiNTgwMTNiNzMxNjJlYzM1NmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxZGZiZGMzNDM1ZGMyZmJhNjU2YjkxZGMyOGFmOWQzNTk3OWEzYjRjY2RlM2M2ZjYxYWIxNTkyMzYzMjg0Y2IifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L214-L234",
+          "version": "repo-lines-v1:sha256:edd2f083215d905880f34fe25919d5ac634e5c192d47b1651f00eace036f717d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NzRlZTE0YWYxZjhiOWM2MmY2NzQ5Yzk0MWM4NTU5OTFjYjUzMzIxYjczNjdkYmNlY2Y3ZmY3NWJiMGM2ZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1YmM0NzExZWNjYTA0NTBhZmM4MzI3NzlhODg2NzZhN2M2OTYwZmEzZGE1YWY0MTBlZTAyZDFlMDE1MTU5MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L61-L95",
+          "version": "repo-lines-v1:sha256:86ddb619bf5424154590482f28948455f447be17d015b829e2cd7a6ddde0b15e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZWE5MThiMzg5NTJmZjRkMTg5ZGNmZDlmNjVhNTA3NzMzNGZmNTFmNDdlZGQ1MTE0YTNmZDlmMTc0YmI2NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ZWQ0MzJiYzdmMTdjNjFjMzJjMTNiMWRjYTdkYTY4MGI4MGY4OTc0Yjc2MThiZjYxMTA5MWE4MTU3YjVmYzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5YmJkZTA2MzRkMGE4MGVlOWRlMzFiNTU2Y2U3YmRiZWM3YzVkNDY3YzRhOTM3ZWEwNGNmMGEyY2Q1ZTY5NjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b3d94a841204a8daa7b80dde4a0bc58",
+      "statement": "The final weighted score multiplies `weights.embedding` by `max(0.0, embed_score)` rather than the raw cosine, so a negative embedding score never subtracts from alignment and coverage terms.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L867-L880",
+          "version": "repo-lines-v1:sha256:deb6b66ede4dfed1022481cea9c62b7d2836d8634ca663e0c0a63dcf9059d82a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiZmZjNzJmYmYzZTViMjI1ZDExMjA4MDIxOTIyMjViNDc5MGI1ZGJlNjQ0Y2VmNGVjNmM1N2ZlYTI3M2ZhYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhMzg3YjVkZTEzNDNlNjQ2ZmE5ZjJiNzlhYjcwYjU4MjI5MWEyYmEyMWRmYWUwZWU2ZDk2MDQ1OTRjYWRlZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5Y2IwNzU5Y2VmOWE4NzYzZmJlMzA5NTUyMzg2YTZlNTU5MTlmZThkN2FmNThlYmY3YTIxZTgyYWM4ZmI4ZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c7f32d3afd82422f9f39bb39db64f5b0",
+      "statement": "`EmbeddingCache.get_vector` lazily encodes all answer spans in one batch on first use, then reuses the cached vectors for subsequent spans in the same `align` run.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L87-L102",
+          "version": "repo-lines-v1:sha256:c6562eff3d14275928dae1b7b4f266dc0ee5a8b577663877d9826873d85908f5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3YjkwY2UxMzk0MzMwMTFiNTYwNmQwZTUwNGNlZmE0ZjJjNzJiNmI1NGM3MDE1YTAzOTA5MThiMTYxZWI1ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzOWFmODQwN2U5OTgwZDIxY2Q1OTk3ZmY0ODlhYmQ0MWE2OTYzMGFlZmI0MGMyN2ZkOTAzZmVlZjRmM2YwOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4Y2NiNDhiMzQ3YjMxNjA2YjUwNDY3ZmUzZTMxMGFlMzJmYjBhNWIwMGQ4NWEzNjRiNWI5MjA4NjE2YWFhODAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dcaa1d5280ee434197264c36f9e69404",
+      "statement": "`_rank_retrieval_support` ranks `retrieval_support` entries by descending `retrieval_score` and caps them at `max_retrieval_support`; a limit of `0` or less returns an empty list.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1706-L1722",
+          "version": "repo-lines-v1:sha256:51a71ee1e56cd99bca41a7949a059c1433f004208c6f4143e8c3a4541c03a622:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYTg1ZmUzOTdhNTk1ZjQ3OTYxN2UwMjNlMmJhNDEyNjdmZjU5ZDg1ODczODgwMGY1Zjg1NDgyOTYzNjljM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQwNTNhMWZhZTU3NDExMWEwY2QxZjRmMDZjOTBhY2Y2NjM2MGJiODIxMzVmYmUzZGY1ZmVhNGRlODUxMzA4NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4MzU4YjdkMjZlNzE2Yjc2NjViMjViYjg3MzE5NDUyZjc5MWMxMDBiNWRkMWEwYzZkYTE2MWFhZGZhOWRiOTAifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py#L79-L82",
+          "version": "repo-lines-v1:sha256:87b1745e06222c58366908e15666fa82dbbb7d1a4c1253c956e3728db80c4232:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWRiYzAwMGQ4Y2ZkZjE0NTQ3MTY5MjZhN2E5ZGM4ZmQ1NzIxYjY3MmY4YWUwN2NhZDYwYmI1ZTg4NjE4MjNhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGFiNjU4ZjJhYmJlY2I0YmYwYjAxOTY2OGVhM2IzMWNkN2Q2MzdiOGM3YTlhODliZDJkOTFmZDk2YWY3ZDc1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTlhZTViODNjNjMxZGY2ODc3NDkzMjhhNDQwMzBhMTU5NTAzMzMyOTIzOTU1NzczYjk1MGJjNWZhY2QyOGM2OCJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-16T03:18:30.098Z"
   }
 }

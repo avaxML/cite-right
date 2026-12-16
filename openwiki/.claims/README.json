@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b9886e19b09d44b2cabc3f1f0eac97257eb7d6c54f2361ceb081bf26ab0900b7",
+  "claims": [
+    {
+      "id": "claim_0c7552dbac484dac963495aabc29adde",
+      "statement": "Per AGENTS.md (included by CLAUDE.md), openwiki/ is optional just-in-time context, not required startup reading: agents must not enumerate, preload, or search it at task start; when conditions warrant, use openwiki_search then openwiki_read of complete sections, handle workspace_required by asking which listed workspace to use and retrying with its ID, use openwiki_list_workspaces/openwiki_list_wikis when membership needs discovery, and read openwiki/quickstart.md when retrieval tools are unavailable; source code and tests remain authoritative, and generated pages should be refreshed via the documented maintenance process rather than hand-edited unless explicitly asked.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L4-L14",
+          "version": "repo-lines-v1:sha256:5ef102ecbd5d89ac13550a672aeb9e41521cee3ad544f768fa10b2ea29a1b722:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZmY4MDhlYmQ5YTBhZGYxN2Y3M2IxMzM1ODk4MzZiOTE1Y2FlM2I5ZWM4OTIwMTNhYzI3Mzc0NDlmMzA3MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5YjQ4YzFjOTNhZjYzMmQwZDU0ZjM3NWYzNGJlNjNiZmUwODRkYTIxZGJmOThkODlmMmM1MTc0ZjRmNTY2ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwODlkZjkzZjhiYTU3YTRkZGJmZDhmMDEzOTYyYzM5NzhjZTRkYjY4MTk5YzRkYTY2NjY0OWIwOTk2Y2VkYTkifQ"
+        },
+        {
+          "resource": "repo://CLAUDE.md#L1-L7",
+          "version": "repo-lines-v1:sha256:cd617c809957b5aeb601ce9856109475f6da8ed78835148d17c3097dd4daa848:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWYxODBmOWMxMjY5MDNiY2MzMzFhYTk1NDU2ZTQ5NDQ0YTdkNGQwMTFlOGEyYTgzZjVkYzg3MDIzOTE4MTJkMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDlmNzg3MTQ4OTNhYTc3OTQyY2VhMWM0YTJlMDIzMWRiYjdmYTJhNDFhNzBjODE0NjBhM2M2NzU2MmRhM2FhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e512f3479dc747d9aefe78e0e324a601",
+      "statement": "The public publishable set is the explicit 18-path PUBLIC_PATHS list in scripts/publish_openwiki_to_docs.py (index.md plus 17 pages under getting-started/, concepts/, configuration/, integrations/, advanced/), matching the mkdocs.yml nav; docs/api/ and docs/upgrading/0.5.md are in the nav but absent from PUBLIC_PATHS, so they are docs-only and never published from openwiki/.",
+      "evidence": [
+        {
+          "resource": "repo://mkdocs.yml#L62-L103",
+          "version": "repo-lines-v1:sha256:611ae8d82a2ea43a71ee9b5e4e2abd499d756dd136cadd573b73bdd0c1155ef9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjODliMjVlYzg0OWQ4ZDZlYmJjODI1ZTVlMDNlYzFkZWFlNjY2NDc0MzczYTMyYjViYzU3OTQyYzI0YmIzMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3MjY3ODgxMjhiNTE4NzU0MWQ3MmI4ZDA3ZmVhNDNkNWZlMjVkMjRmYmI4M2JhZmZjN2EzMDE3NjFhNjYwMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4NDRjNjNiMjFkNjMzNTA1YTRjOGYyYmIyY2Q5YmJhZTJmODBkNjhiNTAwNTM3Y2E1OGNjNDJkMWMyYmQ1YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjOTY4YTFlY2EzZmZmNTk1YmRjM2FiYjlmYmQwOTBiNTU3OGI1MGU0NzVjNTYzM2U0M2JhYmU4MTcxZDQzMTcifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L21-L40",
+          "version": "repo-lines-v1:sha256:86550d388ed340335a6ac4ec5cfb1cd1bedddd71f3fd77bd0511bb890ea13536:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxOTQzMTUzNzhmN2I5NzU5OWE1YjM4OTRiYjZlYTc2OWE5Y2Q4OGY1MDc1OGI4Y2JmODNmY2EyODJhYjVhMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwM2RmNWExODM4MDQ3NGRjODllZjE0NGI2NDg2YzJjNTU5MWE4ZTU5NGQ5YmVjNjFlYWNmZTY3NWQ0OWUzMzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4OGIyNzRhNTdjNDAwYjE2OTc5ZDdjMzc3MjEwYjg1ZjFiZjVlMGI3MmY2ODYyYmZjMTBhOGU3MjA0NzEwNmEifQ"
+        },
+        {
+          "resource": "repo://tests/test_publish_openwiki_to_docs.py#L84-L92",
+          "version": "repo-lines-v1:sha256:d06880d82ed26271f62765b12fdae7a902873452a374a1dcfec5323b77494a8e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQ2N2RhNzUwZTIyMzQ2NTIzYmI1OTc5MTg5ZjI3M2EzZjc2ZDU4MTRjMzRhNTdkMTBjNDRkN2FlMjkyODEyNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAwNjFlNTdlOTZjNTM5YjIxOGU3N2U1MDNlM2M2ZDBkYmRiM2M1ZDEyMThmMGUyN2ExNjMxMzRjN2JiZmVmMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RiZjM4Y2Q4OTE5MmM3NDM2YzBiMzBiOTE1MDUyZmJiMDAwMDQxNzM1OWVkM2FlZGNmMGJiZTI0NTViYjk0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba9a74e799b34dd0892ed05a01f45830",
+      "statement": "The publisher iterates only PUBLIC_PATHS and explicitly skips .claims/, testing/, api/, assets/, and stylesheets/ prefixes plus INSTRUCTIONS.md, .last-update.json, and README.md, so everything else under openwiki/ (including quickstart.md and run metadata such as .run.json and .page-manifest.json) is agent-only and never published.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L169-L190",
+          "version": "repo-lines-v1:sha256:f66b9f7b60e03401b3939c6281d2813c081d2f03b2d204eab8482148ac3e460c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JjMTIzZmE4M2UxOTU5NjI3Njc4MzNjMzFlZTM3Mjg1MzY3ZTJkOWJlODVkMTFkNGJkMDg5ZDQ4M2E3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkOWNhNDNkNmUyZTU4NTA1NGVlY2ZlMjc3NDQxMmIxZGZiMzEzYTY4YWRhZWJlYjA2Y2YwYWM2Yjk4YzE1M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyYzlmZjM0ZTgyMDZmMDNlNTRjNjVkZTg2YTUzMmY2MGRhMzhlODBkNzI1YzQzMmM4NzJmZjA5YmU5NzhiZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MjAxOWNhZGEyNTI5ZjExNWE2NGIxYzQ4N2FmZTliODk1ZTBmZWFjNTY5NzcxOTMzY2Q4OTM4MmZhYTI5ZjIifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L42-L62",
+          "version": "repo-lines-v1:sha256:7dfca2a2849920e4b293ef65c378233bd069d3e99cf897b6ce7efebebeb0f66f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MTAxNzNmMTBjNzhjOGE4YjIxMmI1OTJmYWM5YzVlODM3YjkzNzBiMWZiM2M3OTU2MDBiMDMzYTcxMWJjZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNzA2Nzk2MGNkZmFmN2ZkZTVkODg3YzQwZjM5MTAwM2MzZGRiNDgzYmU5N2U2ZmRhOGQzYmI4MGE3NjUwZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMzc2ZjNlNjcxMzNlYmFhYTFiMzA5MmE4ZDk1YWE1ZTdkYmU5MWNmNjYxYWIyNDczMDBiNGVkYjg2NWI1YmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkNmI2M2VmMjU2ZGE3MGY3YzkzMmJkNzI3MmVhMDY3YzFjMjQ5ZjllZDFiZmMzMzI3MDZmOTc3NDg2MTBjMTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2835798ad95e45b8a59136379e4e1d17",
+      "statement": "The OpenWiki Update workflow runs on merge to main (plus daily cron and manual dispatch), rotates free OpenRouter :free models via scripts/openwiki_update.sh using the OPENROUTER_API_KEY secret, checks out full history (fetch-depth: 0) so openwiki code --update can diff against the last documented commit, and then runs python3 scripts/publish_openwiki_to_docs.py; generated changes to openwiki/, docs/, AGENTS.md, and CLAUDE.md land as a pull request on the openwiki/update branch, never pushed straight to main, and on merge the docs workflow builds docs/ with mkdocs build --strict and deploys to GitHub Pages.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/docs.yml#L40-L45",
+          "version": "repo-lines-v1:sha256:4387540b603d1ac6383b7d836a6af9abcc439f4e2ac5b0d3def17fd488c80920:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE2NmQ2MGNlZGI1YjBhZjU0MDlhOGJhYzQzYjk1OTc5MjM4MTNlYjY4NDg2NWJlZmUwYmJjNTZlNTNmMGMxMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZjYzBkNDhkMjliMjg2MmY3NTRlNzMzNWRiNWUyMTZiMWI5YWY5YWJjYTBhMGFiZGFmNDIzY2NhMTExMWY3NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmYyODQ1Y2EzYjJiZWQzZWE4NGQyNGJhZTE0NDIzZTI1NTM2NDEwZWFjNmEzN2UwOWY3NjljMzJmMmRlYTk0ZSJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml#L13-L81",
+          "version": "repo-lines-v1:sha256:cbfb3fcc0be3a3d03b4219e4eb22ef7a2368eaee5a5d4ae806969bd3f1390c15:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZDU5NDU3OTVlOTg2MzQyZGUyNmY5OWYwNzA4YWYzY2EyNGZkY2RmYzUxYjc0NzVkZTZiNzJmYWY5NmFmMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4NjVlZTVhNjMzMjM1YTE1MTJhMmE3NjJhNDZjNzgyNjgxMGY5YzUyNDVmYThjN2JiMjE3NGE3NDdhZTliYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzM2ZmY2I4MjM3M2Q4Y2Q3YTRiNThiZWE4ZTkzOGY4NWI4NzQ0YzFkNTM0NjY5ZDQ1MTQzZTA3MWM3NzhhNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f59f42615163422eb07026cdcee15978",
+      "statement": "scripts/publish_openwiki_to_docs.py copies only PUBLIC_PATHS into docs/, stripping leading OKF/YAML frontmatter, rewriting openwiki/ hrefs to MkDocs-relative paths (markdown links and HTML hrefs, preserving anchors and titles), leaving docs/api/, docs/assets/, and docs/stylesheets/ untouched, skipping OKF # Files/# Directories directory listings so a listing index.md never overwrites the real Home page, logging and skipping missing files, and returning exit code 1 when the openwiki/ or docs/ root does not exist; tests pin this behavior and assert every PUBLIC_PATHS entry appears in the mkdocs.yml nav.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L64-L190",
+          "version": "repo-lines-v1:sha256:8b65795275905d1cd08ae49044e02d32fa8f97e955776133d318adedf465c232:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyZDljYTQzZDZlMmU1ODUwNTRlZWNmZTI3NzQ0MTJiMWRmYjMxM2E2OGFkYWViZWIwNmNmMGFjNmI5OGMxNTNmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyZWRhNDJhY2ZmNGVlZmQ5NmE3ZTA4ZTJlNTIyYTBkZjYwMDcxYmVlZTVhMzAzMDVhZGYyMjU0NTFlYTNlMWY3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxNTIwMTljYWRhMjUyOWYxMTVhNjRiMWM0ODdhZmU5Yjg5NWUwZmVhYzU2OTc3MTkzM2NkODkzODJmYWEyOWYyIn0"
+        },
+        {
+          "resource": "repo://tests/test_publish_openwiki_to_docs.py#L28-L92",
+          "version": "repo-lines-v1:sha256:0747079db46f9015941d1dda6abf22c5cb73359c595731b465a06996b23666cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NDliZDZiNzU3NWYxZjQ2NjBkY2E5MTFlM2U0ODc5ZTIxODJhMzZhN2VjYTc2YTU3NTI5OGE2N2MyODEzNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMDYxZTU3ZTk2YzUzOWIyMThlNzdlNTAzZTNjNmQwZGJkYjNjNWQxMjE4ZjBlMjdhMTYzMTM0YzdiYmZlZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxOWY3MjA5MjNlYTA2NGIyNWNlYzBhMTYyZDZjMGYxY2Q0ZmRhNmIwNzJhYmYwZDJlZTQ5YjgxODNhNWFkNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77f3c84c275d4b51ad287d4ec68f46b1",
+      "statement": "Adding a public page requires adding its path to both the mkdocs.yml nav and PUBLIC_PATHS in the publish script, because publish() iterates only PUBLIC_PATHS — a page absent from PUBLIC_PATHS is never copied to docs/.",
+      "evidence": [
+        {
+          "resource": "repo://mkdocs.yml#L62-L103",
+          "version": "repo-lines-v1:sha256:611ae8d82a2ea43a71ee9b5e4e2abd499d756dd136cadd573b73bdd0c1155ef9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjODliMjVlYzg0OWQ4ZDZlYmJjODI1ZTVlMDNlYzFkZWFlNjY2NDc0MzczYTMyYjViYzU3OTQyYzI0YmIzMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3MjY3ODgxMjhiNTE4NzU0MWQ3MmI4ZDA3ZmVhNDNkNWZlMjVkMjRmYmI4M2JhZmZjN2EzMDE3NjFhNjYwMmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4NDRjNjNiMjFkNjMzNTA1YTRjOGYyYmIyY2Q5YmJhZTJmODBkNjhiNTAwNTM3Y2E1OGNjNDJkMWMyYmQ1YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVjOTY4YTFlY2EzZmZmNTk1YmRjM2FiYjlmYmQwOTBiNTU3OGI1MGU0NzVjNTYzM2U0M2JhYmU4MTcxZDQzMTcifQ"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L169-L190",
+          "version": "repo-lines-v1:sha256:f66b9f7b60e03401b3939c6281d2813c081d2f03b2d204eab8482148ac3e460c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwY2JjMTIzZmE4M2UxOTU5NjI3Njc4MzNjMzFlZTM3Mjg1MzY3ZTJkOWJlODVkMTFkNGJkMDg5ZDQ4M2E3M2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkOWNhNDNkNmUyZTU4NTA1NGVlY2ZlMjc3NDQxMmIxZGZiMzEzYTY4YWRhZWJlYjA2Y2YwYWM2Yjk4YzE1M2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyYzlmZjM0ZTgyMDZmMDNlNTRjNjVkZTg2YTUzMmY2MGRhMzhlODBkNzI1YzQzMmM4NzJmZjA5YmU5NzhiZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MjAxOWNhZGEyNTI5ZjExNWE2NGIxYzQ4N2FmZTliODk1ZTBmZWFjNTY5NzcxOTMzY2Q4OTM4MmZhYTI5ZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_75d34dd73792488faa50684f42b1e14e",
+      "statement": "openwiki/ is the OpenWiki-generated tree coding agents read; its public pages are copied into docs/ for GitHub Pages (site_url https://avaxML.github.io/cite-right/), and openwiki/ itself is never deployed because the docs workflow triggers only on docs/**, mkdocs.yml, and the workflow file.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/docs.yml#L19-L24",
+          "version": "repo-lines-v1:sha256:eb68c68a81c60b85dacd5e3ea55b902a05e5db8248f5551e527349fa72d48a18:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzEzNzQ1N2Q1ZWQ1NzMwYzdhN2Q1NDE4OTcxNTExOWFlNjFkYTM1YzdmMjI0MzZiOTdiOGMzNWJlMTg2MWQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzMzNzMzNGFlYzBkY2IyNGU0MGUzYzIwZGMwOWQ1OWFmNjc0M2QwMjdkYmZmNTBjMWFjYTA4OTc0NzExNzY3MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDMyMmU3NzY0MDc2NmViN2RhODk0OTViMTc2MjZjNjlmNGRhZGE4MWI1YjU1ZmZmMjVkZWU2ZjRjNmFlM2ZlNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTllNWU5Njg1MzBiYzgxYThmYTIxYzA4M2JkZWQ4M2Q2ZDk0OWFkZmQ3ZGRiYzlhMGNiZjA4MTA0ZTJmYWEzNyJ9"
+        },
+        {
+          "resource": "repo://mkdocs.yml#L5-L9",
+          "version": "repo-lines-v1:sha256:01b537e32357d3e10fd44831e5e1d1f3be1312117380e70a3b5794a36afa6e8f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRjZDhmOWNjYzM2NTIyNzBmZjRkNDc4OTMzMWI4NzJjNDRkNmFkMTQ3ZGU4ZjAxMTBmZDJjN2RkMTczMzE1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzg0ZjAwZjJjOTdmZTU5NTA5ODhmMzAwYmE2MDk3ZjA0ZDIxZDhmNGZjMTEzNDMyMmZjN2I1NTliMjg2NDMzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjllNzMyN2QzNDZiN2RhNDM2NWJmMDEzZTE4NGYzYWZmOTEyZjgyODlhZjZlMDIwMTRlMjUwZTBlODdiZjM5MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWFiYTRjMTgzOWIwNTNlYzgzMWIzNzgyYmU5YjViNjNmNTYyM2FiOGRlOTk3Mzg3Y2NjYmRmMmRhNTFiYWViNyJ9"
+        },
+        {
+          "resource": "repo://scripts/publish_openwiki_to_docs.py#L1-L8",
+          "version": "repo-lines-v1:sha256:ab158b5ea18bb8af56336ba17fed5c3c3f69dc0fd238e11b02915d0daa8f809e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY4MmNiZGI0YzhiMDc1MThiZjQ4NmM1ODk5MGZjMzkxNzgzYWEyMGE5MTZiZmIyN2FkMjExZWIxZDVjMzY0MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBkNmM1MDgwNzRiOGQyMmI2NDk5ZDEzMGUzMGYxY2FhZDQ1M2I2ZjI0MGU3NjNmMjAzMDkyZTVmZjZlMTFhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Y1ZTIzN2Y3OTk1MWU5OTJhZTY1OGE5NDY4ZWUwOTQ4ZTY0OWVkMTE3NjlhNjBiMGYzNjhkYzNhNjEyZDk0OSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-16T03:18:30.098Z"
+  }
+}

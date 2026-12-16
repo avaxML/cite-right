@@ -1,22 +1,30 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3b8c5ec1dd3b6957d9dc27d2b220d46ea780b728bd5e8e7a02b036529a01a3c4",
+  "pageVersion": "sha256:a7d042de2d8ebf8bd5f9df0ebb5a285191b120367bf2f4d21a10606650bee71b",
   "claims": [
     {
       "id": "claim_bdd136ee0dd1493c809f4a4342180383",
-      "statement": "Cite-Right 0.4.0 ships an optional native extension at cite_right._core that reimplements prepare, the inverted index, and Smith-Waterman alignment in Rust, published as abi3 wheels (abi3-py311) including linux/aarch64 plus an sdist.",
+      "statement": "Cite-Right 0.5.0 ships an optional private native extension at cite_right._core that reimplements prepare, the inverted index, and Smith-Waterman alignment in Rust, published as abi3 wheels (abi3-py311, one per platform for Python 3.11+) including linux/aarch64 plus an sdist; the public align_citations / PreparedCitationCorpus APIs are unchanged by the 0.5.0 internal binding changes.",
       "evidence": [
         {
+          "resource": "repo://.github/workflows/wheels.yml",
+          "version": "repo-file-v1:sha256:20995975ead46eb464053dcd709c3cff4b8713bcb26faff2137bc14899dfeb69"
+        },
+        {
+          "resource": "repo://docs/upgrading/0.5.md",
+          "version": "repo-file-v1:sha256:91c30fa67f2fecae2a22e8a8efeb33e742ac5940f8a2bb14e6c41551959a6a7f"
+        },
+        {
           "resource": "repo://rust_core/Cargo.toml",
-          "version": "repo-file-v1:sha256:7624cfdebb94a5757a882917d8295c13b17233d19627f9590ee0af377c6d9bad"
+          "version": "repo-file-v1:sha256:14e7a563d53de5901bf8bfdcaed0d139ac5f5bc95be151d3ecc75cbc73f9cecf"
         },
         {
           "resource": "repo://rust_core/src/lib.rs",
-          "version": "repo-file-v1:sha256:007205c3e5595e8f4fb446db55b9bd5b0f356a7459bfa3ce164578c34f960d85"
+          "version": "repo-file-v1:sha256:2adba63ffdf3abc932a6f6fa426fe85a4a228643bed18598014fd908660f226d"
         },
         {
           "resource": "repo://src/cite_right/_core.pyi",
-          "version": "repo-file-v1:sha256:4f437437e50ab896ab92fc0684268316d2c381116780197fab33872e576389c5"
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
         }
       ]
     },
@@ -30,7 +38,7 @@
         },
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         }
       ]
     },
@@ -40,7 +48,7 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/core/prepared_corpus.py",
-          "version": "repo-file-v1:sha256:ed1affccdd3e7e2367f6807e8e33608aaa762b17ee7e460a9266430d0463dfee"
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
         }
       ]
     },
@@ -50,7 +58,7 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/core/prepared_corpus.py",
-          "version": "repo-file-v1:sha256:ed1affccdd3e7e2367f6807e8e33608aaa762b17ee7e460a9266430d0463dfee"
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
         }
       ]
     },
@@ -60,11 +68,11 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         },
         {
           "resource": "repo://src/cite_right/core/prepared_corpus.py",
-          "version": "repo-file-v1:sha256:ed1affccdd3e7e2367f6807e8e33608aaa762b17ee7e460a9266430d0463dfee"
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
         }
       ]
     },
@@ -74,7 +82,7 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         }
       ]
     },
@@ -84,11 +92,11 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         },
         {
           "resource": "repo://src/cite_right/core/prepared_corpus.py",
-          "version": "repo-file-v1:sha256:ed1affccdd3e7e2367f6807e8e33608aaa762b17ee7e460a9266430d0463dfee"
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
         }
       ]
     },
@@ -98,43 +106,43 @@
       "evidence": [
         {
           "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
         }
       ]
     },
     {
       "id": "claim_cb8b6c2b8515447fb463372691d7c304",
-      "statement": "The Rust inverted index uses conjunctive rare-token intersect: query tokens are sorted by posting count, the intersection of the rarest tokens is taken first, and the result is capped at max_candidates, implemented by both InvertedIndex.query and PreparedCorpus.query_index.",
+      "statement": "The Rust inverted index query (InvertedIndex.query, delegated to by PreparedCorpus.query_index) sorts query tokens by posting count, drops tokens absent from the index, starts from the rarest token's candidates and intersects with the second-rarest (accepting the intersection when it holds at least 3 candidates or only 2 tokens exist, otherwise keeping the rarest set), OR-expands up to 5 more rare tokens when fewer than 32 candidates remain, then sorts by score descending and candidate index ascending and caps at max_candidates.",
       "evidence": [
         {
           "resource": "repo://rust_core/src/inverted_index.rs",
           "version": "repo-file-v1:sha256:2f838775b4ad0ff79fc7759c1426fcd395a8ccbafd992dbcbd596c6505637747"
         },
         {
-          "resource": "repo://src/cite_right/citations.py",
-          "version": "repo-file-v1:sha256:8267869be9c1dd05cc8ca65c96add4ca1ae2188c5c69db5a071c1afc351f21cf"
+          "resource": "repo://rust_core/src/prepared_corpus.rs#L158-L166",
+          "version": "repo-lines-v1:sha256:ea71d2ae8ce8e1f1cbc7fe5b577490fd77bce49a0a33a20926f55e12e0df14c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODI1NmJhZTU4YzdjMzJlNTBkZjk4ZDM1N2Q2YjQ4NGNlYzQ1N2JhZjRlYTUzMTI5ZDJiMjAzZDI3MDU1N2QyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdhNDMzNDE1MjQ4YzY0M2FjZGFhNmYwOWEzMTk1ZDMyMTIwMTcwY2I5MGNlOGU2YTZhY2JiM2EzNzJjMDc2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGRhZWM3MGVkODNkNzFkMzFjMWE0OTNkMjU2YmVhNWMzYWQ1ZTM1YjkwNDE0YzcyMTlhOWNkN2RlYTIxYzU5NSJ9"
         }
       ]
     },
     {
       "id": "claim_3aa60a7fddb64668b149bcae5427324d",
-      "statement": "Rust entry points release the Python GIL via py.detach(...) during alignment, query, and citation building, and use rayon to parallelize across candidate windows and across candidates respectively, so a Python ThreadPoolExecutor can use multiple cores on the alignment hot path.",
+      "statement": "Rust entry points release the GIL via py.detach during alignment, index query, both citation builders, prepare, and token/metadata fetch; rayon parallelizes batch alignment across candidate windows, citation building across candidates, and prepare segmentation across sources, so a ThreadPoolExecutor can use multiple cores (with oversubscription risk if both are combined).",
       "evidence": [
         {
-          "resource": "repo://rust_core/src/inverted_index.rs",
-          "version": "repo-file-v1:sha256:2f838775b4ad0ff79fc7759c1426fcd395a8ccbafd992dbcbd596c6505637747"
+          "resource": "repo://rust_core/src/inverted_index.rs#L34-L41",
+          "version": "repo-lines-v1:sha256:3fd67d8691504645f4f5905d8190a7c7531da2f0364eb0fee1a0dc55bde3e729:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmMzBiYzhhZTZiYzVkZDdiOTExNGMyMDBlMWEyNDVlNzBhNWI4NmQ2MzA3MDFjODBmNDAzNWNkNDQ3ZDI1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU1M2Q3ZDExMjM0OTYzNzg5YWY5NTFjMzkyMTU2ZWMxZDhlYmFiZDMzMzUwMTFhYzkxYTY2ZmQzYjJhZWYxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWEyMTdjOWRjZmEwMTQ5MDQwOTE4ZDAxZGFlYTE5YWM2ZWMwZTcyNWFlMTlmYjA4MjkzZDJiYzk4NDI1MTE3MSJ9"
         },
         {
           "resource": "repo://rust_core/src/lib.rs",
-          "version": "repo-file-v1:sha256:007205c3e5595e8f4fb446db55b9bd5b0f356a7459bfa3ce164578c34f960d85"
+          "version": "repo-file-v1:sha256:2adba63ffdf3abc932a6f6fa426fe85a4a228643bed18598014fd908660f226d"
         },
         {
-          "resource": "repo://rust_core/src/prepared_corpus.rs",
-          "version": "repo-file-v1:sha256:3f781f66dcada1e2b69e592dc252fca60569e7888679c6341666356efe4382d1"
+          "resource": "repo://rust_core/src/prepared_corpus.rs#L266-L330",
+          "version": "repo-lines-v1:sha256:86f2444ef9cbefa32e4194b8aded417dc752b8335d3587e291b7f392fb7acdb9:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMzkyYzFiODA2ZTNiMTNmOTczNzlmMGFhZjc3ZDRmMTM2MDZhZTU4NmYwM2Y4YWViN2UwYTJkN2ZmMzliY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMWQzYzljNzEyNDZmM2YzNTJkNzZmYzk2MDA1OTVkNTQ3ZWY4YjFhOGIwYTI2MzU4MGRhYTEwNWFlMTJmMDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmZTFhNjlhMGUzMjgzMDFhNzczN2Y4YmVhMzY1OThmMmQ0NzlkNGE5NmQ0MTc5MGE0ZTM1NTEyNTJhZjg5M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlODQwNGE0MWQ5MmQwMDhmMjBiNmFmMDkxNzA5MzU2NjZjMGM0ZTk3ZDlhOTRhYjllYTQzMjk1M2NhN2E4ODgifQ"
         },
         {
-          "resource": "repo://rust_core/src/smith_waterman.rs",
-          "version": "repo-file-v1:sha256:8262734201dfec43c6b2c4333cf542432d433300b240f31b2aacc585c370a5e1"
+          "resource": "repo://rust_core/src/smith_waterman.rs#L130-L160",
+          "version": "repo-lines-v1:sha256:9cb45ff61b38b2e4184cf917282c3d725f48d7a9f2232728cf2c9e2039d222ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYmZjZmU1ZjViZDRhMTljMWU1YzkwNmJkOTJmYTlmMjQzMmFkMTc3YjVjNDEwNDZhOWNjMTRjOTM5ZTVlZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NzI2YjA0Y2ZlYTk3MGZkOTA0NzU4NjlhM2ZmNDExYWEwZWI2YWJjOGY0MzgzMDAyYTE1YzJkMjczMjljMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljYzg0NDUzODViY2RkMGQzMGU0OTc1ZDFjNjFlYTA5NjA2ZDU3ZDIwMTQwN2Q4NWZmNjAwZmI5OWMxZTg2MTAifQ"
         }
       ]
     },
@@ -161,10 +169,136 @@
           "version": "repo-file-v1:sha256:2dd58bb3adeccf04d2f9ec4e7a5e247ade4043ab8b0f405cbefaf279ca0fc001"
         }
       ]
+    },
+    {
+      "id": "claim_29fcf994eeab4b6e9653382e35f35644",
+      "statement": "In 0.5.0, rust_tokenize_and_prepare requires keyword-only normalize_numbers, normalize_percent, and normalize_currency booleans; PreparedCitationCorpus._from_sources_rust passes them from the Python SimpleTokenizer's TokenizerConfig (whose defaults stay True), and the Rust tokenizer mirrors Python's NFKC/casefold/punctuation folding with the flag-gated comma-strip (only for digit-first number tokens), percent-to-word, and currency-to-word maps applied in that order.",
+      "evidence": [
+        {
+          "resource": "repo://docs/upgrading/0.5.md#L44-L51",
+          "version": "repo-lines-v1:sha256:7a282e82ec89b31efac030f9c62df1e279124d058b5c1226a46fe51fec7ab90b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZjMTkxMzBkZWQ4MjljMzBhZDk2ZTU0YTQ5M2M4N2Q4MzAzZjQ4MDI1MzQ3MTQwZWZhMDJhZmY1NmUxYzc4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzIwMDVmMmVlYzIyODEzNmYzNDI5NzU2ZWNkYWNjODdjMWU1ZjY3MzEzMGQ0MzNkZTU5Njk1N2FjZDBiYzU5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://rust_core/src/lib.rs#L240-L262",
+          "version": "repo-lines-v1:sha256:397ae935a1233c7e689e8db00dd5c5ee291d3ef1dae3e8cb7bc9f8bae5ac3ff9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZGZmYWI3NGIzMmQwOTE4MGMzMGQ0Y2FlOThhZjNkNmM0YjQxNzAxYTg5ZmQwMzU4YTZiMGRkOTRiYmZkOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzYzE5MmU4ZjMzYzVhNjFiZjE0N2EwYzFkY2UyNjg4NGMwNjMwNzIwMmUzY2Q2MGFkNGM4ZmViNWYyNTM5MTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYThmNjkzODRhODQyZGQ4ODg5Njc4ZDM1YmRkMTMwNDcwZmMxMmEzMDVjNjdlODBmNGJiMzkzMTYwZWI1NjQifQ"
+        },
+        {
+          "resource": "repo://rust_core/src/prepare.rs#L180-L210",
+          "version": "repo-lines-v1:sha256:826f0b1d9b8ee7d264b023e7b65460fb19255662e9bfdd54bda2b1498463d8dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3ODExNTQwZDQ1MDdiYTYwNzY1MThmY2ExMTUyN2JlNzc0MzAzNDgyNzgwN2RhNmJlMzAyYWVkZDRmY2VhMTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjZThkMTM3ZmE0NGFjNjY0OGIzYTRhNmY1NmY1MGJhYmE2NzczNDE0NWQwNDc0YTRlNTU1Njk3ZmQyNmJlYzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmNGFjZWE3YTEzMzg4M2M1Mzk4NmRmODhiNWU5ZjhkM2VlYmFlNDNmNmE1MjVlNTk3MmJlZGExZTIwZmYyMDgifQ"
+        },
+        {
+          "resource": "repo://rust_core/src/prepare.rs#L48-L60",
+          "version": "repo-lines-v1:sha256:17eccf9f8b4f9d1f356ee26091583cc3d691cc5c2c2756abe0f971ea8ac46adc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NTc4ZTg1ODM0YzRiOTcxZTk5MmY3NjllZjQ1ZmI0ZjAxZDNiYWNmMDhiZjM0YWExOWFlOTM4OTYxMTZlZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZjA0ZGIzNmY2ZmM5MTAyMTlkZDMyMTM0MWFiMmE4OWUxZDY5NGZiYTQwYzE1NjY3NTI4ZGU3ZWJkNTM5MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzY2E5YjE1Yzg0MWUyNTY5MDg1YTMyZWRjYTZjNmE1ZGZiZTM1ODBlN2I2ZTRlYTkwYjc5MzI5MDY3Nzk0YjUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L213-L221",
+          "version": "repo-lines-v1:sha256:540a730c3d7cdbc94722e1dc9f76028d32cbbbe45f557460bbc8c402b065c329:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJiYzc4NjdiNWQyMmY0NmJjNTU4NTQ2NjNiZmJhMjMxZTI2NzExNzUzMzJkZDM4OGM2NTQzMWQ0ZTc3YjNlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTY1MmYwYTE5NjE0N2RkZjU2MjViZmZmMTY4ZDRjZmI3ZGFiNzhmZDA3OTQ3OTJiYzk5MDkyYjM4MDUxMzhmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGRkZmQ2ZDY1ZTdhYTZjNTAwMTZjNjBlYTQzODU5ZWQ2OWJiZjJjZGJlNDIzYTNhMjllMjgyM2Q3ZmE5YTI1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTEyMmZmN2I0NTAwMTAxMmIwNzY0MDhlNTJmOWI3MTk0NDFkZjRlOTFkNWEwNjBjYmI4YmQwODNkNGE4ODVkOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6620d3fa416e46ce9a112389f002e0a9",
+      "statement": "After Rust prepare, the Python SimpleTokenizer vocabulary is synchronized from the Rust corpus (vocab replaced, _next_id set to max ID + 1 or 1 if empty); Python Candidate objects are placeholders with empty token lists and token_ids/token_spans are fetched on demand from the Rust PreparedCorpus, which retains candidates, IDF, the inverted index, and source texts while the corpus is alive.",
+      "evidence": [
+        {
+          "resource": "repo://rust_core/src/prepared_corpus.rs#L95-L110",
+          "version": "repo-lines-v1:sha256:e091d8e2a19984c7d2ed5229c2e1414c6a051a66eb24c54b01d396526c3b13cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MjZjODAxNDUxNGM0MTZjYjg5NWRhZDczYzkwY2U1MTg2ZWNmODEzNTU2YjliNmMxN2Q2MjY4ZTJhNzZmMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2ZjA2ZDE0OTllMzY4NTkxOGZjYjRkMDY3MWY4OGU1ZmY0MmE0NzQ3MDg2M2QyN2YyN2I5ZDVkMTlkNjk0ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MDMzOGIwYTJhNmMxMjAzZWY0Mjc0M2NiNjRkMjY4ZGViODcyYTQ2MDM5ZjA3MTU5ZjU0MGY1ZTM3Zjc0ZmEifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L222-L274",
+          "version": "repo-lines-v1:sha256:d021eb5420ee6ecd44a4575017bc546f35e37c03578cf2194b26ccabf9125974:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2OTg5ZGNiZTZlODQ0NDlhMGRlZWNhZDFkY2FmNmQwNzllMTk3OGE0Y2JhYmRhMGQzNzZhNmI4NTM0NGEyMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5NzMwN2RhODViOGMyMzU0ZDQyYzEzZmU1YTg4ODY3MjdkOTdiZmUwMTU4NWZhNzFhZmQ2YjFiMzllYmMzZjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzZTI1YjBiNzQyZDg3YTE2MWFkYWIxMjJjZTM4NDBlNzljZjc0ZDVmYjI5MmU1MThmMTMxNDYzMDY1ZGE3NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1MDkyYjBhMDQyZmQ0MDQwMWNiNTZiZDJjZjVmZDUwZDQ0NjA2NTdlM2JjNmI1NTc3Y2FjNjE1MzQ0MzE3ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_be130e8647e54a0d8ab592cdedfa74ed",
+      "statement": "Both Rust citation builders (PreparedCorpus.build_citations and the legacy JSON rust_build_citations_fast) require query_stopword_ids (query token IDs excluded from content coverage) and accept an optional alias_remap; in rust_build_citations_fast both are keyword-only and query_stopword_ids is newly required in 0.5.0.",
+      "evidence": [
+        {
+          "resource": "repo://docs/upgrading/0.5.md#L44-L51",
+          "version": "repo-lines-v1:sha256:7a282e82ec89b31efac030f9c62df1e279124d058b5c1226a46fe51fec7ab90b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzZjMTkxMzBkZWQ4MjljMzBhZDk2ZTU0YTQ5M2M4N2Q4MzAzZjQ4MDI1MzQ3MTQwZWZhMDJhZmY1NmUxYzc4NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzIwMDVmMmVlYzIyODEzNmYzNDI5NzU2ZWNkYWNjODdjMWU1ZjY3MzEzMGQ0MzNkZTU5Njk1N2FjZDBiYzU5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://rust_core/src/lib.rs#L325-L385",
+          "version": "repo-lines-v1:sha256:a6c10a8f1b29cca7012e9c0cbdedc8d938fe15bf22dd49ac88d9c7a8ed17e759:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MmNmMDdlOTVjYThmNmQzNDgyNTFkYmUzODY4MzMwOTEyNjFiMjdhYWZkZDdkZDg4Y2Q4ZmZkOWExNTUwMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk4M2UyMmJiZDU1M2U4OGNhY2JkNzIyODg5MGM1ODk2YzQ3ZTYxYjY0MjI0ZjA3MWZlODlkMDIyYWM0YzE4NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YWQ0ZDlmNjQzOTJjZWY0MzM4NmU3M2YwYWU1ZWQzM2RhZjk0NTMxZDg4ZTEwZGE5ZmMyODFiM2M3NTVjOTIifQ"
+        },
+        {
+          "resource": "repo://rust_core/src/prepared_corpus.rs#L228-L270",
+          "version": "repo-lines-v1:sha256:e0e4a55bbcce0183d19c25102054756b96176436e36e1055f6745e6cafd4ecbb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4ODk5NWM2Y2QwYzdlOTg2MjM5NWYxNzIxMjUwZTc0NzNlYTc1MDIyYmEzYzUwZGQ1ZjgwN2NiZTQyM2JmN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2N2QyMWYyY2YzY2JhZDZjMzMwOTQyYjY5NTRlMDBmYWM5MmNlNzNkYWNmN2QwMjA4ZTk1MTczNmY2ZmU2MjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE5MjQ5YzFlNGNhN2ViNTYwOTMyNWU1ZWFhMTNmYTUxN2VjM2UwODgxMmNhNWFiZTM4NzFkYjMxZDQwNDlmM2IifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/_core.pyi#L155-L220",
+          "version": "repo-lines-v1:sha256:da0fc844bc8d3db204eaaf126132c704684f049b5ec43742a81faf792b74a23a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjM2JkMTQwZjIyODhjYzk1NjhiZGE5YzRhMTAyZGY3MzhlZTRmODNhMmNjODZkYzQ3MjE0MWIwYzg5ZjQxMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMzIxZWYyNjY1M2MwMzY1ZDQyM2E3Yjk4NDg1MGUwZjY3NWJmNzA2MzY1YTVlZGNjNTY0OTUzNWY5NWQ1NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNTM4MmNjOTUyYWI5MjBhOWE0MmY3OTBhM2Q0NzczMTY0NjJjYzc0N2RhNTY5YThhYTBkOTZkYWM5NWVjZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzYjUyMmMzYjhhYmIyNmVjZmUzZWQ0ODNhYzY3YThlYjFhMjQ0ZjU1ODhiMGNjYmZlYWI1YzczMTJlNzNkOTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a44149d7f2334868b297f8c58513f620",
+      "statement": "All three citation paths (both Rust builders and the Python builder) gate citation admission on 0.5.0 content coverage: Citation.components['content_coverage'] is the fraction of non-stopword answer tokens found in the full candidate passage counting repeated occurrences, and a candidate is admitted only when content_coverage > 0 and sequential answer coverage or content coverage meets min_answer_coverage; Smith-Waterman still localizes the evidence spans.",
+      "evidence": [
+        {
+          "resource": "repo://rust_core/src/citation_fast.rs#L218-L250",
+          "version": "repo-lines-v1:sha256:025e52eaf50a783469dddc759a47de36c628f2cb4d1c7123d349d24086532f24:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NTJlMGRiNjA5MDY4MzQ3NjRjNWRjNTQyYjY3MDc1ZGNiNWYxNzM4MTY5MWQyMWY1N2U5YjViYmNlNzNmMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0YjYwYmJhNTViMWU2ZWFjYWQ5NGI3MjZmY2I4ZjhmZmE4OWU0YmMzMjAyYzU3YjBkNzI5NmQ2Y2JlODc3NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjZjA2ZDYwOGE4MDNiMzRlZDQ4MzhhODBhYTE4ZjBkOWE5ZDU4NGYwMmVkNDQ5Y2M2YTA5ZjUyMTJhYmM3MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYzdhZDEwNTEwMGNmNTdkNWRiZTI3YmZmMjc2MmI2MWUxMDU0MDdkMzUzZmExZWI2MWYyN2QwYzBjZThmNzIifQ"
+        },
+        {
+          "resource": "repo://rust_core/src/content_coverage.rs",
+          "version": "repo-file-v1:sha256:f641890efd96235ebe50c311dbce9cba103ec29ca246363f74f96884502c5c63"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L790-L830",
+          "version": "repo-lines-v1:sha256:6ad81924d3b5ad00b209710723ddd87cebdedc4d746d2f63a290fbac3a13019c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3MWM1NGQ1ZDhmOGIwODU3NzNhYTdjMDRiOTZmZjUzY2ViNzQyY2I3MzA2YjcyMTg2MjIzMTQ3Y2FjNTY3MjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4OTZkNGFlNTg4MGFhODg4NDFhYjA2ZTQxNDZjNDdkNjg0NjRmNzBjNmJmNTFkYWM4YjU0OTU1OTcyMmYwOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFlNTFjOGE2MDVjZWE4YjJkOGViNDk3MWVmMGQ0MTdhZmI0NWMxOTZiYzE2MWQ4YTQxODEyMDJiZGE4NjBhMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxMjYzZjIwZGQ3MGEwNGQ4MDkzMjNiYTBjMTk3OTAxYjdiYTRjZGI2NjI5NmY3M2JmOGE1Njc1ZjI0ZTY3OTkifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/text/content_coverage.py#L120-L150",
+          "version": "repo-lines-v1:sha256:e5c1f10b43ec84c9161d55cf8220c6db5a853615e3872b9d9ec8b9bd5f6a201a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxZjQ0MWJjZWZkMTRiNGNjNTRjYTU5NjI0NmRlNDIyODIyZTdlZjM2ZTRkMjg5ZmU3YjFhZTlmOTZjMDFjMjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxMDQyNGJkZTNhZDkxZmY4ZGFlYTgxYTRhYTUwNGIyZmU5ZDM3OTIzZjU5Mzc5MTUyZDU0M2Q3YjRkZWFmNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE1NTVkZGZiMTE4ZjU1MDdiODEyMjZiZjZiMDQwNjVhZjc1MDk0NWFlMjBmNjMzNzhiMzYxZTA4NmYzMDk4MmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YmNlYzllOTUzNjhlMjI1NzE1OTU0NTZiOWMyZjU1MGEzOTM1MzVjNzAxYjRmZGY5NWU0OGQ4NTlmM2Q2MjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77f6a82de80742908a379cfd35daba40",
+      "statement": "When CitationConfig.term_aliases is configured and the resolved aligner is a Rust aligner, PreparedCitationCorpus.align passes an AliasRemap wrapping the compiled token-ID equivalence map to the Rust builders as native_alias_remap; the builders remap answer and candidate token IDs before alignment and canonicalize IDs for content coverage, while evidence text and offsets still refer to original source tokens; with the Python aligner or no aliases, no native remap is passed.",
+      "evidence": [
+        {
+          "resource": "repo://rust_core/src/lib.rs#L385-L430",
+          "version": "repo-lines-v1:sha256:40697c41854a98d3d47eedc6ac8b2335971f49359743afc4889ebd8d53ee7c10:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4MmNmMDdlOTVjYThmNmQzNDgyNTFkYmUzODY4MzMwOTEyNjFiMjdhYWZkZDdkZDg4Y2Q4ZmZkOWExNTUwMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYjI1ZDU0MzYzZmViNDQzOWRlZjU1MDNmMzgyNmYwZjc3ZDE0NDgzMTQ0YzgyMDZlYmZiMWM1ZDBhNWU2NmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1YWZjMzJkOWYzZTY1ZjQ2YTlkNDE4NjUxOTRkYmIzZWRlMjkxNWIxZDcyNGY2MjVkMTVjZTk3OWJkMmYwZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5MzUxNDVmY2RkNmI3YWE4YTdiM2NmZGVlZGVhODAzYjM3NTFjNTU3MjgzZDQ5MWFkYTA1ODlhZTQ1Zjc3ZmEifQ"
+        },
+        {
+          "resource": "repo://rust_core/src/term_aliases.rs",
+          "version": "repo-file-v1:sha256:8934785fedb900fca47feee19011bca925914fe41a633c72187d0aca8c2d3a07"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L300-L320",
+          "version": "repo-lines-v1:sha256:514bae1b460aa2d430a6a5db7717b936629e762584a1b45517dc0c7ee07f8037:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiYmRiMTdjODI5NGMxMDRhZjEwMzc5MmEyN2M1ZjUwN2ZhOWZjMzBiMGY4ZTc4MzQ2YzlkYWZlOTQ2Y2I0OTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZjY2M2M1MDRkYmE3OTAwY2U4YmY1ZjM5MzA3NDczZTdiYjQ2NWVlNWYwM2ZjODRiMjI1MDljYThiMzFmYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwZWNiMGViMWJiYzhlOGU3NjhhOWUyOTk4OTJmMDhhYTY1NDhlNDExMzNlMGM2MWZhNDlhNTIxMTUzZjRjNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MjFhMmE5ODEyYjNjZGY1NzZlZGE2M2YzOGZmZjgyODExNjQwOTVjMmNmYTUwNGUwY2MzYjA0Y2ZiMzAwMmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57774126c3eb47b2a8a0e25b9d00abc2",
+      "statement": "Per-span citation building dispatches independently of the backend argument: with a Rust aligner it tries PreparedCorpus.build_citations first when a rust_corpus with that method is present, then the legacy rust_build_citations_fast when available, then the Python builder, with each Rust attempt falling through to the next on exception; the Python builder also handles Rust-prepared corpora whenever the aligner is not a RustSmithWatermanAligner, fetching token data on demand.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L320-L650",
+          "version": "repo-lines-v1:sha256:e65888382629d1331244f8e309f2c277d964782762011e1a6d724c70c9c417f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIzYWQ2NDI5ZTVkZWIzMzYyYzk5MDQ0MzQwZGZiYjQ5MDEzYzZjZWY5MzkxNTI2MDI1ZWUzMzk3MTM2MTQxNjYxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5MTY5NmY4ZjBmMTMxZWEzNGY1YTRhMmM2YTY4ZWVlYjFlYjVlMTRmNDEyMjlhMGQxZWI3NTExOTY5NWY0NzJlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhY2E4N2IyM2U2MGUyODQwYTcyYTk3NzYxOTgwMzI1NzBhMDJkZjk2ODJkMmJmZGExZmEyNjExYjlmNTk5ZDYwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzMjJmNDMzMThlZTc5YzIzYTFlYjlhNzAyMDdjYzA5Y2IzMzBhMjE2N2E3ZWYyMmY1N2UxYzE0OTY3Nzc1NTg1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_b283c0130f7b44d8b34ceb0637713ab0",
+      "statement": "Rust/Python parity is enforced by tests: tests/test_alignment_rust_parity.py compares Rust alignment entry points (including match blocks and batch order, gated on required symbols) against SmithWatermanAligner, and tests/test_tokenizer_rust_parity.py checks Rust prepare vocabularies and token IDs match SimpleTokenizer for all eight combinations of the three normalization flags.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_alignment_rust_parity.py",
+          "version": "repo-file-v1:sha256:4addd71f0e42faa3ba3b577c227e1cabe713c5810a7af762a9158aac7b6dff7e"
+        },
+        {
+          "resource": "repo://tests/test_tokenizer_rust_parity.py",
+          "version": "repo-file-v1:sha256:94f524fe50584d7b4e4eb486ee9d0bac21aa3e4b77f1d9c0a1a321c087cb8b77"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-16T03:18:30.098Z"
   }
 }

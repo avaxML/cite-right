@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ce085b9d419a6c0f6f7899f1b44b850fd3abd14e6cccefe90185941d7e827af7",
+  "pageVersion": "sha256:a35961acfbb192a1142d263ab9233b76e877ac53c92116b5553accb3921cc08c",
   "claims": [
     {
       "id": "claim_dd8f2b581f514a6e88a3cae7b3253d85",
       "statement": "The LlamaIndex integration lives in src/cite_right/integrations.py and exposes two adapter functions: from_llamaindex_nodes (TextNode / NodeWithScore → SourceDocument) and from_llamaindex_chunks (TextNode / NodeWithScore with offset metadata → SourceChunk). Both are re-exported from the top-level cite_right package.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/__init__.py#L44-L60",
+          "resource": "repo://src/cite_right/__init__.py#L45-L61",
           "version": "repo-lines-v1:sha256:3b9af0f99132e1bddbd2da59235deeb0de3d8ba3f340bf31b3f48b94dea4cdc3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2Y2VlMWY2YmJhYmE5ODAwOWRjNDBjMTEwZTAwYTgxM2FmOGYxZDEzOGE2ZWEzMDJjMmRmODZlMTgxYmQ3NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZjOGMyYjIyMGVlZWU2Njc0MDcwODUzZWY1MmZhZDM1NTBkYjNiYTgzZjEyMjc2NzMzMGU2NjAwMmY5MTc4ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxY2U2NmYxNGIzZjg3MzAzZjY0MGU3YjA2MTQ5YWE2NTNmMTJlNWY2MjMzMmM2MDVhOGZhMTg3NGViOWIyOTUifQ"
         },
         {
@@ -60,11 +60,15 @@
     },
     {
       "id": "claim_31ad7a2087744672b9ae3bff5a80b352",
-      "statement": "from_llamaindex_chunks(nodes, *, id_key=\"file_name\", start_key=\"start_char_idx\", end_key=\"end_char_idx\") accepts a sequence of LlamaIndex nodes with offset metadata, unwraps NodeWithScore, reads start and end offsets from metadata[start_key] / metadata[end_key] (falling back to 0 and start + len(content) when missing), and produces SourceChunk objects whose doc_char_start and doc_char_end point at the parent document so citation offsets rebase onto the original. The adapter does not set document_text because LlamaIndex nodes do not always carry the full parent text.",
+      "statement": "from_llamaindex_chunks(nodes, *, id_key=\"file_name\", start_key=\"start_char_idx\", end_key=\"end_char_idx\") accepts a sequence of LlamaIndex nodes with offset metadata, unwraps NodeWithScore via getattr(node, \"node\", node), reads start/end offsets from metadata[start_key]/metadata[end_key] (falling back to 0 and start + len(content) when the keys are missing, and coercing present-but-None values to 0 / len(content)), sets source_index to the node's position in the input, and produces SourceChunk objects whose doc_char_start/doc_char_end point at the parent document so citation offsets rebase onto the original. The adapter never sets document_text because LlamaIndex nodes do not carry the full parent text.",
       "evidence": [
         {
           "resource": "repo://src/cite_right/integrations.py#L287-L342",
           "version": "repo-lines-v1:sha256:54cafe5a5dc29816c9f9c564f5ee266e605d8e5aa61f8cf0de44319934bf98da:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZDNjZTlmZTM0Y2YzMzk3ODdjYTdiNWMyNjFmMmFiZTJlZWNjNTI0OTJjODRjZTlmYTFlOTM3OGU2Y2RkNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MjIzMTA2ZmQ4NzQyYjcwZWEyMzNmOWRjMzU5ZjRiMDJiYmIwNjliNzI4M2VlZjc2MjQ5OTUxNmJkN2I5YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3NTRiNDVjM2ZlMmNiYWFiZTJiNTFmYWQ0MWRjNWMxNzBkYmQxYmI3ODY3NTQ4ZWEyYWQ2OWJiM2QwMWFmOWUifQ"
+        },
+        {
+          "resource": "repo://tests/test_integrations.py#L280-L302",
+          "version": "repo-lines-v1:sha256:e8e3c43187c9e95cf0adb59d763d5193f7da34aa2b8f796013f64dcb06e1ed5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MjliNGVhOGRmNzYwZDU5ZjhmMjNiZmNkMWIzYzBlM2NkNTAwN2RhMDUwYThiODNhMDlmYzk3OGRhMTRhNjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzMWUwYTNmZjA5NDg5OGE0MmMxM2FkNzNlNWM2MWNmODk1ZjI5NTE4MDRiZjNiNDdlYzEwZDFkMDhhNzk4ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjMTc0OTgwNzg1MjJjYTgwMGQwN2VkYTM5ZTA2ODg4OTQ5ODQxZGJlOTU2NGZlZmEwODgwZjIyMzNiNTE3NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljM2JiMjkyMTdhMDc3MjUyMmRlNzM3OWJhOGJkOGQ0MmZjMzVjZWM0ZDBmZTk4MDJjZWNiYTg2ZjhiMWUwNzcifQ"
         }
       ]
     },
@@ -98,21 +102,25 @@
     },
     {
       "id": "claim_aeffab96809941afb5192c6568ea52d0",
-      "statement": "The SourceChunk chunk-rebase contract holds for the LlamaIndex chunk adapter: after the pipeline adds base_doc_offset to the alignment result, source.text[citation.char_start:citation.char_end] == citation.evidence is satisfied even without document_text, because the alignment pipeline's slice helper falls back to chunk-local slicing when the parent text is not supplied.",
+      "statement": "Without document_text (the from_llamaindex_chunks default), the pipeline's _slice_source_text falls back to chunk-local slicing after subtracting the chunk's base_doc_offset, so chunk.text[citation.char_start - chunk.doc_char_start : citation.char_end - chunk.doc_char_start] == citation.evidence; the parent-text form document_text[char_start:char_end] == evidence holds only when document_text is supplied by constructing SourceChunk directly.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/results.py#L111-L162",
-          "version": "repo-lines-v1:sha256:af562243ab05fb1a0ca7bdfbd1bb27de39bf7e78d2b5353e48125ef2070f3231:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ODFiYTU0NjYzZWU3YTZmYjYyMGQ0YTY3MjU3MmI1NmIzMDkxNjg3OTc4NGI2YzZmNDMxNzg0MWYxYWRjOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyYWIwOTBiY2QxNjIwZmE2MmVhZWUxNTdhNzRmY2E2MzVhYTI5ZTEyY2JmZmQ2MThiNTc5MmQ4N2JjMDNhM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiZDFhOGU4YWI3NGY2NWU3MDU4MDNlM2RkZjMwZThmZWM0NDRlMmYwMWM2MzNiM2M4ZTRkOGZkOWM0MDcwZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3MWY3MDIwMWRkY2U2MTI2Y2ExNWFhZTZiOGY5ZGZkZmZhM2RiNGFlOTY4YzQ1OTAwZGQxZTk5N2NmMTI4MWMifQ"
+          "resource": "repo://src/cite_right/citations.py#L1469-L1475",
+          "version": "repo-lines-v1:sha256:eaf9fe4b8419d12fda75f5962f221453d31edb1817144b49559aea99ca20e90e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTNjM2I3MGM2NTIzNWQxZmVkYzVjODE5Y2VmZGUzZDMwOGU2ZmVmODVjNDliM2UwMTBmZGE5ODlkZmIxODIyOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGY5NThhZmI0NzdiMTMxOWFmZDU0MmZjNTkxOGFlMDcyNzU4NDdlMzQ0MzczNzhjMmE0OGNlYzFhNzhlMDY2MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzdjNDZkNjc2ZjljM2VhYjY5Nzk5MmYzYzUzZmFiZjgzYzM0YWY5OTM0MGQ1NTkzMTlhOWVkZTk0MTg2ZWYwNyJ9"
         },
         {
-          "resource": "repo://src/cite_right/integrations.py#L287-L342",
-          "version": "repo-lines-v1:sha256:54cafe5a5dc29816c9f9c564f5ee266e605d8e5aa61f8cf0de44319934bf98da:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZDNjZTlmZTM0Y2YzMzk3ODdjYTdiNWMyNjFmMmFiZTJlZWNjNTI0OTJjODRjZTlmYTFlOTM3OGU2Y2RkNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MjIzMTA2ZmQ4NzQyYjcwZWEyMzNmOWRjMzU5ZjRiMDJiYmIwNjliNzI4M2VlZjc2MjQ5OTUxNmJkN2I5YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3NTRiNDVjM2ZlMmNiYWFiZTJiNTFmYWQ0MWRjNWMxNzBkYmQxYmI3ODY3NTQ4ZWEyYWQ2OWJiM2QwMWFmOWUifQ"
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L440-L475",
+          "version": "repo-lines-v1:sha256:34aa12db553a0397921b469ed4d046eaf3b3daff88909da108c56d4eb93c4de2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1NzM5ZDliZTE0NDcxYmY3MmVhNWViNGUwYmE5ZjY4MTNhMjE5ZDdkY2U1ZTZlMzE1Nzk4Njg3YWU5MDE1YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1ZGNlMzVkMzVjMjU4ZTkzYTRmZmVkNjQwNzllZWM4ODc3YzdmNzAxZjlmZmRiOGJiNTc3MjI0ZTdjOGQyM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYjI4Yzk1ZTQ0ODE2MmYyN2IzYWM1NjY5ZThmMjU0NTllMjkyMzViZTIyOTFhZGMyNzEzMzkzYzQ3YzAxNGMifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py#L111-L162",
+          "version": "repo-lines-v1:sha256:3176f523e1efbd469d1264f659c7a5cc9df85f08d2d8829c39c4fee0da379b23:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhZmU4Yzk4YjZiZDYxZGM3MzQwNjMyODgwZjk1M2I5MzgyMzhlNjU5NWE5YmZkZDIzYTdiODkyM2Q3NmFkMzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNmE0ZWUwNWZhYTFhZWQ3Yjc4MWZkZWYzNGQxMDkyZDFjNDQ0ZjYwY2Y5ZThhYzBkYTNkZDU3ZGFmZjI5Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiNDg5YjhjZGJlZTg0Yjc3NDBhMTgyNWVkZDVlNmY4MTgyYWNmMmRiYzQwNDViOGE1YWNhNzM2NzdhMWNiYjEifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-16T03:18:30.098Z"
   }
 }

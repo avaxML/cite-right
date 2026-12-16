@@ -1,19 +1,37 @@
 
 # Performance Tuning
 
-Cite-Right uses an inverted index and rare-token intersection to choose which source windows Smith-Waterman should align. An optional embedder can add candidates. Index-first retrieval was the main reason `align_citations` was faster in 0.4.0 than in 0.3.x. This page covers the cost model, configuration options that affect steady-state latency, reuse patterns for high-volume workloads, and per-span metrics.
+Cite-Right's 0.4.0 pipeline is index-first: an inverted index plus rare-token intersect chooses which source windows are worth aligning, then Smith-Waterman localizes the citation on those hits (plus any optional embedding extras). That choice is the single biggest reason `align_citations` is faster in 0.4.0 than in 0.3.x. This page covers the cost model, the configuration levers that actually move steady-state latency, the reuse patterns that matter for high-volume workloads, and how to read the per-span metrics the library can emit.
+
+```python
+from cite_right import PreparedCitationCorpus, SourceDocument
+
+sources = [
+    SourceDocument(
+        id="annual_report",
+        text="Acme Corporation reported revenue of 5.2 billion dollars in 2024, representing a 12% increase over the previous year.",
+    )
+]
+
+# Prepare once; every later align() reuses the prepared windows, IDF, and index.
+corpus = PreparedCitationCorpus.from_sources(sources)
+for answer in workload:
+    results = corpus.align(answer)
+```
 
 ## The Cost Model
 
 A citation run has four measurable stages. Knowing which one dominates in your workload is the first step to tuning it.
 
-Tokenization is linear in text length. The default `SimpleTokenizer` makes a single pass over the input, applying Unicode NFKC normalization and case-folding. A 10,000-word document is roughly 10× the tokenization cost of a 1,000-word document, but the absolute time is small compared to the rest of the pipeline.
+Tokenization is linear in text length. The default `SimpleTokenizer` makes a single pass over the input, applying Unicode NFKC normalization and case-folding. It also normalizes numbers, percent, and currency according to its `TokenizerConfig` flags. On the Rust prepare path the tokenizer runs in Rust with the Python flags, and the Python vocabulary is synced from Rust so answer tokens map to the same IDs. A 10,000-word document is roughly 10× the tokenization cost of a 1,000-word document, but the absolute time is small compared to the rest of the pipeline.
 
 Passage windowing is linear in document length and window configuration. Each window is a candidate in the inverted index, and `window_size_sentences` / `window_stride_sentences` directly control how many postings the index holds. Smaller strides mean more windows; larger strides mean fewer. Default is one-sentence windows with stride one.
 
-Candidate selection is index-first. Prepare builds an inverted index over the source windows, and per answer span the pipeline runs a rare-token intersect against that index. Smith-Waterman does not run on every window, and it does not run on every answer-span × window pair. The cap is `max_candidates_lexical` (default 200). When an embedder is set, `_add_embedding_candidates` may add more windows from semantic recall, capped by `max_candidates_embedding` (default 200) and `max_candidates_total` (default 400).
+Candidate selection is index-first on the default path. Prepare builds an inverted index over the source windows, and per answer span the pipeline runs a rare-token intersect against that index. Smith-Waterman does not run on every window, and it does not run on every answer-span × window pair. The cap is `max_candidates_lexical` (default 200). When an embedder is set, `_add_embedding_candidates` may add more windows from semantic recall, capped by `max_candidates_embedding` (default 200) and `max_candidates_total` (default 400).
 
-Smith-Waterman alignment is quadratic in the length of the two sequences being aligned, and it still localizes the citation. The number of Smith-Waterman runs per answer span tracks the candidate count from the previous step, not the total window count. That is the property that makes index-first faster than the older "align every span against every window" approach.
+On the Python fallback path there is no inverted index: `_select_candidates` uses lexical selection. It computes IDF-weighted overlap against every candidate and keeps the top `max_candidates_lexical`. That scan is the cost the index removes. The fallback still shares the same downstream caps, including `max_candidates_total`, and Smith-Waterman still runs only on the selected candidates. When the index path finds nothing for a span, selection falls back to that lexical prefilter for that span.
+
+Smith-Waterman alignment is quadratic in the length of the two sequences being aligned, and it still localizes the citation. The number of Smith-Waterman runs per answer span tracks the candidate count from the previous step, not the total window count. That is the property that makes index-first faster than the older "align every span against every window" approach. Structured `field:value` sources can add a second Smith-Waterman pass per matching selected candidate with `gap_score=0`; those extra runs are counted in `num_alignments`.
 
 On the 50-case pack with no embedder, 0.4.0 p50 wall time is about 12.4ms versus about 175.8ms in 0.3.1, roughly 14×. spp is 81.3% versus 83.4%. RAGTruth test quality on 2,675 answers matched 0.3.1. Rust prepare still runs when an embedder is set. Embedder encoding is extra cost on top of the no-embedder numbers above.
 
@@ -54,7 +72,7 @@ results = align_citations(answer, sources, config=config)
 
 `max_candidates_lexical` is the cap on inverted-index seeds. `max_candidates_embedding` is the cap on the top-k that the embedder path can add on top of the seeds. `max_candidates_total` caps the merged set after both feeds are combined. The candidates that survive are ranked by `max(embedding_score, lexical_score)` before Smith-Waterman runs.
 
-For paraphrase-heavy content where the lexical index returns nothing on most spans, the index falls back to the older lexical prefilter and `max_candidates_lexical` is still the cap. The two paths share the same downstream cap.
+If the lexical index returns nothing on a span, selection falls back to the lexical prefilter for that span, and `max_candidates_lexical` is still the cap. The two paths share the same downstream cap.
 
 ### Smaller Windows
 
@@ -83,7 +101,7 @@ For the full preset comparison, see [Configuration Presets](../configuration/pre
 
 ## Reuse The Prepared Corpus
 
-The single largest latency win on workloads that run the same sources against many answers is `PreparedCitationCorpus`. The first call runs prepare once; every subsequent call reuses the inverted index, IDF weights, passage windows, and optional embedding index.
+The single largest latency win on workloads that run the same sources against many answers is `PreparedCitationCorpus`. The first call runs prepare once; every subsequent call reuses the passage windows, IDF weights, and optional embedding index. On the Rust path the inverted index and per-candidate token data stay in the Rust `PreparedCorpus` and are fetched on demand; the Python-side candidates are lightweight placeholders without token IDs.
 
 ```python
 from cite_right import CitationConfig, PreparedCitationCorpus, SourceDocument, align_citations
@@ -95,7 +113,7 @@ sources = [
     )
 ]
 
-# First call: runs prepare, builds inverted index, computes IDF.
+# First call: runs prepare, builds passage windows, computes IDF.
 corpus = PreparedCitationCorpus.from_sources(
     sources, config=CitationConfig(top_k=3)
 )
@@ -105,7 +123,7 @@ for answer in workload:
     results = corpus.align(answer)
 ```
 
-`PreparedCitationCorpus.from_sources` runs the Rust prepare path when `SimpleTokenizer` and `SimpleSegmenter` are in use and `cite_right._core` is importable. The inverted index, IDF, and passages are then built in Rust. The Python fallback path is taken when the Rust extension is missing or a custom tokenizer / segmenter is supplied. With an embedder set, Rust prepare still runs and the embedding index is built on the prepared candidates; the 0.3.x skip on the embedder path is gone.
+`PreparedCitationCorpus.from_sources` runs the Rust prepare path when `use_rust` is true (the default), `SimpleTokenizer` and `SimpleSegmenter` are in use, and `cite_right._core` is importable. The inverted index, IDF, and passages are then built in Rust; Rust tokenization honors the `SimpleTokenizer` normalization flags, and the Python vocabulary is populated from the Rust vocabulary. The Python fallback path is taken when the Rust extension is missing, `use_rust=False` is passed, or a custom tokenizer / segmenter is supplied, and the corpus then has `inverted_index=None` and `rust_corpus=None`. On the Python fallback, candidate token IDs, spans, and sets are stored on the Python `Candidate` objects. If the Rust path raises during prepare, the corpus falls back to Python and a message is written to `sys.stderr`. With an embedder set, Rust prepare still runs and the embedding index is built on the prepared candidates; the 0.3.x skip on the embedder path is gone. Lexical scores are filled only for inverted-index seeds; embedding-only extras keep `lexical_score` of 0.0, so `retrieval_support` still respects `min_embedding_similarity`.
 
 `corpus.embedding_build_time_ms` is exposed on the prepared corpus. `align_citations` adds that to the per-answer `embedding_time_ms` when the optional `on_metrics` callback is supplied.
 
@@ -137,15 +155,17 @@ results = align_citations(answer, sources, backend="auto")
 # Force pure Python (for debugging, or for the Python fallback path).
 results = align_citations(answer, sources, backend="python")
 
-# Require Rust (raises ImportError if the extension is missing).
+# Require Rust (raises RuntimeError if the extension is missing).
 results = align_citations(answer, sources, backend="rust")
 ```
 
-Rust alignment releases the GIL during the hot path, so multiple Python threads can call `align_citations` concurrently and use multiple cores. The pure-Python alignment is GIL-bound, so Python threads overlap but do not parallelize that hot path. For details on what the extension does, see [Rust Acceleration](./rust-acceleration.md).
+`"auto"` first tries to construct the Rust aligner; if construction raises `RuntimeError`, it falls back to the pure-Python aligner. `"rust"` constructs the Rust aligner directly and propagates that `RuntimeError`. `"python"` skips the Rust construction attempt entirely. An old extension that lacks the detailed alignment entry points also fails at Rust aligner construction.
+
+Rust alignment releases the GIL during the hot path. The Rust entry points use `py.detach(...)` to release the Python GIL while computing, and the batch alignment and citation-building paths additionally use `rayon` to parallelize across candidate windows. Multiple Python threads can therefore call `align_citations` concurrently and use multiple cores. The pure-Python alignment is GIL-bound, so Python threads overlap but do not parallelize that hot path. For details on what the extension does, see [Rust Acceleration](./rust-acceleration.md).
 
 ## Threading And Multiprocessing
 
-`align_citations` is thread-safe; multiple threads can call it on the same `PreparedCitationCorpus` instance. The Rust extension releases the GIL during alignment, so a thread pool of N workers can use N cores at once.
+`align_citations` and `PreparedCitationCorpus.align` are thread-safe; multiple threads can call them on the same `PreparedCitationCorpus` instance concurrently. Treat the prepared corpus as read-only across threads and rebuild it if the underlying sources change. The Rust extension releases the GIL during alignment, so a thread pool of N workers can use N cores at once.
 
 ```python
 from concurrent.futures import ThreadPoolExecutor
@@ -174,11 +194,11 @@ with Pool(processes=8) as pool:
     results = pool.map(align_worker, workload)
 ```
 
-Each worker process re-runs prepare the first time it sees a source set. To avoid that, pass a `PreparedCitationCorpus` pickled into the worker, or run prepare on a per-process basis once and reuse the corpus for many answers inside the worker.
+Each worker process re-runs prepare the first time it sees a source set unless the corpus is carried into the worker. To avoid paying prepare repeatedly, run prepare on a per-process basis once and reuse the corpus for many answers inside the worker.
 
 ## Memory
 
-The inverted index, IDF dictionary, and `Candidate.token_ids` are the main per-document memory costs. For very long corpora, pre-chunk documents into `SourceChunk` objects with bounded character length so that each `PreparedCitationCorpus` carries only a slice of the source side.
+The main per-document memory costs are the inverted index, the IDF dictionary, and candidate token IDs and spans. On the Rust path those per-candidate token arrays live in the Rust `PreparedCorpus` rather than in Python `Candidate` objects; the Python candidates there carry empty token lists and token data is fetched on demand at alignment time. On the Python fallback the token IDs, spans, and token sets are stored on each Python `Candidate`. For very long corpora, pre-chunk documents into `SourceChunk` objects with bounded character length so that each `PreparedCitationCorpus` carries only a slice of the source side.
 
 ```python
 from cite_right import SourceChunk
@@ -198,20 +218,20 @@ chunks = [
 
 `SourceChunk` rebases offsets onto `document_text` so that `source.full_text[citation.char_start:citation.char_end] == citation.evidence` still holds for citations inside the chunk. The tokenization and indexing pass runs only over `text`, not the full document. For pre-chunking patterns and the rebasing contract, see [How It Works](../concepts/how-it-works.md).
 
-The alignment matrix in Smith-Waterman is the main per-hit memory cost. With the default one-sentence windows, each matrix is small. Index-first retrieval caps how many of those matrices the pipeline ever builds.
+The alignment matrix in Smith-Waterman is the main per-hit memory cost. With the default one-sentence windows, each matrix is small. Index-first retrieval caps how many of those matrices the pipeline ever builds. Parallel Rust alignment multiplies peak memory by the number of concurrent candidates.
 
 ## What The Per-Span Metrics Tell You
 
-`align_citations(answer, sources, on_metrics=callback)` calls the callback once with an `AlignmentMetrics` after each `align` call. The fields are diagnostic, not contractual:
+`corpus.align(answer, on_metrics=callback)` calls the callback once with an `AlignmentMetrics` after each `align` call. `align_citations(answer, sources, on_metrics=callback)` emits one metrics object for the whole call: it builds the corpus, runs `align`, and then adds the one-time corpus `embedding_build_time_ms` into `embedding_time_ms` and replaces `total_time_ms` with the end-to-end wall time including prepare. The fields are diagnostic, not contractual:
 
-- `total_time_ms` is the wall time of the `align` call, including answer segmentation and the per-span loop.
+- `total_time_ms` is the wall time of the `align` call, including answer segmentation and the per-span loop. Through `align_citations` it is the full wall time including corpus prepare.
 - `num_answer_spans` is how many spans the answer produced. If this is much higher than the sentence count, the segmenter is splitting aggressively.
-- `num_candidates` is the size of the merged candidate set. With an embedder, this includes both lexical seeds and embedding extras.
-- `num_alignments` is the number of Smith-Waterman runs the call performed. If this equals `num_candidates`, the index did not filter. If it is much smaller, the candidate caps did.
+- `num_candidates` is the total number of passage windows in the prepared corpus, not the size of the per-span selected set. It is the same on every `align` call for a given corpus.
+- `num_alignments` is the number of Smith-Waterman runs the call performed, summed across spans. It includes second-pass runs for structured `field:value` candidates and can exceed the number of selected candidates.
 - `alignment_time_ms` is time inside the per-span loop excluding embedding time.
-- `embedding_time_ms` is the time spent encoding answer spans (and, for the first call through `align_citations`, building the source-side embedding index).
+- `embedding_time_ms` is the time spent encoding answer spans. Through `align_citations` it also includes the one-time source-side embedding index build; through `corpus.align` it does not, and the build time is on `corpus.embedding_build_time_ms` instead.
 
-When `num_alignments` is large and `total_time_ms` is dominated by `alignment_time_ms`, the index is letting too many candidates through; lower `max_candidates_lexical` or `max_candidates_total`. When `total_time_ms` is dominated by `embedding_time_ms`, the embedder is the bottleneck; consider a smaller model, a coarser `min_embedding_similarity`, or a smaller `max_candidates_embedding`.
+When `num_alignments` is large and `total_time_ms` is dominated by `alignment_time_ms`, the index or lexical prefilter is letting too many candidates through; lower `max_candidates_lexical` or `max_candidates_total`. When `total_time_ms` is dominated by `embedding_time_ms`, the embedder is the bottleneck; consider a smaller model, a coarser `min_embedding_similarity`, or a smaller `max_candidates_embedding`.
 
 ## Profile A Single Call
 

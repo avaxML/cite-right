@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ff83832755ae2cd7ee74cafbcd37aebe3424d7580c5d829b347cf203b19ff593",
+  "pageVersion": "sha256:64a29dcbe2f0bdf27f9a6dc156d66438cc7ed26c3b72b1ce0a47987cafc7f4a7",
   "claims": [
     {
       "id": "claim_4fa7f1ad2d7241f0b0297b504cf49e2e",
@@ -14,11 +14,23 @@
     },
     {
       "id": "claim_6853091ef9424121a7a63794c9dfc9c3",
-      "statement": "Cite-Right analyzes citation alignment results rather than running a trained detector: answer spans with surviving citations are \"supported\" or \"partial\", spans with no surviving citation are \"unsupported\", and cheap contradiction (negation, number, leftover n-gram slot, entity swap) downgrades to \"partial\" (not \"unsupported\"); the status literal is \"partial\", never \"partially_supported\".",
+      "statement": "Cite-Right analyzes citation alignment results rather than running a trained detector: answer spans with surviving citations are \"supported\" or \"partial\", spans with no surviving citation are \"unsupported\", and the cheap contradiction checks (negation, number, entity swap, temporal/polarity, number-context/leftover n-gram slot, control-target) run against the full candidate passage behind the top-ranked citation and downgrade to \"partial\" (not \"unsupported\"); the status literal is \"partial\", never \"partially_supported\".",
       "evidence": [
         {
+          "resource": "repo://src/cite_right/contradiction.py#L1003-L1031",
+          "version": "repo-lines-v1:sha256:41b88231f2abb671a90c8eeb152f89f215d7d2b332e85967ffb06fe04309a6d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MTFmMDU5MzlmNzkzMWQ2YjJmOWE0ODEyOGE0YTVkZTM2NWEyZjU1NDQzYzFhNWU2NTY0OWYwYThjZGQ3MjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwZWRjNTc2YWNmNmVmZmU0ZTEyYzA1ZWMxMTQ4N2Q3YTk4OTg0YjkwY2U4ZjBhODViYjczODhmYWM5ZWEzZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMmJjZDk3ZjQ5ZmIyNGUyN2FlYmZkN2YzYjE2MWVhNzUyYTUzOTk0Yzc2MmMzMzljNDA3MzI1NjA2YzVlM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
           "resource": "repo://src/cite_right/core/results.py",
-          "version": "repo-file-v1:sha256:0878d978ab02bc6de9e42153e1eb78a7b907166460550d5ca0563289b106bb2d"
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L100-L138",
+          "version": "repo-lines-v1:sha256:0e02b8b4fad7173b428f0da72f1c7702f8880c762d5a58975b08776845db3c61:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOTJjNDJiODcwM2IwMjYxY2VkMTJkNDkxZDQ5ZDNiN2UyZTlhZDRhNGM0ZDIyYWIxYjNjMmQ4ZTBhNGFmMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZTg4ZThiNDQ3MDJiMzBkMWEyMWU4YTJiOGUwZWM3ODBlMGQwOWE5MzRiMGVlYTliOTMyY2RiNWRlMjY0ZDEifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L33-L36",
+          "version": "repo-lines-v1:sha256:507fe3605d882e0f6b8f5bebd61b5292b99e689c597d369dd203b05fe656609e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUzN2M1MGMxN2EwNjUzZWFjNjUyOGJkYjE3YmRjYmI3MzIzZDU5NGNmODJmZDU4ZDE4MjcwN2NhYzM5ZmFjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwNjNlMjk2ZDZjODQwYzQ3MzJlNDBhZTRlYzFmZjQzNDI4Y2QzYmYwMzEyZjdiM2ZmZGMyZGJlYWM3MWVkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI1MzQ5MGI1ZDVjNDdlYjU0YjJkMmFlMGQyOGYzYTI4NTVjZThmZWYxMjA1OGViODYxZGUwN2Y3YTJkM2M0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRiZWEwNDgwMGIxMjU4YWIzMTI2M2Q3NDM3MWMwMTA5NThlZTI4NzdiMTMyMTRlZjcyOTljMmZhZjdmNDBkZCJ9"
         },
         {
           "resource": "repo://src/cite_right/hallucination.py",
@@ -98,11 +110,19 @@
     },
     {
       "id": "claim_2126ded6134f4f709a4049175d644967",
-      "statement": "compute_hallucination_metrics and verify_facts are complementary surfaces over the same align_citations output: compute_hallucination_metrics rolls alignment into a single groundedness score and hallucination rate for quality gates and dashboards, while verify_facts splits the answer into atomic claims and exposes per-claim status for highlighting the specific claim that failed.",
+      "statement": "compute_hallucination_metrics and verify_facts are complementary surfaces over the same align_citations machinery but do not share one computed result: compute_hallucination_metrics consumes an existing SpanCitations list and rolls it into a single groundedness score and hallucination rate for quality gates and dashboards, while verify_facts decomposes the answer into claims (SimpleClaimDecomposer by default, one claim per span; the spaCy decomposer is optional) and re-runs align_citations per claim text, thresholding the best citation's answer_coverage (verified at 0.6, partial at 0.3 by default) into verified/partial/unverified without re-running contradiction checks, so a contradicted claim can still read verified there even though the span rollup downgrades it to partial; running both therefore doubles alignment work.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/convenience.py",
-          "version": "repo-file-v1:sha256:79499da8ef1e0760a185d2aefe5fac4597a790f01a58ab8ca4778e3fb4f2ec8e"
+          "resource": "repo://src/cite_right/claims.py",
+          "version": "repo-file-v1:sha256:3abf77da24610a5a8ad3070e551a618df444d0a15f3bec143a06df799b9aa748"
+        },
+        {
+          "resource": "repo://src/cite_right/fact_verification.py",
+          "version": "repo-file-v1:sha256:d566e17f8de2af6760eb29d769bfa24a29303c3b7634d5584dc40e2954e6a020"
+        },
+        {
+          "resource": "repo://src/cite_right/fact_verification.py#L236-L290",
+          "version": "repo-lines-v1:sha256:7db46c412892e68636dc9ceb4a84454b52c13bf475358a403da1586ae7fe06ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZmE0OTcyYWVlZDE0MmI3MDAyYzUwYzVhYjY0YTg5Yzg4NjdkZDIyNDBmMDQzMDc0ZmMyYjgxZWY3ZGVhODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNWUwMjYyMmFjYTYyMjRjYmNjYjc4NzVhMWRkZGU0OWIwMjM0YjZhMWUyMDA3YWFlYmFjYmMzNGQ4YzA4OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
           "resource": "repo://src/cite_right/hallucination.py",
@@ -119,10 +139,74 @@
           "version": "repo-file-v1:sha256:0762e20170b6120c218cf889d91a30a2a6f4717df39f0c44a220debf4c93beeb"
         }
       ]
+    },
+    {
+      "id": "claim_f89664c00589493e8526c89a1f3c4a18",
+      "statement": "SpanCitations enforces the status/citation invariant with a model validator: \"unsupported\" requires citations to be empty, and \"supported\" or \"partial\" requires at least one citation, so status and citation presence cannot drift apart.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/results.py",
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8b50eeddc13488c8390ecaff5f726a4",
+      "statement": "Span status is classified from the top-ranked (primary) citation with contradiction taking precedence over coverage (status_reason \"contradiction\" maps to \"partial\"); when the primary citation is \"supported\", only secondary citations that also classify as supported remain as citations and the rest are demoted to retrieval support rather than counting as span evidence.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L1614-L1648",
+          "version": "repo-lines-v1:sha256:0adf130a47ee84eccc0436f676c03b14c174528a783041015c23efd06fbcd1eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1NDgzYmVhZjcxODIyMWFkYjkyZWIwOWQ2YTg4MTIwNzEyN2I5MjQ0NGZhYzJlOTU4Nzk0MzYxNDM0MmFhZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YzgwZjQ2YWRjNmRkOGMwOGFiOTM0MWE4OTk0NzU0OGY2MWE4MmJiNWRiZjg2ZDdlMWRjMzQ5N2M1MGE0OGUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L100-L138",
+          "version": "repo-lines-v1:sha256:0e02b8b4fad7173b428f0da72f1c7702f8880c762d5a58975b08776845db3c61:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOTJjNDJiODcwM2IwMjYxY2VkMTJkNDkxZDQ5ZDNiN2UyZTlhZDRhNGM0ZDIyYWIxYjNjMmQ4ZTBhNGFmMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZTg4ZThiNDQ3MDJiMzBkMWEyMWU4YTJiOGUwZWM3ODBlMGQwOWE5MzRiMGVlYTliOTMyY2RiNWRlMjY0ZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10288e61bccc429db71dfb1d7062cc4e",
+      "statement": "SpanCitations diagnostics — status_reason (\"supported\"/\"below_coverage\"/\"contradiction\"/\"no_candidate\" mapping to \"supported\"/\"partial\"/\"partial\"/\"unsupported\"), contradiction_checks naming every check that fired, and possible_source (a retrieval hint that does not establish support) — are populated only when CitationConfig.report_possible_source is True; by default they are None, omitted from serialization, and do not affect status, citations, or the hallucination rollup.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/citation_config.py",
+          "version": "repo-file-v1:sha256:2921ae2aae4bef9a92908c584917debc309eae27749093ca5060ee0ab557f017"
+        },
+        {
+          "resource": "repo://src/cite_right/core/results.py",
+          "version": "repo-file-v1:sha256:05b89ca2c77f77a5590a6797a59dca06b0bbf4ad776e17db252b4695dee3af3b"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L33-L36",
+          "version": "repo-lines-v1:sha256:507fe3605d882e0f6b8f5bebd61b5292b99e689c597d369dd203b05fe656609e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUzN2M1MGMxN2EwNjUzZWFjNjUyOGJkYjE3YmRjYmI3MzIzZDU5NGNmODJmZDU4ZDE4MjcwN2NhYzM5ZmFjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWIwNjNlMjk2ZDZjODQwYzQ3MzJlNDBhZTRlYzFmZjQzNDI4Y2QzYmYwMzEyZjdiM2ZmZGMyZGJlYWM3MWVkMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTI1MzQ5MGI1ZDVjNDdlYjU0YjJkMmFlMGQyOGYzYTI4NTVjZThmZWYxMjA1OGViODYxZGUwN2Y3YTJkM2M0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGRiZWEwNDgwMGIxMjU4YWIzMTI2M2Q3NDM3MWMwMTA5NThlZTI4NzdiMTMyMTRlZjcyOTljMmZhZjdmNDBkZCJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L52-L97",
+          "version": "repo-lines-v1:sha256:ed704779c5e1291844ef855ace2565d79a705c43cbaeffaab6f345b49d667b6c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjZmZiNzFkNGYyZmJlZjI4ZTU5MTE0YzA2ODM4MDZlZTFmYTczMTFiYjIwZjMxN2U5MjJkYjcxZTMwYTQ2YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMTFlYjE2ZDM4YmFkMDhhYzA3MmY5ZWRkNWRhMGIzNDlkZDljMjMxMzM3NTdhMzdmZTViZmFiYjg1NzA0ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzNTJkZTNmNWEyM2QyNDhkMjcyMTE0MzU2YzM3ZmI1ZGY3ODZjZmQ3OWE0MzM5NWJiODFiMzk2M2EwODI4MmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd180702af284802a8c4af47d130c3b1",
+      "statement": "The rollup and status behavior are pinned by tests/test_hallucination.py (metrics computation, empty input, config defaults, align_citations integration), tests/test_status_reasons.py (status-reason and contradiction-check diagnostics across backends and entry points), and tests/test_paraphrase_support.py (the regression pinning contradiction to \"partial\", not \"unsupported\").",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_hallucination.py",
+          "version": "repo-file-v1:sha256:15af76a404524d3b029413621f72b3e7cf6d1f335d6c0206eb55b06971e2e0b1"
+        },
+        {
+          "resource": "repo://tests/test_paraphrase_support.py",
+          "version": "repo-file-v1:sha256:3d6eb4339d8ea528529095c4c115cd42a06ea6200ab6623bc2ee45b06ab62544"
+        },
+        {
+          "resource": "repo://tests/test_status_reasons.py",
+          "version": "repo-file-v1:sha256:37948f6543502af49bf21d4b44987562d21f6c228684fca96150fdf2b324ff8e"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-16T03:18:30.098Z"
   }
 }
