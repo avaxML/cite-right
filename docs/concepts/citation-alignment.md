@@ -66,7 +66,7 @@ chunk = SourceChunk(
 
 ### Plain Strings
 
-A bare `str` is treated as a `SourceDocument` with an auto-assigned id (`"source_0"`, `"source_1"`, ...). Use it for ad hoc tests and quick experiments. Real pipelines should pass named `SourceDocument` or `SourceChunk` objects so citations carry stable `source_id` values.
+A bare `str` is normalized with an auto-assigned `source_id` of `str(index)` (`"0"`, `"1"`, ...). Use it for ad hoc tests and quick experiments. Real pipelines should pass named `SourceDocument` or `SourceChunk` objects so citations carry stable `source_id` values.
 
 ## Output Structure
 
@@ -74,7 +74,7 @@ A bare `str` is treated as a `SourceDocument` with an auto-assigned id (`"source
 
 ### SpanCitations
 
-The default `SpanCitations` result has four fields.
+By default a `SpanCitations` exposes four fields. Set `report_possible_source=True` (below) to populate three additional diagnostic fields.
 
 `answer_span` is the `AnswerSpan` this set of citations belongs to. It carries the segment text plus `char_start` / `char_end` in the full answer string, and a `kind` of `"sentence"`, `"clause"`, or `"paragraph"`.
 
@@ -84,17 +84,34 @@ The default `SpanCitations` result has four fields.
 
 `status` is one of `"supported"`, `"partial"`, or `"unsupported"`. It comes from the best exact `Citation`, never from embedding similarity. A high embedding score that never localizes is a `RetrievalSupport`, not a `Citation`, and it does not flip the status. The model validator on `SpanCitations` enforces that `"unsupported"` requires an empty `citations` list, and that `"supported"` or `"partial"` requires at least one.
 
-Set `CitationConfig(report_possible_source=True)` to include a `status_reason`
-and the names of any `contradiction_checks` that fired. A qualifying partial or
-unsupported result can also include a `possible_source` with the source ID,
-source index, half-open passage offsets, and retrieval score. A related
-passage can be the likely source of a claim it does not establish.
+### Opt-In Diagnostics: `report_possible_source`
+
+`CitationConfig(report_possible_source=True)` adds three fields to every `SpanCitations` and excludes them from serialization otherwise:
+
+- `status_reason` — the internal reason behind `status`: `"supported"`, `"below_coverage"`, `"contradiction"`, or `"no_candidate"`. It maps to status via `"supported" → "supported"`, `"below_coverage" / "contradiction" → "partial"`, and `"no_candidate" → "unsupported"`.
+- `contradiction_checks` — the names of every contradiction check that fired against the best citation's full candidate passage (e.g. `"has_negation_mismatch"`, `"has_number_mismatch"`), or `[]` when none fired. Checks run against the full passage text, not just the localized evidence slice.
+- `possible_source` — a `PossibleSourceMatch` (`source_id`, `source_index`, half-open `char_start` / `char_end`, and `score`) for the top-ranked candidate passage when the span is not `supported` and that passage qualifies as a likely source. It is a hint only: a related passage can be the likely source of a claim it does not establish, so it never upgrades status. It stays `None` for `supported` spans, for boilerplate or very short spans (≤3 tokens, title-case/upper-case headings and similar non-claim spans), when fewer than two distinct content-word anchors are shared, and when the passage fails both the lexical (`>= min_answer_coverage`) and embedding (`>= min_embedding_similarity`) thresholds. Chunk offsets are rebased absolute, and a hint that would exceed the declared chunk end is dropped.
+
+With diagnostics on, `status_reason` and `contradiction_checks` are present on every span (`contradiction_checks` is `[]` when nothing fired); `possible_source` is omitted from serialization when it is `None`. Turning diagnostics on does not change `status`, `citations`, or `retrieval_support`.
+
+```python
+from cite_right import CitationConfig, align_citations
+
+results = align_citations(
+    answer,
+    sources,
+    config=CitationConfig(report_possible_source=True),
+)
+for result in results:
+    print(result.status, result.status_reason, result.contradiction_checks)
+    print(result.possible_source)  # PossibleSourceMatch or None
+```
 
 ### Status Rules
 
-`"supported"` means the top-ranked citation meets `supported_answer_coverage` (default 0.6) and no contradiction check fired. With `term_aliases` enabled, its `content_coverage` must also equal `1.0`.
+`"supported"` means the top-ranked citation meets `supported_answer_coverage` (default 0.6) and no contradiction check fired. When `term_aliases` is configured, its `content_coverage` (the fraction of answer content tokens matched in the full candidate passage) must also equal `1.0`, so an unmatched content word keeps the span `"partial"` even at full `answer_coverage`.
 
-`"partial"` means a citation exists and fails one or more of the support checks.
+`"partial"` means a citation exists and fails one or more of the support checks — coverage below the supported threshold, contradiction fired, or (with aliases) incomplete content coverage. Contradiction downgrades to `"partial"`, not `"unsupported"`, because the evidence exists — it just conflicts with the claim. The literal is `"partial"`, never `"partially_supported"`.
 
 `"unsupported"` means no citation survived filtering. The span may be hallucinated, or it may be content from outside the provided sources. `"unsupported"` is "no localized citation survived," not a high-precision hallucination label.
 
@@ -118,22 +135,19 @@ When `CitationConfig(multi_span_evidence=True)`, `evidence_spans` carries the pr
 
 All character offsets in Cite-Right are Python half-open intervals: `char_start` is inclusive, `char_end` is exclusive, and `text[char_start:char_end]` is the slice the offset pair refers to. This holds for `AnswerSpan`, `Citation`, and `EvidenceSpan`.
 
-The rule that ties inputs and outputs together is the evidence equality invariant: after chunk rebasing, `source.text[citation.char_start:citation.char_end] == citation.evidence`. This is what makes the offsets safe to feed directly to a Python slicer, a highlighter, or an offset map in your UI. The same applies to `EvidenceSpan` in multi-span mode.
+The rule that ties inputs and outputs together is the evidence equality invariant: after chunk rebasing, `source.text[citation.char_start:citation.char_end] == citation.evidence`. This is what makes the offsets safe to feed directly to a Python slicer, a highlighter, or an offset map in your UI. The same applies to `EvidenceSpan` in multi-span mode. `PossibleSourceMatch` ranges follow the same half-open convention and are validated as non-negative and non-empty.
 
 `SourceChunk` keeps the same rule. Internally, alignment runs against the chunk text; the chunk's `doc_char_start` is added to the resulting offsets before they are exposed on the `Citation`, so the public offsets are absolute in the parent document.
 
 ## What Status Comes From
 
-The [status rules](#status-rules) use coverage from the best exact citation.
-Contradiction checks inspect that citation's full candidate passage.
+Status is driven by the best exact citation's `answer_coverage` (plus `content_coverage` when `term_aliases` is configured) and the contradiction check, which inspects the citation's full candidate passage. Embedding similarity, lexical overlap, and the inverted index are used to **select** candidate passages; they are not what flips a span to `"supported"`. A passage that scores well on embedding but never localizes into a `Citation` lands in `retrieval_support` and does not change the status.
 
-Embedding similarity, lexical overlap, and the inverted index select candidate
-passages. A passage that scores well on embedding but never localizes into a
-`Citation` lands in `retrieval_support` and does not change the status.
+Concretely, the per-span classifier in `citation_status_reason` (`src/cite_right/core/span_support.py`, called from `_classify_and_limit_citations`) returns a `StatusReason`: `"no_candidate"` when there is no primary citation, `"contradiction"` when any check fires on the full passage, `"supported"` when `answer_coverage >= supported_answer_coverage` and (with aliases) `content_coverage == 1.0`, otherwise `"below_coverage"`. `build_span_citations` maps that reason to the public `status`. When the primary citation is `"supported"`, secondary citations that fail the same support checks are demoted to `retrieval_support` rather than kept as citations.
 
 ## How Candidates Get Chosen
 
-`align_citations` does not run Smith-Waterman over every passage window. On the default / Rust path, prepare builds an inverted index over source windows and rare-token intersect chooses the windows worth aligning. Smith-Waterman still localizes the citation; the index only chooses which windows to localize on. If the optional Rust extension is missing, or you supply a custom tokenizer or segmenter, `PreparedCitationCorpus.from_sources` leaves `inverted_index=None` and `_select_candidates` falls back to lexical selection.
+`align_citations` does not run Smith-Waterman over every passage window. On the default / Rust path, `PreparedCitationCorpus.from_sources` builds the index inside the Rust corpus (`inverted_index=None` on the Python wrapper, with the index queried via `rust_corpus.query_index`) and rare-token intersect chooses the windows worth aligning. Smith-Waterman still localizes the citation; the index only chooses which windows to localize on. If the optional Rust extension is missing, or you supply a custom tokenizer or segmenter, prepare falls back to Python candidates with `inverted_index=None` and no `rust_corpus`, and `_select_candidates` falls back to lexical selection.
 
 When an embedder is provided, `_add_embedding_candidates` can add non-index windows to the candidate set. Those extras still need Smith-Waterman to produce a `Citation`. Rust prepare still runs in that case — the embedding index is built on the prepared candidates. The full pipeline is in [How It Works](how-it-works.md). The embedder-specific behavior is in [Embedding Retrieval](../advanced/embedding-retrieval.md).
 
@@ -141,7 +155,7 @@ When an embedder is provided, `_add_embedding_candidates` can add non-index wind
 
 Two paraphrasing paths let spans that would otherwise overflag to `"unsupported"` still emit a `Citation`.
 
-Content-word overlap on the candidate passage can emit a citation when sequential Smith-Waterman coverage is low. Grounded how-to and news paraphrases that share content words in different order are not dropped just because the alignment score is low.
+Content-word overlap on the candidate passage (`content_coverage` over non-stopword answer tokens, with multiplicity) can emit a citation when sequential Smith-Waterman coverage is low, as long as content coverage is positive and meets `min_answer_coverage`. Grounded how-to and news paraphrases that share content words in different order are not dropped just because the alignment score is low. Stopword-only hits do not count.
 
 Structured field:value sources (Data2txt hours, amenities, and similar) get a second Smith-Waterman pass per matching candidate with `gap_score=0`. Faithful rewrites of known fields can land on `"supported"` or `"partial"`. Invented fields stay `"unsupported"`.
 
@@ -163,7 +177,7 @@ results = align_citations(
 )
 ```
 
-A custom tokenizer or segmenter disables the Rust inverted-index fast path: `from_sources` leaves `inverted_index=None` and candidate selection falls back to lexical prefilter. Smith-Waterman still runs on whatever the fallback picks.
+A custom tokenizer or segmenter disables the Rust prepare fast path: `from_sources` builds Python candidates with `inverted_index=None` and no `rust_corpus`, and candidate selection falls back to lexical prefilter. Smith-Waterman still runs on whatever the fallback picks.
 
 ## Custom Sources
 

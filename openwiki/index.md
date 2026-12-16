@@ -4,8 +4,8 @@ okf_version: "0.2"
 
 # Files
 
-- [Cite-Right Wiki Quickstart](quickstart.md) - Agent-only routing map for the documentation tree under openwiki/. Indexes the 16 public pages and the 2 agent-only pages under openwiki/testing/, lists the public-vs-agent split, and points new agents at the right entry page (openwiki/index.md for reader questions, openwiki/concepts/how-it-works.md for pipeline work, openwiki/testing/contract-tests.md for Rust parity work).
-- [openwiki/](README.md)
+- [Cite-Right Wiki Quickstart](quickstart.md) - Agent-only routing map for the Cite-Right documentation tree at 0.5.0. Indexes the 17 public content pages plus Home, the 2 curated pages under testing/, the tree README, and the docs-only upgrade guide, and routes reader, pipeline, configuration, Rust-parity, and test questions to the right entry page.
+- [openwiki/](README.md) - Agent-facing map of the generated openwiki/ tree — the public-vs-agent-only split, how agents should use it, and how public pages reach docs/ for GitHub Pages via scripts/publish_openwiki_to_docs.py.
 
 # Directories
 

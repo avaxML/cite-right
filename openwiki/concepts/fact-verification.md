@@ -4,16 +4,24 @@ title: Fact Verification
 description: Claim-level verification with verify_facts — how SimpleClaimDecomposer and SpacyClaimDecomposer split answer sentences into atomic claims, how FactVerificationConfig thresholds map to verified/partial/unverified status, and what FactVerificationMetrics and ClaimVerification return per claim.
 tags: [fact-verification, verify-facts, claim-decomposition, simple-claim-decomposer, spacy-claim-decomposer, claim-verification, fact-verification-config, fact-verification-metrics, atomic-claim, partial-coverage]
 verified:
-  - by: openwiki/0.4.0
-    at: 2026-08-26T03:32:47.432Z
+  - by: openwiki/0.9.0
+    at: 2026-12-16T03:18:30.098Z
 sources:
   - id: openwiki-source-0d7249770abeac51acffd6d9
     resource: repo://src/cite_right/__init__.py
   - id: openwiki-source-c2258de3abef6fc5c0b37b70
     resource: repo://src/cite_right/claims.py
+  - id: openwiki-source-b3431af41a97a9253d6038b0
+    resource: repo://src/cite_right/core/prepared_corpus.py
+  - id: openwiki-source-32f69dac67cf7ab0d63041c2
+    resource: repo://src/cite_right/core/results.py
+  - id: openwiki-source-5efe25e83718d5c05dbced26
+    resource: repo://src/cite_right/core/span_support.py
   - id: openwiki-source-9046040d0bcf7862617b852f
     resource: repo://src/cite_right/fact_verification.py
-generated: {by: "openwiki/0.4.0", at: "2026-08-26T03:32:47.432Z"}
+  - id: openwiki-source-5b90716cf19f71404fb5a027
+    resource: repo://src/cite_right/hallucination.py
+generated: { by: "openwiki/0.9.0", at: "2026-12-16T03:18:30.098Z" }
 ---
 
 # Fact Verification
@@ -85,7 +93,7 @@ A `Claim` is a frozen Pydantic model with `text`, `char_start`, `char_end`, the 
 The decomposer requires the spaCy extra. Install it and the model before constructing one:
 
 ```bash
-pip install "cite-right[spacy]==0.4.0"
+pip install "cite-right[spacy]==0.5.0"
 python -m spacy download en_core_web_sm
 ```
 
@@ -122,7 +130,7 @@ verify_facts(
 ) -> FactVerificationMetrics
 ```
 
-`sources` accepts the same forms as `align_citations`: bare `str`, `SourceDocument`, or `SourceChunk`. Plain strings get auto-assigned ids (`"source_0"`, `"source_1"`, ...).
+`sources` accepts the same forms as `align_citations`: bare `str`, `SourceDocument`, or `SourceChunk`. Plain strings get auto-assigned numeric-string ids (`"0"`, `"1"`, ...), so a string source's citations carry `source_id="0"`, `"1"`, etc.
 
 `answer_segmenter` defaults to `SimpleAnswerSegmenter`. `source_segmenter`, `tokenizer`, and `embedder` are forwarded into the per-claim `align_citations` call. `backend` follows the same `"auto"` / `"python"` / `"rust"` rules as `align_citations`; see [Rust Acceleration](../advanced/rust-acceleration.md) for the fallback semantics.
 
@@ -203,9 +211,9 @@ The `Claim.char_start` and `Claim.char_end` are offsets in the original answer s
 
 A claim's status is driven by the per-claim `align_citations` run, exactly the same pipeline that powers sentence-level status. That means:
 
-- Status is set by the best exact `Citation`'s `answer_coverage`, not by embedding similarity. A high embedding score that never localizes is `retrieval_support`, not a `Citation`, and does not flip a claim to `"verified"`.
-- Contradiction (negation, number mismatch, leftover n-gram slot, entity swap) on the candidate passage is what makes a span `"partial"` in the alignment pipeline. `verify_facts` reuses that signal: a claim whose best citation exists but contradicts the claim text lands in `"partial"`, not `"unverified"`.
-- The default `verified_coverage_threshold` of `0.6` matches the default `supported_answer_coverage`, so a claim with the same per-claim alignment as a sentence-level `"supported"` span also gets `"verified"`. See [Citation Alignment](citation-alignment.md) for the citation pipeline in detail.
+- Status is set by the best exact `Citation`'s `answer_coverage` component (the highest-`score` citation returned by the per-claim call), not by embedding similarity. `verify_facts` reads only `span_result.citations` from each `SpanCitations`; a high embedding score that never localizes stays in `retrieval_support`, which `verify_facts` does not collect, so it cannot flip a claim to `"verified"` on its own. Note the asymmetry: `align_citations` picks its primary citation by a different sort key (score, then source order / position), so the "best" citation for span-level `"supported"` classification and the best citation for claim-level `"verified"` can differ when scores tie.
+- Contradiction (negation, number mismatch, leftover n-gram slot, entity swap, temporal polarity, control-target) still shapes the underlying alignment: when the primary citation contradicts the span, `align_citations` marks that span `"partial"` with reason `"contradiction"`. `verify_facts` does **not** read that `SpanCitations.status` / `status_reason` — it re-derives status purely from the best citation's `answer_coverage` against the `FactVerificationConfig` thresholds. So a contradicting claim with high coverage can be `"verified"` here even though the same text is `"partial"` at sentence level; to surface contradiction in `verify_facts`, read it from `align_citations` directly via `span.status_reason` / `span.contradiction_checks`. See [Citation Alignment](citation-alignment.md) for the pipeline in detail.
+- The default `verified_coverage_threshold` of `0.6` matches the default `supported_answer_coverage`, so a claim whose best citation clears the same coverage bar as a sentence-level `"supported"` span also gets `"verified"` — subject to the contradiction divergence above. See [Citation Alignment](citation-alignment.md) for the citation pipeline in detail.
 
 ## When To Use verify_facts vs compute_hallucination_metrics
 
@@ -215,15 +223,15 @@ A claim's status is driven by the per-claim `align_citations` run, exactly the s
 
 `verify_facts` is the right tool when you need to point at the exact claim that failed. UIs that let users click on a flagged sentence and see "this part is supported, this part is not" need the per-claim offsets and texts. Pipelines that rewrite a single unsupported claim and resubmit need the per-claim granularity. Logs that need a list of the unsupported assertions need `unverified_claims`.
 
-The two share the underlying `align_citations` output, so running both on the same answer is not a doubling of work if you already have the `SpanCitations`; for one-shot use, calling `verify_facts` once and reading the metrics is usually simpler than calling `align_citations` and then `compute_hallucination_metrics` separately.
+Both surfaces run the same `align_citations` pipeline, but `compute_hallucination_metrics(span_citations)` consumes a `list[SpanCitations]` you produced with a separate `align_citations` call, while `verify_facts` runs its own per-claim `align_citations` internally (rebuilding the prepared corpus for every claim) and returns `FactVerificationMetrics`, not `SpanCitations`. There is no shared-output shortcut: `verify_facts` cannot reuse an existing `SpanCitations` list, and its metrics will not match a hallucination rollup of a sentence-level run (different granularity, different best-citation pick, no contradiction/alias content-coverage gate). For one-shot use, pick the surface that matches the question — an aggregate groundedness rate or per-claim verdicts — rather than calling both.
 
 ## Installation And Dependencies
 
 `verify_facts`, `FactVerificationConfig`, `FactVerificationMetrics`, `ClaimVerification`, `SimpleClaimDecomposer`, and `Claim` are in the base install. `SpacyClaimDecomposer` is in the base install too, but constructing one needs the spaCy runtime and the named model. See [Installation](../getting-started/installation.md) for the full set of extras and the Python version requirement.
 
 ```bash
-pip install cite-right==0.4.0
-pip install "cite-right[spacy]==0.4.0"
+pip install cite-right==0.5.0
+pip install "cite-right[spacy]==0.5.0"
 python -m spacy download en_core_web_sm
 ```
 

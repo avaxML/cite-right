@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:90fe019cabfde9b12622bff3d03e009c43a9bb58977c1f0f76a81911ce25577c",
+  "pageVersion": "sha256:84b7a56189b4652be5fb90f5ffcd78c98d570622fc1bc1ebc213f8d4c9748d1e",
   "claims": [
     {
       "id": "claim_cf77c45560ff470d9b89d3fab92977ff",
@@ -38,7 +38,7 @@
     },
     {
       "id": "claim_57bddf82a4a34c9c9cf0f97960d3d279",
-      "statement": "The capability check for the multi-span evidence path is hasattr(_core, \"align_pair_blocks_details\"); the same check runs at RustSmithWatermanAligner construction time when return_match_blocks=True and raises RuntimeError with a rebuild message if the entry point is missing.",
+      "statement": "The conftest capability probe for the multi-span path is the single-symbol check hasattr(_core, \"align_pair_blocks_details\"); RustSmithWatermanAligner construction is stricter, requiring both align_pair_blocks_details and align_batch_blocks_details when return_match_blocks=True (both align_pair_details and align_batch_details otherwise) and raising RuntimeError with a rebuild message if any is missing.",
       "evidence": [
         {
           "resource": "repo://src/cite_right/core/aligner_rust.py#L42-L64",
@@ -62,45 +62,57 @@
     },
     {
       "id": "claim_644263c231b24ae391fa88b73664e3c6",
-      "statement": "Some optional-dependency test files do not use the conftest decorators and instead call pytest.importorskip at the top of the module (tests/test_tokenizer_tiktoken.py for tiktoken, tests/test_tokenizer_huggingface.py for transformers and tokenizers), and tests/test_citations_embeddings.py and tests/test_multilingual_content.py add an extra CITE_RIGHT_RUN_EMBEDDINGS_TESTS=1 opt-in on top of the sentence-transformers package check.",
+      "statement": "Some test files gate optional dependencies without the conftest decorators: tests/test_tokenizer_tiktoken.py and tests/test_tokenizer_huggingface.py call pytest.importorskip at module level; tests/test_status_reasons.py calls pytest.importorskip(\"cite_right._core\") only for its rust backend parameter; and tests/test_citations_embeddings.py and tests/test_multilingual_content.py add a CITE_RIGHT_RUN_EMBEDDINGS_TESTS=1 opt-in on top of pytest.importorskip(\"sentence_transformers\") and model-load skips rather than using requires_embeddings.",
       "evidence": [
         {
-          "resource": "repo://tests/test_citations_embeddings.py#L1-L15",
-          "version": "repo-lines-v1:sha256:c3bdcd177660a4d7824ac3d4fa6105bdccf6ad351bfab1cc867d5ac3bab02cef:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjdhZGZmNTI0ZTA2MTYwMjJlYWRkOGY0YWYyMWEwNzc4YjI5ZmM0Yzc3YmRmZWZkMWFmY2UyY2JmNWU0YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiYjY0NThmYzM1ZDhhY2U5ZTUwNTU4N2FlNTM3NTdlNWM3NGUzZGQ1ZjEzMmFhZGEyNmMwNjQxNzQ4NDQ3NmUifQ"
+          "resource": "repo://tests/test_citations_embeddings.py#L11-L26",
+          "version": "repo-lines-v1:sha256:a34138144a1a48d85efde98e6d3451b9cf237ac723defc03fea84d8778591c6a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NGNhYTAzYzUzNGY3ZTMyZTYwY2NjYWY2NDRkNGQ2MjM3Njk3YTIyMzZlODJhMWFkNjU4ODM1ODI3ODAxOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2MTUyMTVkZTIzMWZiMWNkMTc5NzJjNmU1NjRkNGI4OWRiMGY5Mzc2ZGQwNWNiY2MwNWNjZTA3MjJjNTc2NDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNWYxZWJiZmYwOTEzMTZkOGU0ZjJjN2ExMmJhZWM4YmE3MmY0NzJjN2QyYzAwMDUwZGJmMzFjYjg3MDAxMWYifQ"
         },
         {
-          "resource": "repo://tests/test_multilingual_content.py#L905-L915",
-          "version": "repo-lines-v1:sha256:745238350f3d7b28e65766616a3053255ca0988043aab861fc67c1680e061b5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYWFkMDVmOGMzNWE3M2U4MGJiY2NmYTI1OTAxYmFjMmQ3NzBmNzVkYTE2NmI3OWIwODA2NWQ2MDkyM2IxYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1M2FlZGRmYzljY2IyNmY0YmE1MTc4M2EyYTVjYjBmNThiYWE0NTE4M2E0OTMxN2YxZTdmMDA4ZTI2ZjZhYjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNjk5NmZmZDMwOWIyY2Q1N2I1Mzc0M2QxZTgwNzc2NTA3NWNjM2FhNmI3Mzg4NDMwZDExZTdkNjBkNTk5YzUifQ"
+          "resource": "repo://tests/test_multilingual_content.py#L884-L916",
+          "version": "repo-lines-v1:sha256:f37c2c1c2eea3b52972418366c7d473e2d69ea447170d0f5b9246d2f16cceb5b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlNDVmZTE2ZDk1Yjg1OTg1M2E5NGNmNDUxNzYwZDQwMDRmNGY4YzMxYTI0NGNjNTNmNjRhZDQxMjJhZTdiNjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0YjhjZjEyY2Y3NmRkYWY3ZWY5OTAwZWM1NzRlMDVmZjIyNjQ0NWY1MDY2ZjhjZWM2NTc1M2NmZWExN2NmZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ODMwYjlkMzgxZTNhZTQ1MzEwMmJkZTUwY2E4OGQ2NWMwOGMxNDE3N2RiZGViMzFhMGVkMmM0MjBmM2Q0ZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjNGY5MWVmNTk0ZmE4NjQ1ODM5MzliNTczOTQ3ZGViM2E4NWNlNWE4NjhiYTU1NzVhNjEwZTk4NWE1YWMwNDYifQ"
         },
         {
-          "resource": "repo://tests/test_tokenizer_huggingface.py#L1-L10",
-          "version": "repo-lines-v1:sha256:903c9f6d61fb736f07e72198fd305d98180cd7ff59232d56d807cdf426552702:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkZjZmNGUwYzg2MzNmM2IwMzYyMjA5OWEyMTY0ZTMxNjlkZjM1YWE0NjNhNDA5YTliMDZjNzAzNGQxYTE0Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MjljNjgxYjViOGUxOGVhZGFmZjNhYWI5YmFjNzMyMmViYzQ5OGRiMjkwMmNiMDllZDJiMzYwMjFhZjE0ZTkifQ"
+          "resource": "repo://tests/test_status_reasons.py#L34-L40",
+          "version": "repo-lines-v1:sha256:923dc09ae6c60ad8e50cfc30710f80e93426d85f6560ba91ac8388917c01b068:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTFiYTQ3MjUzYzM5OGQ1NGZjYzYxOGNjODQ5YTZhZjRlZDM4MjM1MjhlODlhMTQ3Yzk4ODJmNGI0NWVjNTE4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTc5NmMzMTRmZTg1MzMxOGFiMWU2YjUyMTkyYmMyODMxNjhlNDI1NzM5MGU2MTZmNDUxMjA0OGUzYThlMmNhMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzMwNmViOWUwMjg5MTk2N2Y0ZTlmNjgwNjkzNTg4OWNlYjZkYWZjYjQzODJhN2FjZTRhM2QyZTdlYjE2YWQyMiJ9"
         },
         {
-          "resource": "repo://tests/test_tokenizer_tiktoken.py#L1-L10",
-          "version": "repo-lines-v1:sha256:901e172252047d18285b9b06dcdec858e0f0b2dbf11122c9659941fe4cf3963d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNzc3OTk0ZmNkMzJkYzU2NmQ0Y2ExZmVjN2EzYzA1ZTUxMjMyYWQyODgwYTE5YzE5OTEzZWFmZWM2ZGU2NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjMzcwODdkNmMyZTExMjMyOGMzYmUzMWI5ZTkyOTM0YWNkNjJiODUxNGE3ZjQ0NWRjMzNlYjlhNDYyMjA3MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMzY5MGJhYWVhNjczZWUxYzFhYzA5YzU0MmU0NDUxZDliMjNkNzUwYzJhNzg3MzAyYzAzOTU3MjNkOWUzYmMifQ"
+          "resource": "repo://tests/test_tokenizer_huggingface.py#L1-L8",
+          "version": "repo-lines-v1:sha256:71aedf115f8fb9fe8e5444010f5e91325930811874c2e0bcb205a9ef2f581dff:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRmNmY0ZTBjODYzM2YzYjAzNjIyMDk5YTIxNjRlMzE2OWRmMzVhYTQ2M2E0MDlhOWIwNmM3MDM0ZDFhMTRjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGVjM2I3OWFlMjE1ZDk3NTBiYjEwZWEwYTI3MGY4Zjg0NzljZDAxODdhYmFmZmZhOTYwYjlhM2NiMTcyZjEwNyJ9"
+        },
+        {
+          "resource": "repo://tests/test_tokenizer_tiktoken.py#L1-L6",
+          "version": "repo-lines-v1:sha256:34375200c750bf9173e0455af9fa2c7a0a86125fada39de1145e9bbf33437053:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjE3Nzc5OTRmY2QzMmRjNTY2ZDRjYTFmZWM3YTNjMDVlNTEyMzJhZDI4ODBhMTljMTk5MTNlYWZlYzZkZTY1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzY0MTY0YjZkZjczOTVlYTkzMzhkZWNkYmY4MTAxM2VmZTZiNmYzNDlhYzM5MDAzNzRhNGY3ODY4OGZkMjc3NyJ9"
         }
       ]
     },
     {
       "id": "claim_6d46f6bd764d48b591223e6e7de19e98",
-      "statement": "requires_rust is the most widely applied decorator and is used by tests/test_alignment_rust_parity.py, tests/test_inverted_index.py, tests/test_rust_prepare_with_embeddings.py, tests/test_paraphrase_support.py, and tests/test_citations_api.py; requires_rust_blocks is narrower and is used by the multi-span evidence and align_pair_blocks_details tests in tests/test_alignment_rust_parity.py and by tests/test_citations_multi_span.py.",
+      "statement": "requires_rust is the widely applied Rust gate, used across tests/test_alignment_rust_parity.py, tests/test_inverted_index.py, tests/test_rust_prepare_with_embeddings.py, tests/test_paraphrase_support.py, tests/test_citations_api.py, tests/test_paraphrase_alias_fixtures.py, tests/test_tokenizer_rust_parity.py, and as a pytest.param mark on only the rust parameter in tests/test_backend_status_parity.py, tests/test_citation_support.py, tests/test_contradiction_detection.py, and tests/test_term_aliases.py; requires_rust_blocks is narrower, used by four tests in tests/test_alignment_rust_parity.py and by the multi-span backend-parity test in tests/test_citations_multi_span.py.",
       "evidence": [
         {
-          "resource": "repo://tests/test_alignment_rust_parity.py#L1-L201",
-          "version": "repo-lines-v1:sha256:53fbb8b57e85148c82bde1c431a9f0cb95aa88044c2ec02c46a37e4576a79170:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmYWFhNmIyYjQ5NWM3NTYzM2M5NThiNThhNjUzNWJkNjU1OGE0Y2JkMGYyNDg3ODQzMGQwYzc4OWQ4NDg2ZmFjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlZGFlNTg2YTUxNzEwMTMyYTU0NDg1OTVkNjA5ZmJjNTkxNTdkMWI4N2RmMWEzZmJkM2RmNmQ5OGYxMWI5N2JkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzYWFhZjUwMDJhOWE3Y2QzZDdmZDg3ZGUyYmE3Y2Y3OGYwNzE2NjEyYzU4YWU4Y2MzOThlOGVlMTVhNDZlYzI5In0"
+          "resource": "repo://tests/test_alignment_rust_parity.py#L33-L201",
+          "version": "repo-lines-v1:sha256:1e66a235c7dd52422c772339efd31855817e11ff5f01f64ac0ac0d9d3182201d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZGFlNTg2YTUxNzEwMTMyYTU0NDg1OTVkNjA5ZmJjNTkxNTdkMWI4N2RmMWEzZmJkM2RmNmQ5OGYxMWI5N2JkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlZGFlNTg2YTUxNzEwMTMyYTU0NDg1OTVkNjA5ZmJjNTkxNTdkMWI4N2RmMWEzZmJkM2RmNmQ5OGYxMWI5N2JkIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI4Y2M0YTdkMWNjNzk2YWJhM2U0NjcyMzMyN2Y1MTdlOWY4MTE5ODJkMjUwZjA3MDI5ODZlNGI1NzY0YWQ5NTg5IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIzYWFhZjUwMDJhOWE3Y2QzZDdmZDg3ZGUyYmE3Y2Y3OGYwNzE2NjEyYzU4YWU4Y2MzOThlOGVlMTVhNDZlYzI5In0"
         },
         {
-          "resource": "repo://tests/test_citations_multi_span.py#L1-L130",
-          "version": "repo-lines-v1:sha256:12f8d46501190410099185828c7d580fc6c264c8551207d77ea437c7db02e6e8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYzE5ODVkNmVjZjhmNzBkNmZjZGJkOTI0NDc2MGFhOWNhM2UxYzE5ZDZjN2JmNWNlYjU1NmJmMDM5ZDMwOWQ1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxMzFhZjc0MDQ0YTFlYWMyZmExNDJlMDgzNGU5OTIyZmRmZTMwYzliOTA0YmFjNzI0NDNhNzI3YTUwMzM4MWQ4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiYTNhOWFjODMxNDkwZmM2Yjc3YmE4MjYxYTE0MGJhYWNlNWQ0NGJiZjFlNjI1MDJmNWFhZmY2ZGZhYzFhMDk0In0"
+          "resource": "repo://tests/test_backend_status_parity.py#L115-L125",
+          "version": "repo-lines-v1:sha256:7af4747d113dce6e4a7464ab55f92a320e6e2ab56386b8205d587ca412474586:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYmM4ODFmOTM1NjA3ZDYxMGYxM2Q5MzRmOWVmMDU0NGM3NjcwM2JlZjIwNTdiNzczMDA4ZTUyN2I0M2QxZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwY2ZiMzdjYWY1MWRlNmE3Mzg3YTk3OGI5NmViODQzY2I0MGZkYzQ3YmJmMTlhYWFkOTBmMWNkOTIwMjkzNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4ZjQ4ZGRkNzhhYzY2ZjBhMDhjNzdkYWE5ODU4MWQxZDQ0YTZhMWU5ZWFhNzM4MDNmZWNkMWIwYmFhZjA2MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhNThlZDAyZWJjNDI4YjIxZTE5MGU3Yjk5MTM5Y2ViZDBiMjcyYTUxYTk4MjZkODFjOTc0M2U1M2ZlZjc0OTYifQ"
         },
         {
-          "resource": "repo://tests/test_inverted_index.py#L1-L200",
-          "version": "repo-lines-v1:sha256:1bfecfcb286730711620313ce5eadc9eb8c53baac8a7885b12904239b954ceaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmY2YzMjBiNmU4NzAzYjgzNTM3MDFiMjA0ODY4NWNlODVlOTM5OGYwZTU0ZWZjYzZiZDY4NWEwZTQ2YWQ2OWViIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhNjE0OGMzYzY4NmRhODMwZTVmMTI4MzQ0MzczNTE3ZTIwMmQxMGYzM2NlN2Y0YmM5YWUxOWNhMGZmODAxZDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI2YTNjYzc5OTA0Yzg5ODIzNDJiYmRhNTc2NGE4MTg0ZjU3ZDA5ODcwMWE5NmEzYTM0Y2M4NDliMGQ4Yjg5OWZlIn0"
+          "resource": "repo://tests/test_citations_multi_span.py#L126-L135",
+          "version": "repo-lines-v1:sha256:4722ce72d2b6213101731a2ecc0bc38e15907d25bd6e8ad87ae0b1ccd11ec57c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZTFkNzdkNzI5YWIzNWQ2MjdlODU3MWQ5MDZkMDcwY2UzY2JkM2JhYzk4ZDlmNjZmN2U0YjkwMWZiOTdmZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzYTMyYTBmN2MzZjg3ZTdiY2FiMmVhZGExNTk5Y2VjMzE5OWM4NDIyZTY4M2M1ODE5OGUxZTZmMTM1NmY4MWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3YzE0N2QwYmI2YzlhNDMyNjE1ZWQ3ODQzMDM2YjExMTJiYWI3M2FhZWRjNzBiNGNjODk0NDNiMmE4YzlhZGMifQ"
         },
         {
-          "resource": "repo://tests/test_rust_prepare_with_embeddings.py#L1-L210",
-          "version": "repo-lines-v1:sha256:44906e3b8dd858ffe0e2e7141db0808b55733f854dd9e444281bb9042768e692:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3M2I5Njg4OGE4MTRjZTg4NGJkMTk4MmQ0NzE0YzlhNjY1YmQ5YTQ4MDE2NDE3NTJhN2E4YWJkY2NiOWMxZjNlIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhZGQyNDQ1ODJiNmZiMDNkMjNiODQxNWFiZWNkMzQ2YjBjOWY0NjZiNmY3NTJiMDY4MTg5Y2U3ZTlhMmRjMzUwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NzJlNGZhZmVjN2FiMzFkZWI1NmUyMmYxN2JhNzljMDIxOGQ3ZDA2MDc5ZGZmY2QzOTI0MDc2NzIzMGFhOWIzIn0"
+          "resource": "repo://tests/test_contradiction_detection.py#L257-L260",
+          "version": "repo-lines-v1:sha256:b6bcc6d8985673b35b8704e62732331bd76c347a10b7cbb3c157e76a035d5fe7:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYzNDU4M2E1OTg3NjdiZjU2YWVmZWI2NWUyMDMzYTE2NTFjYzRjOGQ3ZTZmMGFmM2U1Y2ZkMzI5M2Y5MzNiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYzNDU4M2E1OTg3NjdiZjU2YWVmZWI2NWUyMDMzYTE2NTFjYzRjOGQ3ZTZmMGFmM2U1Y2ZkMzI5M2Y5MzNiMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNlODgwZGQ5OTMwZDk5N2U3YjJkNjIyMTNjMzEyZjFlNjM5Nzg3NTIyOTMzNzdkZmUwMzU5N2QyY2EyYTAyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDliNTIwZWQ0OWM0YTliZDU0NDE0MWVjZTUxM2MxMGJhZjlmZDhjODQ5YjBjMzFiNGQ1MThmNWQ5YTUwNjNlNyJ9"
+        },
+        {
+          "resource": "repo://tests/test_paraphrase_alias_fixtures.py#L63-L70",
+          "version": "repo-lines-v1:sha256:9538001820ffa514074691f9f03c45f0f28bb1a66b6e332c669a901d286f38ab:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWYzNDU4M2E1OTg3NjdiZjU2YWVmZWI2NWUyMDMzYTE2NTFjYzRjOGQ3ZTZmMGFmM2U1Y2ZkMzI5M2Y5MzNiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODYzZjIxOTQ2NGUxMzRlZjE5M2JhODJjM2E4ZDU2OTkwZWY2NWEzYjViNTExNTAwNmY5ZDBkNWZjMWZlZjM1NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2VlNjhlMjgyMjI0NThmMDE1M2U2NzMxYmQxYmY2Y2NlNWI2OTNlNDA3ZTRkNGU5MDY3ZTZjZGZlZDBiN2U4OSJ9"
+        },
+        {
+          "resource": "repo://tests/test_tokenizer_rust_parity.py#L108-L115",
+          "version": "repo-lines-v1:sha256:aa1ba57ba3211d1b4ddad3650e16ea407229c45782731efc0a83ae7aebd0927a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY0MGEyNjY2ODZmODcyMGU3YmE4NGE5YTE1ZWVjMWE3ZjNkMDU2NzUwZjdhNTUyODQ1N2MyYjJjMTk5N2IyZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2VhMTAxMjllMmJmMGYwMGJiZjRhYjI1YWIyNTY0ZWVjNTgwNjIyMTcwMDI3N2Y3ZjY3ZmM1ODBlNWJmNmEyNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmIyNWUwMWRiNzIyNjFjZGE1MTVlZmFkYTZiMzhjM2M0ZjJmZGUzMDQwMDVmODJmMTcxMTI2MWFmYTY4MjllNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzVhNzZhMzdiZjY0MTljOWZjMzRhMjk1YWZjY2ZhZjgwMjg2OWI5MTBkYmJjZDFmMmFjZjljOTM4NDJiZDFkZCJ9"
         }
       ]
     },
@@ -120,21 +132,83 @@
     },
     {
       "id": "claim_c963de9846434b93becb7aa339bec46e",
-      "statement": "The Rust extension entry points that tests in this repo depend on are exposed in rust_core/src/lib.rs, including align_pair, align_pair_details, align_pair_blocks_details, align_best, align_best_details, align_batch_details, align_batch_blocks_details, align_topk_details, rust_tokenize_and_prepare, and rust_build_citations_fast; the absence of align_pair_blocks_details in an older abi3 wheel is the case the rust_core_with_blocks capability check guards against.",
+      "statement": "The cite_right._core module registers in rust_core/src/lib.rs the functions align_pair, align_pair_details, align_pair_blocks_details, align_best, align_best_details, align_topk_details, align_batch_details, align_batch_blocks_details, rust_tokenize_and_prepare, rust_align_batch_candidates, and rust_build_citations_fast, plus the classes InvertedIndex, PreparedCorpus, and AliasRemap; align_batch_with_match_blocks is an internal Rust helper, not a Python-exposed entry point. The rust_core_with_blocks capability check guards the case where align_pair_blocks_details is absent from an older imported build.",
       "evidence": [
         {
           "resource": "repo://rust_core/Cargo.toml",
-          "version": "repo-file-v1:sha256:7624cfdebb94a5757a882917d8295c13b17233d19627f9590ee0af377c6d9bad"
+          "version": "repo-file-v1:sha256:14e7a563d53de5901bf8bfdcaed0d139ac5f5bc95be151d3ecc75cbc73f9cecf"
         },
         {
-          "resource": "repo://rust_core/src/lib.rs#L1-L450",
-          "version": "repo-lines-v1:sha256:07dbfb2ae43aa3478b4563e938647e02ac13cf6d4adb285429efd5fdc23cef6b:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2YWRjNTNjYjljYmQwOTFhMWVjMTNmNTMxZDVmOWNjNjRiNzBjMzY1YjQ2ZWQzY2ViNjFkNjg3MmNhZTU5NmE2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MjA3MGE2MTU3OWQ2NDA1ZWU3YjA3OGFhYjcyYTA5YzgwM2MzZjRkNWM1OTc2YWE1ZGY2NDAwMTE5ZTE1OTg2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0NDQ1ZTY3MTRlOWVlYzQzMzQ4MDY4MzhmNmZkNWNmY2JhZGYwODUwODQ1NWNiMGQ1NzViMTVhMjIyYjViZDU3In0"
+          "resource": "repo://rust_core/src/lib.rs#L545-L560",
+          "version": "repo-lines-v1:sha256:7f20ca0819b3bcc1e4580e56198c341e60ec765860d186240c15ec03784f5f6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxNjE0YWUyYmU4MWYxM2Q5MmYyN2NjMTFmNTMxODBkYmRkOTFlNDQ1NWY0Y2ViYTEyODhmYTk4NTY0YjNiMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2NzU1Y2E5YmU3MGJhMzBlZWM2Y2Y5OTliMWM1MGNkYzZiNDFhZTg3YmUzYmJmYTUyMTJhYmVhZmIyOGZiZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/_core.pyi#L210-L268",
+          "version": "repo-lines-v1:sha256:dc9f7d620a5efc4dd10fec04bb2b756ce0e46ace177014932d44d3548099a328:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ODFiYzFlYTgxYjZkNTA1YjMzMGI2ODAzM2FlNDg2YmVmZmIwOTI5YzBiNmZlZTA2NWRjOTUyNDAzYzg4ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkNzVlNzI5OTZiNzRmMGYyMjRhYTQwYjQyYTAzOGVhN2IyM2RjMDYzNTgzYmNhNTQ2NjJhZmRiZWQ2N2ZhYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0YWVjOTExMTU3MmU0NGFiNTg3OGI0MzMzNjZjNjYwMzZlMGI0MGI3MmNkMTU2Mjk3NDYyM2E3OWI2YTc3MGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_457312845a4f4d2d8563760cc15be3a9",
+      "statement": "The seven registered markers gate tests only through selection (-m expressions) and --strict-markers vocabulary: no current test applies @pytest.mark.rust, @pytest.mark.spacy, or the other marker names to itself, no pytestmark or collection hook converts a marker into a skip, and no current test is marked slow. Skipping is done by the conftest skipif decorators, by fixtures calling pytest.skip, by module-level pytest.importorskip, or by environment opt-ins.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L65-L73",
+          "version": "repo-lines-v1:sha256:00a473c50e8f794131fb389a223c34529b24198bbc807b4401fea89d0917e7d0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODY3NmU2NDE0NjVhNjU1MWU5ZTljZmZkN2ZhYTFlNmE0MmY5YjcyNDgwOTgxM2M5MDNkN2VkY2I1MmYzMDA2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBmMGE4OGM3YTdjMjI0OTIyNWU0MTE1YWQyZTlkNjljZmFiMDlkMmU5YmM3ZDg2ZjBkMDFlMGExZmExNDc3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjMzMWZjMWM0YmEzMTBjNmFkZTIxNmQ5MDE5YTY0YWJhNDk1ZjEzZDcyMmZkYmFiM2Y3ZjA1M2ExMjgyYzM1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWM3MDk1NzM4ZDBiNTgzZmY1NDI0Mjk2Y2Y0NGYzMTMzMTczOGQ1ZDJmMjI4ZWI3MWJhY2JhYTQ1ODc3YmFhNSJ9"
+        },
+        {
+          "resource": "repo://tests/conftest.py#L23-L31",
+          "version": "repo-lines-v1:sha256:650bb5833ebdb57a222b759dd56d062679b34a529dc957a44c222b6dea93419c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTFhODA4NzYyYTRiMDI5ZDE0ZDlmMWE5MWZmZWRlN2FhYTU5YzU3MTJjMmY2M2UwYTJkMTllZjc3NTUyZmNiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2E3ZmY3ODA4N2NlMjFlODhkNDNmZDdiNzhiYTk5YTlmNTRmY2VhMTZmYjBmZWNiNmMxZDJjZmRhYWZjOWU0MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE5YjJhYjc3MzZmMjljYWI1N2RiNmIxZTMxZWU2YmEyZTFiY2EyZDQ3OWZiMTA4MTQ1N2VkMTUxZTI0ODFlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM3ZWQ1MjRjMzEzMDg4ODVlMTM4MjUyYjkzZjVlNWU1NTllNTQ4ZTkwODNkN2QxYzBiZDkyOTg1N2YyN2I1MiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f5f10b05a314b5a89878d64af7ce4d7",
+      "statement": "In the current suite only tests/test_alignment_rust_parity.py takes the rust_core / rust_core_with_blocks fixtures; most other Rust tests take no fixture and are gated by @requires_rust (sometimes as a pytest.param mark) while driving the public API via backend=\"rust\" or PreparedCitationCorpus.from_sources(use_rust=True), which reaches rust_tokenize_and_prepare and the native builders through src/cite_right/core/prepared_corpus.py and src/cite_right/citations.py.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L15-L22",
+          "version": "repo-lines-v1:sha256:1da9d4bf6f18e9c50cb77d4035032c471c71076bfc3d4afc44fae7c79b10bddd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDMzMjM1NjEyNjc2MmFkZmYwMWQ5NWZiMGU1ZGNkYTdhMmZjZGJiMDA5NmE2OGI4NzhhMDcxNDRlY2I3NjA1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRmYzFjNDliOTk5ZDhiNDAxOTkxM2Q1MzYwM2RkOGJhMzhmZTJlNDlkZGMwNDA1ZWIxZjhjMmU3YjhiMDg4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzE1NTk1NTBlYWNmYzUxZmY2Mjg5MjAyNzliOWFlY2I4ZDJjOWEyYmY2MTYwM2U1YWM2ZmY2ZmE1M2Y5OGMyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGZiODNkMDViMDdkNDJlMDVjNzVlZDcyYjJjYmVlNTc3ZTg1NGY1ODUxMGQ2OGY3ODM3ODNlMmQyYjU3ODExNiJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L34-L45",
+          "version": "repo-lines-v1:sha256:55681db60787d1193525b8a8960582213765c975d2c65173089d339e7cd7ff1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYThiYmM1MmJmMWFiMzAyNmFlYjM0NzFlMDY4NDcyNTliZGJhMzAyZDlmZGIwMGU2NWRjMjk1MTkwZWNmN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkZmMxYzQ5Yjk5OWQ4YjQwMTk5MTNkNTM2MDNkZDhiYTM4ZmUyZTQ5ZGRjMDQwNWViMWY4YzJlN2I4YjA4ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ZTNmNGI2NWI4NTAxYmQ4ZjZmYzNjZjljYmM5NWM3Y2JmMzcyYjJmZWJkODFlYzAwMDBjOGNlMDk0MjU4MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmYjgzZDA1YjA3ZDQyZTA1Yzc1ZWQ3MmIyY2JlZTU3N2U4NTRmNTg1MTBkNjhmNzgzNzgzZTJkMmI1NzgxMTYifQ"
+        },
+        {
+          "resource": "repo://tests/test_alignment_rust_parity.py#L33-L45",
+          "version": "repo-lines-v1:sha256:c11a22c9f5ac3b351423cbbf1130f7e4cc7804ce8cd03563884a938b532ea291:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYWU1ODZhNTE3MTAxMzJhNTQ0ODU5NWQ2MDlmYmM1OTE1N2QxYjg3ZGYxYTNmYmQzZGY2ZDk4ZjExYjk3YmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MDgxOWVmMTJlNDJlYjdhYTVlMThjNTEwZDVmMDZmOTJlYzY0NTllZTkwMmMxYzRmODIxYjRhZGJhYTliMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyNTE3NTY4ZGM5M2UwYzJjYzMzMjI5ZWM2MTQzODE4Yzg5YzVkYjVkYzc0ZjhlZjRmNjEzNDFmN2YwODQwMmUifQ"
+        },
+        {
+          "resource": "repo://tests/test_inverted_index.py#L8-L25",
+          "version": "repo-lines-v1:sha256:448018385e29faedf697cc014eaa06b8bb6196b36c63000a4b1eae5aba4a8794:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkYWU1ODZhNTE3MTAxMzJhNTQ0ODU5NWQ2MDlmYmM1OTE1N2QxYjg3ZGYxYTNmYmQzZGY2ZDk4ZjExYjk3YmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3MzBmOTczMWIxY2Q3MTg4NTg2YWZkZjY3OTY0ZTc5NzRkZTQ1M2Y1ZDY1ZGRlMGJmNWU4ODYxMjY2NDE1ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyNDQ2NmJhNzMzZDgyMGUzZmQ3Yjc2M2MxYWU3NDZmMTU3OTI5NTQ0NTAzODFhMjBlNGM5OGJmZjA3ZDRkZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dce7cee605604204b052dac62ead0642",
+      "statement": "The conftest probes differ in strength: most use importlib.util.find_spec without importing, _rust_available() really imports cite_right._core, and _spacy_model_available() loads en_core_web_sm via spacy.load at conftest import (collection) time; the find_spec-based decorators requires_spacy, requires_embeddings, and requires_huggingface and the spacy_nlp fixture are defined but currently imported or taken by no test, while requires_spacy_model, requires_pysbd, and requires_tiktoken each have current consumers.",
+      "evidence": [
+        {
+          "resource": "repo://tests/conftest.py#L101-L204",
+          "version": "repo-lines-v1:sha256:9b5f16d16010d36c2a85ecae18a4edd3f8dcc3c9f0d9b0fcd07599dd31f8cc3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJmMDVjOTE2ZmU3ZTViYzk0Y2IxY2YxODY1Nzc3NzcwOWU1MzY5YmY3YzJiYjI2ODkwZjJkMmZmOTBjYzQwYzlmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmYWZiYTA1MjdjMzk1M2M0YjZlMGU1YjU3MzliYTgzNjEyZjgwNTNiY2RjOTQ2NjczMDE5M2NkMWQ1OTBiNDA4IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlYTliMmFiNzczNmYyOWNhYjU3ZGI2YjFlMzFlZTZiYTJlMWJjYTJkNDc5ZmIxMDgxNDU3ZWQxNTFlMjQ4MWU3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlMzdlZDUyNGMzMTMwODg4NWUxMzgyNTJiOTNmNWU1ZTU1OWU1NDhlOTA4M2Q3ZDFjMGJkOTI5ODU3ZjI3YjUyIn0"
+        },
+        {
+          "resource": "repo://tests/conftest.py#L39-L56",
+          "version": "repo-lines-v1:sha256:fc8e27ac635b8907a3d2926761bb44de3edd556f9b2a4a1e1c220ef5fe511c04:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkZGJkZDE4ZmI4YTc3MzM4ZDZkYmQ4NThlZTVjNzU3YjQyYWFjM2U3NDc2NGE1ZTYyZThkNTdkZGMyNjUzODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhOWIyYWI3NzM2ZjI5Y2FiNTdkYjZiMWUzMWVlNmJhMmUxYmNhMmQ0NzlmYjEwODE0NTdlZDE1MWUyNDgxZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZmM4ZjZhZDY0NzQxYjEwYTZiYTQyYTE4NzhlNjVmOGI4YWEwYmFhNzY4NmIxZGM0ZmVkMjVmZDEzYmIxYzEifQ"
+        },
+        {
+          "resource": "repo://tests/test_citations_spacy.py#L6-L10",
+          "version": "repo-lines-v1:sha256:3c6d7e9b881b31032f979f64a2cd4e147034008ddf655ac21427b47117b57644:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M5OTM2ZTE4MTQ2M2NlMzk2MGQ0MzFhN2JjMTFhZThhMGI4NDc4MDQzMTQzMzQzNjJlMWJiNDdhZDVmYThjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNmZjk1MTU4ZTg0ZmRiNzVkNjgxZWU2OWQ4ZGFiNjRhZDBmYmU3MTE3MmJjYmE2YWU2YjVlOWFhODkwZGU3MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDk1YTI0MzhiNjZhZmM3OWNjNTgzZWM1MTMwNWFkYWM0YmM2MWIzMmZhNjZhYWZlNjU2MTg5Y2ZiMjExMGVlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmUxZjZkZjdhZDA2Y2QwYzE0YjI4YmUzZTM1ODUyNjIxYWFhMWYyZjg3NTI1NzNlMWUzNzMwY2UwNzlhNGUyOCJ9"
+        },
+        {
+          "resource": "repo://tests/test_rust_prepare_with_embeddings.py#L11-L12",
+          "version": "repo-lines-v1:sha256:8903471cfac85021ee8d70c03e087162fb70570454d724ca9b93859ab8cdd0f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjAwYjBkOWFkZDc1YTVmMjUzMTJmMzZlYzNkNGU4Y2VhOGJhYjJiYjYzNjM5ODUzOTgxOGYzODE1NGQ4NDZlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDA1NzE1ZmE4Mjk2M2I1NzgwYjdjMWEyOWU5NjEwMmFhYjY1YzE5MzdkY2E3ZDJjODIzYmNhNTY1ZmI2MDJiZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDJjYTI0ZWNmMWYzZjAxMDJmYTU3NzAyMjRmMTc2Y2YxZjE0MGIxZDMxNWIwM2YxNDkwMTMyMTU4MmJiNDczZSJ9"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-16T03:18:30.098Z"
   }
 }

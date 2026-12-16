@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/README.md": {
+      "pageVersion": "sha256:b9886e19b09d44b2cabc3f1f0eac97257eb7d6c54f2361ceb081bf26ab0900b7",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/advanced/embedding-retrieval.md": {
+      "pageVersion": "sha256:7bffa354960ae14cd56ea3a8697452420d329382780e6e9101abcd4b38e6d59f",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/advanced/multi-span-evidence.md": {
+      "pageVersion": "sha256:56fe98c90f01aa46d0afecd99c3f1e78b8ce1d757923604320ba441645710040",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/advanced/performance-tuning.md": {
+      "pageVersion": "sha256:712a58b045fef7969066c0cf27830090be248b510ac30593ce325bfeb5042b7a",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/advanced/rust-acceleration.md": {
+      "pageVersion": "sha256:a7d042de2d8ebf8bd5f9df0ebb5a285191b120367bf2f4d21a10606650bee71b",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/concepts/citation-alignment.md": {
+      "pageVersion": "sha256:1597f6f4b87827914bac7388e063c24c73658fb6c4849d09badb5eddf7bf77ad",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/concepts/fact-verification.md": {
+      "pageVersion": "sha256:4779517b7f580e33d553183b737837fec5acac945f97b29ef91d970030148eae",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/concepts/hallucination-detection.md": {
+      "pageVersion": "sha256:64a29dcbe2f0bdf27f9a6dc156d66438cc7ed26c3b72b1ce0a47987cafc7f4a7",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/concepts/how-it-works.md": {
+      "pageVersion": "sha256:d1f6b4affcb250f403a995c005080eb4faf4d935bd14f7bf0026505b358cc9ad",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/configuration/citation-config.md": {
+      "pageVersion": "sha256:5a3058b49ed01a4b623645a343e3979de0210c78e3636aa75f0134d55cc11a5d",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/configuration/presets.md": {
+      "pageVersion": "sha256:c8714de15473509d3d5518a735ac67b0572f7064095b377c2275fe2d5e6ba348",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/configuration/segmenters.md": {
+      "pageVersion": "sha256:9fed4a6e8672315feff269edd162f45efd19fa297a5d16cd30d2aabaff9cc56c",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/configuration/tokenizers.md": {
+      "pageVersion": "sha256:a5aa1c4a82b4d155cc84ae6d4c6c5e476b097b6319e61a73e7a7811beaba5c89",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/getting-started/installation.md": {
+      "pageVersion": "sha256:d28a51c8f4f4108246d8e1ded8b969b57bcce3a0729ed015cb8b11465555330c",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/getting-started/quickstart.md": {
+      "pageVersion": "sha256:4e03082be59e3faf91ed02f5224cd6c5335ace636f885021498a11a336523454",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/integrations/custom-sources.md": {
+      "pageVersion": "sha256:f685c06be7c5c6b289c69b84c1a897da00e20b283c259887895c0e76c81c45db",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/integrations/langchain.md": {
+      "pageVersion": "sha256:0bee8345d1065d228d03164b4776345a9bb55819f6e04a6c99344603578f3876",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/integrations/llamaindex.md": {
+      "pageVersion": "sha256:a35961acfbb192a1142d263ab9233b76e877ac53c92116b5553accb3921cc08c",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:847a0472ef8596595b88b6f997daacc6e666aec90a01965d2dfe70e83ddb66e6",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/testing/contract-tests.md": {
+      "pageVersion": "sha256:ab61c1bd465100c23a84eef74184ab029a066bc2d220a9bee7c7555bd9a143f2",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    },
+    "/openwiki/testing/pytest-markers.md": {
+      "pageVersion": "sha256:84b7a56189b4652be5fb90f5ffcd78c98d570622fc1bc1ebc213f8d4c9748d1e",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "0e0ba702-66dd-4728-a214-2229f41151a2",
+      "gitHead": "3c402cd95607e6dbe78ccd038fc507dbc84ee83f",
+      "sourceFingerprint": "sha256:95a200d6a8db3b09044d2b56ebef96344f277dac3410ee13872fa6d7fa245be9"
+    }
+  }
+}

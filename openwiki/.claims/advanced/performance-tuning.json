@@ -1,28 +1,40 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:65c7053d7b80029e7c59266477e658fb396e0a23349d3e6dda7ebc3eab19a22c",
+  "pageVersion": "sha256:712a58b045fef7969066c0cf27830090be248b510ac30593ce325bfeb5042b7a",
   "claims": [
     {
       "id": "claim_7f734e27a28048bd8fa9287689629b3b",
-      "statement": "0.4.0 citation alignment is index-first: an inverted index over source passage windows plus rare-token intersect chooses which windows Smith-Waterman runs on, and Smith-Waterman still localizes the citation on those hits (plus optional embedding extras) — alignment does not run on every window or on every answer-span × window pair.",
+      "statement": "0.4.0 citation alignment is index-first on the default path: an inverted index over source passage windows plus rare-token intersect chooses which windows Smith-Waterman runs on, and Smith-Waterman still localizes the citation on those hits (plus optional embedding extras) — alignment does not run on every window or on every answer-span × window pair. On the Python fallback path there is no inverted index: _select_candidates uses lexical selection that scores IDF-weighted overlap against every candidate and keeps the top max_candidates_lexical, still sharing the downstream caps; when the index path finds nothing for a span it falls back to that lexical prefilter for that span.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L1180-L1232",
-          "version": "repo-lines-v1:sha256:e18b9435c09451ad7703bcd6bb8063ffcc95e181a0304c3020ac77b65daa476b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTA1ZDkwZWViYmRhMmRhYmU0NTUxZmFkYjhmMTVhYzE4OWRlNjQ1ZDQ2OWVlYTY0OWQ3OTQwYzc5ZWI3ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NjYzZjIxZjVjOTNiNTU3MTZjOGYwODhlYmU3OTQyNzYxMTlhZmVmODhmZjQ1NjhkZjk5MTc3NjkzNmFiOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MWQwNjhkYmQwOWZkNDM2NzQxOWJkYjM3ZWMwNTNlMjFhNjhjODQ5NDA0NzNmNGE5NTdkMmIwZGI0NmE0YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNTg2ZmYxNDM3ZjgyMGEzOTI2NzBjZjc2YzU5YmFiMjhiNjhjOWMwMGRkY2M5ZGI0NDViNTc5YWIyODk5OTYifQ"
+          "resource": "repo://rust_core/src/inverted_index.rs#L74-L171",
+          "version": "repo-lines-v1:sha256:963c98b2ed54eaa36bfbcedd9f32be9c79fe3032ef05dbf3bb38bf56019f5c4f:eyJzZWxlY3RlZExpbmVDb3VudCI6OTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlN2Q2MjlhMTUyNDJiYTdjOTMyY2I2MmNmYzhjOGI2ZmUwNDIxNmM3YmMwZTk0NTJmYzg2ZTliZWUwOTZhMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiZDhmOGE3OTRjNTA3MTQwZGMwOTFjMjcwOGE4ZThiMDgyNGE1ZGZmOWMwNzFjODgwM2JlYWQ4YmNiNTZjZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://src/cite_right/citations.py#L1338-L1354",
-          "version": "repo-lines-v1:sha256:4a2042275e7aea0ecf343b786dcfbca39e973467aebee1e7aa668ef8e67bffda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YTIwNTgyYjRlZmEyMDI0NTllNzRmYzk5ZTM0OWY2MjAyZTIzZjgwMDg2Y2E3Y2M1ZWM4OWRhZDkxNGY2ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NTdhMGFkN2MxMDg1MjQ1N2YyOTA1NjEyNzgxNjI2ZDFkYzEyZmVjZTNhYzY4NjllMmJiNjk5MThlODkxNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiZjc1MjkwZWYxZmM5OTM2Yzk3ZGVjMzc0ZmIzOGI5ZGEzYWQxMWVkZjNiMzYxMGJhNzNkNzM2ODEyMzIyOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3OTNmNzgzYTRjOTdlNjgyYjdkYzUzZjFlYWUxM2ZiNzdhZjAzZGY0YTZkNGIzY2RkNTc2NDViYmE5MGY1OWMifQ"
+          "resource": "repo://src/cite_right/citations.py#L1270-L1330",
+          "version": "repo-lines-v1:sha256:50207ba95de5098046a54835e5076743cfd397f2c5c5484e9cea240298c7e2f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiYTA1ZDkwZWViYmRhMmRhYmU0NTUxZmFkYjhmMTVhYzE4OWRlNjQ1ZDQ2OWVlYTY0OWQ3OTQwYzc5ZWI3ZDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZTgyYWQ5OTE1OThmZjczOWMwMWFmZTMxYzRiMzQ3ZmZmZWUwYzdmOWM2OTQ2MGZhODRjYTEwZjI1NDZkMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MWQwNjhkYmQwOWZkNDM2NzQxOWJkYjM3ZWMwNTNlMjFhNjhjODQ5NDA0NzNmNGE5NTdkMmIwZGI0NmE0YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1MjdiZGYxMzY5NDNmMDNmYTQ1YTNiZTBjNDcyYjk1ODIwN2EzZWUxMmQ1NjFhYWJkMjk4NTFkNDk1ZDM2NjIifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py#L1333-L1453",
+          "version": "repo-lines-v1:sha256:01b20084f913097fd89c07e7c3e2344222a12d0025823275c29059b6309c7a44:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjYmQ0MTY4MDkxM2QzZDAxYjlmNTEyODdhNWJkY2VlZTAyMjdkY2M1Y2I2MzY0NzBkNTFkYmQ2ODYxMzgwY2NiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJjYmQ0MTY4MDkxM2QzZDAxYjlmNTEyODdhNWJkY2VlZTAyMjdkY2M1Y2I2MzY0NzBkNTFkYmQ2ODYxMzgwY2NiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI5OThhNWEzZTlmN2YxN2UzNDJjY2U5M2RjNGMyYjA4MDZjMGQ0MmQ4MzZjYWUzOGVkMGU5M2UwN2U1MTBmYmZkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIyYTY4NTY3YmM5ZmIzMjlhMDg4OWZiMmY2MjI5OWM2YzhmZjhhMzc5ZWUyMTI1ZjM3ZTBkNmI0NzgzMzhlM2ZlIn0"
         }
       ]
     },
     {
       "id": "claim_6b63de34255d4228b265323a8e27f79d",
-      "statement": "Rust prepare still runs with an embedder when SimpleTokenizer and SimpleSegmenter are in use; the embedding index is built on the prepared candidates and the 0.3.x skip of Rust prepare on the embedder path is gone.",
+      "statement": "Rust prepare still runs with an embedder when SimpleTokenizer and SimpleSegmenter are in use; the embedding index is built on the prepared candidates and the 0.3.x skip of Rust prepare on the embedder path is gone. Lexical scores are filled only for inverted-index seeds; embedding-only extras keep lexical_score of 0.0 so retrieval_support still respects min_embedding_similarity.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L142-L292",
-          "version": "repo-lines-v1:sha256:0aea187f787e276935ca2d94039824c27c2377ebf76d0e27cb0f9f57bf046dab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxNzJkN2MwMGUzMGNkZDU4NzIwNDFhNzUxMGFmNzAyYjEyM2ViZGExYzI0NjRlNGE0ZWI5ZjlmYmY2NjY0ZWZmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1Mzc4ZDMxYWMwOTM5ODE2NDQ4YmVkZGJkNDMyNDlhYTE1YjAxOThjNTQxNWQyODZlODI1MWVlZDhmODQ1MWU0IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NDY3OGI1NjM4YWUxNzY3ZGVmYmFiNDMxNGFjMTk3YTc3NTYwMzllNjc3OWEzZWUxMjJkYzUxMWYxODNhMGQwIn0"
+          "resource": "repo://src/cite_right/citations.py#L1309-L1325",
+          "version": "repo-lines-v1:sha256:40a825dec7e4ec702e977378aa6e94b2e3f0572fb36665d93e2149c9ccc68ef8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NjYzZjIxZjVjOTNiNTU3MTZjOGYwODhlYmU3OTQyNzYxMTlhZmVmODhmZjQ1NjhkZjk5MTc3NjkzNmFiOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4M2ZlNmUyOWYwMzYzYmY2YTVkYzgwNzE2NWNmMjEyZjQxMGVmMzZlZTJjZGUwNmRmY2M1ODNmZjViYTliNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNTg2ZmYxNDM3ZjgyMGEzOTI2NzBjZjc2YzU5YmFiMjhiNjhjOWMwMGRkY2M5ZGI0NDViNTc5YWIyODk5OTYifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L130-L195",
+          "version": "repo-lines-v1:sha256:a469121ec912bbc4c4d982e9b2382c79def985578cc5f8bf6880cb9dd21958f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZWEyNzc3NzI3ZjRkZGRiMmQxNzFjNDc5ZjVhODQ0ZDk3M2QwZWYwNTY4NmVmODBmZDYyNmQwNGQxNjhiNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjMTQ1NTg1MDhmYWFkZjQ2MzRlZTZmNGI0Nzc5OGIxYmVmNDY0N2RjOGYwNmJhYjY4MzQ4MmRhMDAyMDU3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZGU3YzUxNzZiMWJhMzEyMWU3Y2FlNGNlMzBjNzFlNzg3YmIwOWEzY2E4ZjU1YWFlYTU2MzllODUyZTMxNWUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L267-L298",
+          "version": "repo-lines-v1:sha256:f9290c68e5e0bfd45172edc4196a3d7731ab0df9cd8059124cce394ca1e91384:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3MmQ3YzAwZTMwY2RkNTg3MjA0MWE3NTEwYWY3MDJiMTIzZWJkYTFjMjQ2NGU0YTRlYjlmOWZiZjY2NjRlZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxZWNkYmUyNGRiMjA4MWRmOWJkOTA1MDc5NGE1YjZmZDBiOTc3NjQxN2Q1NTU5YTdjN2JmNmYzYWY3NzRjOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0Njc4YjU2MzhhZTE3NjdkZWZiYWI0MzE0YWMxOTdhNzc1NjAzOWU2Nzc5YTNlZTEyMmRjNTExZjE4M2EwZDAifQ"
         }
       ]
     },
@@ -31,11 +43,11 @@
       "statement": "CitationConfig caps candidate selection with max_candidates_lexical (default 200) on inverted-index seeds, max_candidates_embedding (default 200) on embedding top-k additions, and max_candidates_total (default 400) on the merged set, with surviving candidates ranked by max(embedding_score, lexical_score) before Smith-Waterman.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L1357-L1373",
+          "resource": "repo://src/cite_right/citations.py#L1450-L1466",
           "version": "repo-lines-v1:sha256:6e9b2a144007f78dfb1e5d84fcb798493f5d28266a443fbb5140500b617a9414:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzYmU1M2FjNDY2M2YzNTZjM2QxNjIzNDQ1ZjY2YjEwNjVlNjI2ZTk0OGM5ZTMxZTljZjU2NzY0MDFkZDRjNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlMjNiNTZiOWUxZDFiMzgyOGRiOGU0ZWMyMzc1YWZlNTBmNTg1ODc5ZjU2YjU1NGRhNmNiNmExNzZlYjFiNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3MWFiMTMzMWZkOTljZmQzYzdjNTI4Y2VmNTUzMDk5MWRiMzc3NmQxYmQwZWQzOGU5MDBiNmFjY2ZkYzEwZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4MTJkZDg1YWMyMGNiY2E2YjQ2MzY1YWYzZWEwMTEwYjViMzAxZWUwODI2ODdjMzVhYWI3MTY3MDc4YjcxOWQifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L62-L67",
+          "resource": "repo://src/cite_right/core/citation_config.py#L73-L78",
           "version": "repo-lines-v1:sha256:ed19ee3a3fdbc71d0356b5e89818c1a5a9a4754db162926dc054b712c9ba0959:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZlNzQ3ZTUxMGQzY2NjZDZmZWY3YjQyNjM3MmNlZTdmZWZjN2MyMTFmOWJkOTdiYTNhOThiM2QyYmNkY2RkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjlkY2ZhMGRjMWNlYjg3YzQ0ZjZkMTk4ZDcyMTdiNjZiYWEzMzE5YjFhY2VmZTAzMzY3Mjk5Njk3MmVjOWRhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU5NjIxNDVkNDMwNGUzYWNkMzBkZWRhMDk2YTQwM2I4ZTg3MTA3N2ZhMDQwNzJkZmE5ZTBjNjQxNThkYWQ4MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDZmNzE1NmU4ZDQ3MThmN2U0NzdmM2NiMTRlMGU5NDFiNjZiMmZkNDRiZDU0NzQwZDE5NjVmNGJlMDA4YzBjMiJ9"
         }
       ]
@@ -45,18 +57,26 @@
       "statement": "CitationConfig.fast() sets top_k=1, max_candidates_lexical=50, max_candidates_embedding=50, max_candidates_total=100, max_citations_per_source=1, and max_retrieval_support=1; window sizes and alignment scoring stay at the defaults.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L157-L182",
+          "resource": "repo://src/cite_right/core/citation_config.py#L232-L257",
           "version": "repo-lines-v1:sha256:dbe360a25817970ddd50a083b5dcbc6eb679b6418c6dfc76414434f3bb38c11a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5ZmI4NTZjNTMxNmQxOTMxZTQxYjI2NTkwZmI3N2RmYjc1ZjcwNjhkYWI5ZmRhZGEwZjNkM2FlYzQ3OTBmMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxODM4ZDUzYjhiMjRlYzdiYmNlMTY4NDhlNTA3NjA0OGMxYmNmNTVkOGNhNTY5MmRhNmUzNjdkYmMwYWE1NzUifQ"
         }
       ]
     },
     {
       "id": "claim_579684179c0e4f85abb6a325381a9b39",
-      "statement": "PreparedCitationCorpus.from_sources runs the Rust prepare path when cite_right._core is importable and SimpleTokenizer plus SimpleSegmenter are in use, and falls back to the Python path when the Rust extension is missing or a custom tokenizer/segmenter is supplied; inverted_index is left as None on the Python fallback.",
+      "statement": "PreparedCitationCorpus.from_sources runs the Rust prepare path when use_rust is true (the default), cite_right._core is importable, and SimpleTokenizer plus SimpleSegmenter are in use, and falls back to the Python path when the Rust extension is missing, use_rust=False is passed, or a custom tokenizer/segmenter is supplied; inverted_index and rust_corpus are left as None on the Python fallback, candidate token IDs/spans/sets are stored on Python Candidate objects there, and a Rust prepare failure falls back to Python with a message to sys.stderr. On the Rust path the inverted index, IDF, and passages are built in Rust, Rust tokenization honors the SimpleTokenizer normalization flags, the Python vocabulary is synced from Rust, and Python candidates carry empty token lists with token data kept in the Rust PreparedCorpus and fetched on demand.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L126-L292",
-          "version": "repo-lines-v1:sha256:eb8bc3d264d0e4082bf0e6ad4269b1818c1f8cee451dd5cc456b7ca2e6c75d11:eyJzZWxlY3RlZExpbmVDb3VudCI6MTY3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MjBiNDUzZjVlMGM5MmQ1ZjZjMjUxYTVlYTE5NjBkNzJmM2JkMDc5NTZhZTg1N2RhMjBlMzFhODhjNTU5NjlmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxNzJkN2MwMGUzMGNkZDU4NzIwNDFhNzUxMGFmNzAyYjEyM2ViZGExYzI0NjRlNGE0ZWI5ZjlmYmY2NjY0ZWZmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmNzc4NjU4M2RjMDFjYjdlNjliYzA1YzZhMzI2Y2NlZGNlYTIzMzc3NjFiNDMwYmU2NmNlZWM0MGU4MjQ3NzAwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NDY3OGI1NjM4YWUxNzY3ZGVmYmFiNDMxNGFjMTk3YTc3NTYwMzllNjc3OWEzZWUxMjJkYzUxMWYxODNhMGQwIn0"
+          "resource": "repo://rust_core/src/lib.rs#L222-L262",
+          "version": "repo-lines-v1:sha256:e6e9c7c7c24495879b95197e7253aee8fbbdffb07700d16fba71ab8901eb2df7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZGZmYWI3NGIzMmQwOTE4MGMzMGQ0Y2FlOThhZjNkNmM0YjQxNzAxYTg5ZmQwMzU4YTZiMGRkOTRiYmZkOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzZDgwYzFiNDg4NmEwMjI4ZDI1NmEyNmJmNmVkMjI5Y2NmNzUyMGI3YTE3ZTI4OGQ1MjVjMjgwMDE3MTIxN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkYThmNjkzODRhODQyZGQ4ODg5Njc4ZDM1YmRkMTMwNDcwZmMxMmEzMDVjNjdlODBmNGJiMzkzMTYwZWI1NjQifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L130-L195",
+          "version": "repo-lines-v1:sha256:a469121ec912bbc4c4d982e9b2382c79def985578cc5f8bf6880cb9dd21958f3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiZWEyNzc3NzI3ZjRkZGRiMmQxNzFjNDc5ZjVhODQ0ZDk3M2QwZWYwNTY4NmVmODBmZDYyNmQwNGQxNjhiNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjMTQ1NTg1MDhmYWFkZjQ2MzRlZTZmNGI0Nzc5OGIxYmVmNDY0N2RjOGYwNmJhYjY4MzQ4MmRhMDAyMDU3MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZGU3YzUxNzZiMWJhMzEyMWU3Y2FlNGNlMzBjNzFlNzg3YmIwOWEzY2E4ZjU1YWFlYTU2MzllODUyZTMxNWUifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L196-L298",
+          "version": "repo-lines-v1:sha256:25aaf96cb7d99ce09964001d5f62acb6256a000fd1fc8ef7d94bd167f52d2f96:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2YzY4ZjEwMjVkNDczYWJiZjcxZTcxMzA2ODAwMzAxZTM3OTA0OWNiZjk2ZWI0NGMyYTBhOGYzYTM3ZDA5MWI1IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIxNzJkN2MwMGUzMGNkZDU4NzIwNDFhNzUxMGFmNzAyYjEyM2ViZGExYzI0NjRlNGE0ZWI5ZjlmYmY2NjY0ZWZmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlOGNiNTIzMDY4ZmQ0ODY1M2Q3MGYxZDZkNTMyZDJlMjQyZmMyZjgxNTRmYWJlY2YxZGJlY2YxNDM1MmE1OTI3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1NDY3OGI1NjM4YWUxNzY3ZGVmYmFiNDMxNGFjMTk3YTc3NTYwMzllNjc3OWEzZWUxMjJkYzUxMWYxODNhMGQwIn0"
         }
       ]
     },
@@ -65,26 +85,34 @@
       "statement": "PreparedCitationCorpus exposes embedding_build_time_ms as a one-time per-build cost; align_citations(answer, sources, on_metrics=callback) emits an AlignmentMetrics with total_time_ms, num_answer_spans, num_candidates, num_alignments, alignment_time_ms, and embedding_time_ms (which adds the corpus build time on the first call).",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L161-L186",
+          "resource": "repo://src/cite_right/citations.py#L166-L191",
           "version": "repo-lines-v1:sha256:1efb80b17b5d140d4e174325bb4d990680ac6eb5680619a5d5a007dbef5d4611:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YzM2YWU0ZDM0YTEyZjA4YmJhZDMwMmFhMzRkYzcwMmVlMGNhYzk5NmVmODdmNzQ0YTI2YzAyYTFlYjlkMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzZTVmMDBiZDI3YWQyY2ZlNWQ4YWE4OWNjY2ZkNjJlNmIxNTYxOTJiZThjMTliZTkyNWM2NDk1N2RiNTQzNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxYzE5YmUyNTRmMjMzNTUxN2FhODM2NGJhYTk3ZDM5ZjRjN2FhODYwMWQxYTg5MzJkNmYwMzdmZDY1MDExNzYifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L119-L124",
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L122-L127",
           "version": "repo-lines-v1:sha256:99adbffd412b90ad0848ab14e0a1b1aa0c78fe5a710c742d6b0e878c8accf3d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NmNDhiOTk5ZTQyYzZjYzU2NDQ3MmVjNWJlNmM1ZjhlNmViMGEyNjExMzI0YmY0YWMwMWFmMzQxMjJhMzMzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGQ0OTIwYTYyYmY4YzUzYzg0MzdiMWMxMmI2ODFmZWQ2NzFmM2M1ODJjZTQzOWQ0NWM1MTc1NjgyY2NjM2M1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGUwMWFhOWE0NjhmZTMwOTJiNTUyZDI1YTcwY2QyOWYyYjExYTQ3MGZjZTc1OTBiYWZiYmFkNDM4MmEzYjU1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JmYWEwMGJjYWEwNDZkNGEwYjA5OWYwZGNjYTliZDZjYjI2ZDQ2NTA5NDc0ZGY0YzNjYzk5ODlhZTMyZjJmZCJ9"
         },
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L52-L60",
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L54-L62",
           "version": "repo-lines-v1:sha256:0c201316e4b2719624c5bbb730323918a38db38722d87e5b6cc3b01cabe8eaab:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTUyMTFiMWU0NzgyYjkwYjkwNmE3Njg5ZGE2ZWJjZTllNzQ4NGYyYzA3ZDFiM2FhODJlNzM2YTg3OWI0YTYxYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjczYzA5YjUzY2VlNGFhZTJlYWFlNjdjMTc1ZmE1ODg3ZjlkMWM1MWNkZWYwZjk0MTk2MjllZDk1Njc4N2MyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjA1M2I5ZDIxZGQ2OGNjZmY5ZDIxNmM5NmE4MTI1ZWZjMmFkOWY3YTM2MjQ0MzhmYmRkMGM3ZmRhYmUyZGEyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTFmZmExOWUxMDQ0ODlhNjc4ZDZiNjM1YWVmMDM4NjBjNTc3ZTkxOTE0ODBlZjg4NTM2ODM3OWZkYTRhMDVjYiJ9"
         }
       ]
     },
     {
       "id": "claim_cccb917ee4a94617aacfdecc95013187",
-      "statement": "The Rust extension releases the Python GIL during alignment and is thread-safe, so a ThreadPoolExecutor calling align_citations or corpus.align can use multiple cores; the pure-Python alignment is GIL-bound.",
+      "statement": "The Rust extension releases the Python GIL during alignment via py.detach and is thread-safe, so a ThreadPoolExecutor calling align_citations or corpus.align can use multiple cores; batch alignment and citation building additionally parallelize across candidate windows with rayon (par_iter); the pure-Python alignment is GIL-bound. The prepared corpus is treated as read-only across threads.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L1-L52",
-          "version": "repo-lines-v1:sha256:dc06671a84dd1bf23b5775ee559b59a9298ad5c68f94702621e48adf5118da94:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxZWY4MzRmNjYzODY5OWVkNjYzNjg1ZjMzZjA1YzRhZThkZjU2MzNiNTc0MmRiODBjNWNjNmFmMWJkMGMzMjAifQ"
+          "resource": "repo://rust_core/src/lib.rs#L170-L210",
+          "version": "repo-lines-v1:sha256:7849af619966777c63860110f866da95b0a75252c0a17180965c41cbb34bdfcc:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwNWFiYTI5Y2Y1NGFlODVhNDgyZjY1MmYwMTc5ZGU5ZDQwZjIwZTUwZGQ0MmRjMjI2YTdkOGRmYzYzOTMzM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5ZmQ5OTdmOGMyNjNkOTc3YmYwMDJlNTViMjRmYjAzMDA5NmRjMzRiMWE0OWQ3NTg2N2VmNDk4ODRlMzgzN2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1NDM4OTY4OGY0NWVlMDg4YWQ4NTEwMjQ5YzEzMjA0NTU5MGUwYzc5MDAxMzA2ZjRkNDU5MzgxNThhMmFlODMifQ"
+        },
+        {
+          "resource": "repo://rust_core/src/prepared_corpus.rs#L266-L325",
+          "version": "repo-lines-v1:sha256:8ecdf69c603af02316e82558cf72b36eb5282d1eecbe206316e9506cf67e65bd:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwMzkyYzFiODA2ZTNiMTNmOTczNzlmMGFhZjc3ZDRmMTM2MDZhZTU4NmYwM2Y4YWViN2UwYTJkN2ZmMzliY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNmQxZDAzNzllYTMzMGZhZGE3N2VkZjQ4YTQ5Mjc5NDgwYmY4Y2NjZTc0NWFiMmI5MTNmNTIxZGQyOTVkMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmZTFhNjlhMGUzMjgzMDFhNzczN2Y4YmVhMzY1OThmMmQ0NzlkNGE5NmQ0MTc5MGE0ZTM1NTEyNTJhZjg5M2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmMGJhODQwYjg3ZmViZmJiNzlmMWJhNjU3M2ZhODIyMjM3M2FlNWY0YzU1YmUwYjc5ODQ0NWRlMDExYTMyNzkifQ"
+        },
+        {
+          "resource": "repo://rust_core/src/smith_waterman.rs#L142-L165",
+          "version": "repo-lines-v1:sha256:882dfc08774c82506232b1cbec25c051fadb732758895498030b692234d18063:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlYjQxMWQwYWNlYWIwN2Y2MWJkYjFlNTI5ZDY2MTIxMTYyN2UwMWViMDc3MjIwZDY2YjhhNWMyNzdlNTc0NmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmY2I1MTUxMDlhZTY4N2M3YmYyNTEwMTBhOTNmZGRjOTYzOGNiMmM3Y2FkZDA2NTllNDZiZGNmOThiNjRhNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExMzFiZTU0N2I1YjA3NTU1ZDhiN2I3YWNlNDM4YmJhMmU3MDhjMDcwMGQ4ZDc1MzIwYjVjMDM0NGU3YTc5NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFkMDE2Mzc1NjRhYjQyNTY5ZDEzZmRlZDI2OTBjNzU2MjI0YWY3ZDEyMDIwM2RkZDk4OGFlYTU0M2E3ODhkOTIifQ"
         }
       ]
     },
@@ -93,7 +121,7 @@
       "statement": "align_citations accepts backend=\"auto\" (default, Rust if available else Python), backend=\"python\" (force pure Python), and backend=\"rust\" (require Rust, raise ImportError if missing).",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L72-L110",
+          "resource": "repo://src/cite_right/citations.py#L77-L115",
           "version": "repo-lines-v1:sha256:54c72758a0c91acd7ae1f315401b547a1b813926aaa0e84cd216abc189c0cd2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYjI4NWNiODZjYjMwNjUwMTRlZWQxNzk5ZWZlZTI5MGY4ZjczZWM3Mzc1ZTU5YmRhNGJmMTY3OTMyM2JmZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYjE3ZGRkZTFlNTk4YTA2ZGU2YjNjMTllZjZmMjc1ODI5N2M0ODgzMjI2ODkxYmNiNjY4OTkxYjk1YWQwMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3MGM2MmMxYzAxZGIyMzk0ZjQ0YTYwMGY0MTQxODdiZGNiMTQ1MmZhZDMwNzgwNjM1Mzg4Y2M3NTNiNTlkMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlNWZiNmNjNWQzMDAyYWFlNzEyOWVmYjg4MGQ3ZjhhNzE2MTgxZGU0NDU3MzNiZTNmODA2M2ViMjQyYTJjNjcifQ"
         }
       ]
@@ -103,22 +131,32 @@
       "statement": "On the 50-case pack with no embedder, 0.4.0 p50 wall time is about 12.4ms versus about 175.8ms in 0.3.1, roughly 14×; spp is 81.3% versus 83.4%. RAGTruth test quality on 2,675 answers matched 0.3.1. Embedder encoding is extra cost on top of the no-embedder numbers.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/citations.py#L1-L52",
-          "version": "repo-lines-v1:sha256:dc06671a84dd1bf23b5775ee559b59a9298ad5c68f94702621e48adf5118da94:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxZWY4MzRmNjYzODY5OWVkNjYzNjg1ZjMzZjA1YzRhZThkZjU2MzNiNTc0MmRiODBjNWNjNmFmMWJkMGMzMjAifQ"
+          "resource": "repo://CHANGELOG.md#L61-L72",
+          "version": "repo-lines-v1:sha256:8e260ae6570a84825e7d521ebbe98e20e99e4d934e0270a09f0c0beac152db17:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE0ZWNhNGVjZjgxOWRhMTk4MmY3MTllYTI4MzNmZDE3OWQ4ZTM5NjZiNWJjNGFkOWFiMDdkYzg2NGUwMTZmYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxN2UzMjhmNThmZGQ2NmIwMjQ2YzAxNWE1NGZmNTFkYjIxYTQ1NTU2NTJkNzMzNWY1NzU1OGJmNzcwNmIwYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2Mjg2N2NjMGU4ZjU3MjRkMGE5MTI5YzYwM2NhZWZiNzRjNzY2NDE3ZTViM2NjMjdhMDM5YzdlYThlZTQzNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjMDU1OGYxMzRkOGEwYmM5ZTE4ZTc0MTJhYzQ4MGIzZDNkMDBkOWVjZWYwOWY4YmFiMmU4OGFmZDE0N2E0ZGQifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/citation_config.py#L1-L82",
-          "version": "repo-lines-v1:sha256:25e77b4c353649539bb4da61f5f4519cf0827011b04b4e597f8bed92d371b015:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMDU3ZDUwNzhiNDIzYjNhNDViYThiODM2MmQ4ZWY4YmI5YTNkZTUzMTAwNGE0NGU5NTNjNzZiYmRkZGQzNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3Mjk0MWQ0YTgzNmVmYzg4OWFlNWRlMWMyMmU0ZTJkNDNiYjA0MGExNmJiNWVjNDZiMTVhNDZjYzE3NzU1ZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MzYwOWY5NGFlMzI0NzY3YTgxODM0YzdjZDdiNTJjYWFlMDk0NzI4ODNkZjk1MmJjNzVhNjNhODllZTEzYTkifQ"
+          "resource": "repo://docs/advanced/performance-tuning.md#L18-L18",
+          "version": "repo-lines-v1:sha256:7923e786976e615498406c74ab380967917ce2e210d747a0910870cc4019e984:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkyM2U3ODY5NzZlNjE1NDk4NDA2Yzc0YWIzODA5Njc5MTdjZTJlMjEwZDc0N2EwOTEwODcwY2M0MDE5ZTk4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzkyM2U3ODY5NzZlNjE1NDk4NDA2Yzc0YWIzODA5Njc5MTdjZTJlMjEwZDc0N2EwOTEwODcwY2M0MDE5ZTk4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTZhNjkxMzgzNDExYjFhNDliODViY2ZiMGFmMjg4ZTMzOGVkM2I3NjgxNDllNGQwMjgyMjI4YWRhODgzNmU1NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGYyYzcwZWY2Yjc5NjM5ZWJjZTc5MTkzYzBjZTkzYzVhYjJjNTk1NjAxZTExYjY0OGRiZjM2MWFhMzIwN2E3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_769263896b6c430f9f2646eb8ca76e48",
+      "statement": "AlignmentMetrics.num_candidates is the total number of passage windows in the prepared corpus (len(self.candidates)), not the per-span selected set, and num_alignments is the count of Smith-Waterman runs summed across spans including second-pass runs for structured field:value candidates; through align_citations, total_time_ms includes corpus prepare and embedding_time_ms adds the one-time corpus embedding_build_time_ms, while through corpus.align embedding_time_ms excludes the build time.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py#L150-L186",
+          "version": "repo-lines-v1:sha256:395d32258c58ba30688185edd61795db786af814571e671fa51a4bc85bede69f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzZDdlMDkwMTFiZjMzOWMzMzUzOWZkNTlmOTQyZDcwOWM3ZTQyNjYxZWZmYWUxYzEwYTIyZjU1ODZmYWY3YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2NTkzODc4MDcxNjEzMjNlNTQxYTRiMzZlNTBlMDk5OTBlOTVhOTU5YWQwMzI3M2UwMTM5NjM4MGU0ZTA5NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxODY5ODVkNzQ5NjA5NTM1NzlkYTdhNTBlM2FlNmQxZTYyZGNlNGRlODkyODhkOGIwMDkxNDRlZWE1ODU3ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MDk5YWFkOWYyNzMzOTk5YmFkMmVlMzY0ZjBlYWU5NTg0NmViNTI3MzYzZTVmMDc2OWY3OTIwOWI2YTdjZjAifQ"
         },
         {
-          "resource": "repo://src/cite_right/core/prepared_corpus.py#L1-L60",
-          "version": "repo-lines-v1:sha256:cffb2841f239bfddef5324d57ade8bc4d475a0a7a327cc7c2af10e98ce74f99d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3M2MwOWI1M2NlZTRhYWUyZWFhZTY3YzE3NWZhNTg4N2Y5ZDFjNTFjZGVmMGY5NDE5NjI5ZWQ5NTY3ODdjMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxZmZhMTllMTA0NDg5YTY3OGQ2YjYzNWFlZjAzODYwYzU3N2U5MTkxNDgwZWY4ODUzNjgzNzlmZGE0YTA1Y2IifQ"
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L364-L378",
+          "version": "repo-lines-v1:sha256:05fc1d12526321810ed148fa6b0254395cfcea2ffee376476f24d8c9399fa722:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjNiZWJjMTQwYWNkM2U3MDhhYmY3NDBmZGE1MjZiMWQ5MDcwZDllYjhhMGU2YzY5MDk3MGM3MzZmN2EzYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5OTMxOWVhNDQ1ZjIzM2Y4MjMxZTAwNDZhNjNmNGZkMzgxZjBkMTkwZjg2YTA2YTIwYWNlZWRhZTZlNzM3YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNmE1ZjgyNjQ4MDFjZGQ5OTFkOTE0ZGY0NGM0ODViZGE0OGIzMTEzZjk4OTcwM2ZhMGZmODAwODA5NDA1NTcifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-16T03:18:30.098Z"
   }
 }

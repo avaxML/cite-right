@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:1238e112aff90ca1b60bad1ef9363a8f50e57aae9e0e7173e4f4c8c56675e27c",
+  "pageVersion": "sha256:4779517b7f580e33d553183b737837fec5acac945f97b29ef91d970030148eae",
   "claims": [
     {
       "id": "claim_3d7ff36adba54f7899bd38168f21d86e",
@@ -195,8 +195,8 @@
       "statement": "verify_facts, FactVerificationConfig, FactVerificationMetrics, ClaimVerification, SimpleClaimDecomposer, SpacyClaimDecomposer, ClaimDecomposer, and Claim are exported from the cite_right package and are available with the base install; only SpacyClaimDecomposer construction needs the [spacy] extra plus a downloaded spaCy model.",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/__init__.py#L1-L137",
-          "version": "repo-lines-v1:sha256:d5aee04ba747603020968cca58ba3c52dd717454f78f5fe6fbfdfd3353bb8a3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5OWI3NjQ0YzljODUwNjU1ZTA5ZTkzZTExZmZhNjllNDY3ZTBmNzY5N2NmYzQxMjE1Yjg1MGNjNjI1OTI1MjhmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmOTQxNmUwOWY3OGJhMzE2YzAzMjU2ODIxM2I4NTVlZTc1NmU0MTU2NWQ5MThmMDk1MTljODFmZDYyMGY0MDYwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+          "resource": "repo://src/cite_right/__init__.py#L1-L139",
+          "version": "repo-lines-v1:sha256:87bd320503c339e07eaf9a14230d107930f400e14e9f6de6fe5347f65d2be6bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5OWI3NjQ0YzljODUwNjU1ZTA5ZTkzZTExZmZhNjllNDY3ZTBmNzY5N2NmYzQxMjE1Yjg1MGNjNjI1OTI1MjhmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmOTQxNmUwOWY3OGJhMzE2YzAzMjU2ODIxM2I4NTVlZTc1NmU0MTU2NWQ5MThmMDk1MTljODFmZDYyMGY0MDYwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         },
         {
           "resource": "repo://src/cite_right/claims.py#L91-L119",
@@ -206,17 +206,57 @@
     },
     {
       "id": "claim_25e2be1ecd124d3a8d41ca285ef18e1d",
-      "statement": "verify_facts reuses the same citation-pipeline status semantics as align_citations: each per-claim call to align_citations returns a list of SpanCitations, the best Citation is picked by score, and its answer_coverage component is what determines the claim's \"verified\" / \"partial\" / \"unverified\" status, so embedding-only retrieval_support cannot flip a claim to \"verified\".",
+      "statement": "verify_facts derives each claim's status solely from the best Citation's answer_coverage component (highest score among span_result.citations) against the FactVerificationConfig thresholds; it does not read SpanCitations.status/status_reason, so a contradicting claim with high coverage can be \"verified\" here even though align_citations marks the same text \"partial\" with reason \"contradiction\", and retrieval_support-only passages cannot flip a claim to \"verified\".",
       "evidence": [
         {
-          "resource": "repo://src/cite_right/fact_verification.py#L236-L290",
-          "version": "repo-lines-v1:sha256:7db46c412892e68636dc9ceb4a84454b52c13bf475358a403da1586ae7fe06ef:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZmE0OTcyYWVlZDE0MmI3MDAyYzUwYzVhYjY0YTg5Yzg4NjdkZDIyNDBmMDQzMDc0ZmMyYjgxZWY3ZGVhODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiNWUwMjYyMmFjYTYyMjRjYmNjYjc4NzVhMWRkZGU0OWIwMjM0YjZhMWUyMDA3YWFlYmFjYmMzNGQ4YzA4OTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://src/cite_right/core/results.py#L332-L365",
+          "version": "repo-lines-v1:sha256:451b4e1bd6e893a750bf5236462f421bc32e1427323962d1a2e0270bb7d1ef6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNWVkMGRiNzQyMTg3YTNjZDhlOGQ0NThhZjZiMzAyYmUzOWYzY2E5NzFjZmNiNmQ2NmE4Y2NkZjgwZGYxZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNmM2MzBmOTAxOGEzZTYwNmNlNzk5NDZlNWUwNzY5ZjJlOWNlM2Y5MzJiYTE3ZDE4M2ZhOWIwM2YyMGU3YWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzMWFkYWFhM2FiY2EwMzQ4YTY0ZDNjNmI1MDdmODRjZGNkYWEyNWE0OWEyYWM3OGEyMDJmY2IxZDNiMGFkZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2YTEyZTM2ZjE1MjNiNTI5OWJjNTEwYTBmMzljMDQ0OTJmMDJlMmExNDlhYzc2MjFiOWY3NjY0MzY4ZGZlYWYifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L100-L135",
+          "version": "repo-lines-v1:sha256:104c629e80af6c67446edde4b2ba797c52da447741ee95269eed0aaeca4cb953:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhOTJjNDJiODcwM2IwMjYxY2VkMTJkNDkxZDQ5ZDNiN2UyZTlhZDRhNGM0ZDIyYWIxYjNjMmQ4ZTBhNGFmMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkYmJkZjJhYmU3YmFkNjk0M2U4MTgyN2UwZjM5Njc5OTQyNTBmMDUzYWZiZmQyM2M4NWVhNmYxMDg2M2RjYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlYjJjZTFkOTRjYmM3MjQ2ZGIzYzVlYWVkYTU3N2NiNDIzMTE1ZmExOGVhODdiNTgwMTNiNzMxNjJlYzM1NmIifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/core/span_support.py#L28-L33",
+          "version": "repo-lines-v1:sha256:bac7a3bea3be0557847582eaa6acbffce67385a8936ea1fc8bfed41911da5441:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmZmM2Y0ZWYwZGJjOTNhMWUwN2ZlMGYzMzg4NjAwNzMwYTBmMWE3YTZiZjFlMGZhYjE2ZmM2YjY3NmY0NTY5ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUzN2M1MGMxN2EwNjUzZWFjNjUyOGJkYjE3YmRjYmI3MzIzZDU5NGNmODJmZDU4ZDE4MjcwN2NhYzM5ZmFjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJkYWFjZmZkMWU3YTQ1NjI5MGY2YzZkZjAzYTQwMGI5ZmUyNjk0NWNkMjIyMDY3MzczMjM0ZGQ2ZmU3ZTE5MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMxYTNkYjc0NTM3YTU5YTNmNGNiOTI5ODI3YjRmMWNlNzUzYjMzZjEyNzk0MWE1MzQzMzg1MjQ5NzQ4N2IzOCJ9"
+        },
+        {
+          "resource": "repo://src/cite_right/fact_verification.py#L240-L290",
+          "version": "repo-lines-v1:sha256:7267c851a8d2f08de05e516942ba1091d004f73305cc9dca85813eccbedef03f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYWI0MTQ0MDNlNmVlY2ZlN2VlYTdjYWY1NjNhOTQyNjg5NGQzODg3NGJkNzM1ODA3ZjZlM2JjNzY5MjNkNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1M2Y0NjEwMDY2M2VjZTJhZjY1ZDFmOTQ1NjcxMmMwODkwZjllNjY3ZjUxMTNjOGNiZGU0N2E3YWZlMjRmMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d8edfbee689a4f6dbe5c3444a19825c2",
+      "statement": "Plain-string sources passed to align_citations (and therefore verify_facts) are assigned numeric-string source_ids \"0\", \"1\", ... by normalize_sources (source_id=str(index)), not \"source_0\"; SourceDocument keeps its own id and SourceChunk keeps its source_id.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py#L439-L470",
+          "version": "repo-lines-v1:sha256:6f15dfed016148f6781896da0a946928d887b26bd8fde59535d42497645f1431:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZjQ1MThlNDFhN2FmODVjZTBlN2FiMTE4YjgyYjczMDUzY2ZjYWVlZjdmMDZiZmY0ZmQ5ZmU2OWFkNzdiYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ODFlODIyZTlhYWM4OWUxOWJiZWNkYTIzOWNjMWNkY2ZlODg3MjVmNjY2YjNlNTZkNjFiNjZiMGM1OTlmZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZDA1MDVkYTVkOGJhNDczMWY2MTYxZjQ4ZGM5ZjlkMTczNTBiNTY3Mjk1ZjFiYTU3NTk0YzZkOGIwNzE1OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3NGUxOWUwMDA3N2RkMmVkZjMyMTU0ZDYyN2E2MmI2MjQ3MmZlODRiNjE5MmI4MjFhYWY1OTNlOWIxNDc3ZmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c569ea6795314419b6474fedd5632681",
+      "statement": "verify_facts and compute_hallucination_metrics cannot share align_citations output: compute_hallucination_metrics consumes a list[SpanCitations] from a separate align_citations call, while verify_facts runs its own per-claim align_citations internally (rebuilding the prepared corpus per claim) and returns FactVerificationMetrics, so the two surfaces' metrics differ in granularity, best-citation pick, and contradiction/alias gating.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/fact_verification.py#L103-L140",
+          "version": "repo-lines-v1:sha256:b3a0ec51de73d3561f5ebeef5512923c74e7ade1ca2fc726b9f7850494fdce27:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NGVmNTM4ZjYzMTM4NjM1MzRmMzZjMzc2YzhkZjAyYjA5MGU0ODMxNmY0MzE3ZDM1MzRkOWQ3NTIxYWE4MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyZDcyM2E4OGRjOTE2ZTcxYWM5YjNkMDYyNzEzMjNjNmJkMmE1NWU2MzgzYzk4YjAyZDFmNDA3ZDJmMDA0Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2YmEzMGM1ZGMyZTczOTIzYTQ3MzJmZTlkNjBlMTQ3NzUyMWI4YzdiNzRiMjEwZGIzZWQyN2Y3MjIxNDhlN2UifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/fact_verification.py#L245-L255",
+          "version": "repo-lines-v1:sha256:5540c4f538695ef990564f1b2f09b94f42f188fe4be87db8dbbdb68c10e66f89:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3YmI3ZmQwNzY1OTg3ZDYxYmM5MjhlNjg3M2Q1NjkxMzdmMDk2OWFlYTY1ODU2YjUwNzQwN2IzN2FkYWE0MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMjgyZjAwYWI5ODA0MzMwZTkwNWJkNGUxYTA2Njc1MDkzM2U5NTg3NGVkN2UxYzViMmJiYTMzMjMyZTdhZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyOTZlNGI3MzdkYjZhNDM4YzZmZGI1ZWVkNDQ3MDI0NDMzNGRiMTBjMWFlMjg1NGJlOTY2OTgxOWQ5MjA0OTIifQ"
+        },
+        {
+          "resource": "repo://src/cite_right/hallucination.py#L103-L120",
+          "version": "repo-lines-v1:sha256:72c9dc513f67d6519c5fd28f75e4e3d775d41f94322e0341bb9688d28d35f8fc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyOWYyYzkzYzAxMzM0OWY2NmU5YjhkNjg0YzdmNmFlMzI3Y2YxNDg4NTgwMTQ4ZDc0NzI0ZjRiNDRlNWMzODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlYmE3YTcwZjJkMDg5NGE2ZmE2N2M4NzVhYjMxMDRhOWRmMGYzMDIyZGFkNTdjMTU3MGEzODczMzNiYWVlZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3ZjU3NjhkMjAwNTYwMTFhNWJmOTFjNDkwYjEwMzQ5Y2ZlNmNlMzViZWU1NGU3MTRiMDBkOTIzMjk3Zjc3MTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4NzQwZGM5MjNlYWYwODIyZTc4MjMyYTU0NGNlMDNiZDA5MzRlY2U5MzJiMjcyZTRjZGIyMzVhNzk5ZmU4NTkifQ"
         }
       ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-16T03:18:30.098Z"
   }
 }

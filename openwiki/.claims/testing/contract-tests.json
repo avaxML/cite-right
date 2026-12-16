@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:302dd2838f6d2cc1b956733b26d15b11e1ae3513ce701ee64f63e099fb2dc26f",
+  "pageVersion": "sha256:ab61c1bd465100c23a84eef74184ab029a066bc2d220a9bee7c7555bd9a143f2",
   "claims": [
     {
       "id": "claim_e0fd2468ba7544ffb3420812ef5699a0",
@@ -22,15 +22,11 @@
     },
     {
       "id": "claim_4bc9a14cb69546cd80d6c8cc77837869",
-      "statement": "The contract is enforced on three Rust entry points: align_pair_details (6 integers plus match count), align_pair_blocks_details (same plus match_blocks for multi_span_evidence=True), and align_best_details (7-element tuple selecting across a candidate list with deterministic tie-breaking).",
+      "statement": "The aligner contract is enforced on the Rust entry points align_pair_details (6 integers), align_pair_blocks_details (same six plus match_blocks for multi_span_evidence=True), and align_best_details (7-element tuple selecting across a candidate list with deterministic tie-breaking); it also covers align_topk_details (best ≡ top-1) and align_batch_details/align_batch_blocks_details (input-order preservation through the wrapper).",
       "evidence": [
         {
           "resource": "repo://src/cite_right/_core.pyi",
-          "version": "repo-file-v1:sha256:4f437437e50ab896ab92fc0684268316d2c381116780197fab33872e576389c5"
-        },
-        {
-          "resource": "repo://src/cite_right/core/aligner_rust.py",
-          "version": "repo-file-v1:sha256:2dd58bb3adeccf04d2f9ec4e7a5e247ade4043ab8b0f405cbefaf279ca0fc001"
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
         },
         {
           "resource": "repo://tests/test_alignment_rust_parity.py",
@@ -135,10 +131,98 @@
           "version": "repo-file-v1:sha256:4addd71f0e42faa3ba3b577c227e1cabe713c5810a7af762a9158aac7b6dff7e"
         }
       ]
+    },
+    {
+      "id": "claim_6af08de19e8c45ec866df47694d6872e",
+      "statement": "Citation building has three interchangeable builders — Python _build_python_citations, prepared Rust PreparedCorpus.build_citations, and legacy Rust rust_build_citations_fast — routed in _process_answer_span by backend/corpus availability with silent fallback prepared→legacy→Python; classification, demotion, quotas, and ranking run afterwards as shared Python code, so parity reduces to equivalent builder outputs (offsets, evidence_spans, components) feeding that tail.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/_core.pyi",
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
+        },
+        {
+          "resource": "repo://src/cite_right/citations.py",
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
+        }
+      ]
+    },
+    {
+      "id": "claim_51720cc2263a4322887caa68bfd05b91",
+      "statement": "Both native builders receive query_stopword_ids (excluded from content coverage) and an optional AliasRemap (equivalent token IDs for alignment and coverage) and return per-citation score, source/candidate indices, char offsets, evidence, evidence_spans, and a components dict; tests assert answer_coverage and content_coverage parity to abs=1e-9 plus identical status lists and citation source order across Python, legacy, prepared, and custom-tokenizer combinations.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/_core.pyi",
+          "version": "repo-file-v1:sha256:95bdb03a6d60dcb5b1bd6a04b4553559f517749fd2a6927723a2b3ad859fbe1c"
+        },
+        {
+          "resource": "repo://tests/test_backend_status_parity.py",
+          "version": "repo-file-v1:sha256:cab87da4f7722a74a93abeb393caca76f4d41eac079e049d2d439825aa160c31"
+        }
+      ]
+    },
+    {
+      "id": "claim_26e75c12989d4a45a9cba865b54740d9",
+      "statement": "content_coverage is the fraction of non-stopword query tokens present in the passage multiset (alias-canonicalized, with multiplicity); it admits citations when sequential answer_coverage is below minimum, requires >0 (stopword/punctuation-only overlap never admits, while ratio/percent signs count as content), and the supported gate additionally requires content_coverage == 1.0 whenever term aliases are configured.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/span_support.py",
+          "version": "repo-file-v1:sha256:3dfab2ef463dc5c796ecb573f928b13838f5a45314d99add1dbfb80a228bc148"
+        },
+        {
+          "resource": "repo://src/cite_right/text/content_coverage.py",
+          "version": "repo-file-v1:sha256:628d4e25b321c873b958c371f3395b3bdee17fe51463c39e67686f9f2dee047b"
+        },
+        {
+          "resource": "repo://tests/test_backend_status_parity.py",
+          "version": "repo-file-v1:sha256:cab87da4f7722a74a93abeb393caca76f4d41eac079e049d2d439825aa160c31"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0cff077ddd5432797c14bca31d2a709",
+      "statement": "Demotion runs only when the primary (highest-ranked) citation classifies as supported: supported secondaries stay citations, others are demoted to retrieval_support (when max_retrieval_support > 0) so a supporting fallback fills the released slot; if the primary is contradicted, no promotion occurs and the contradicted primary stays first with partial/contradiction status — all verified identically across the three builders.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/citations.py",
+          "version": "repo-file-v1:sha256:8bc512166b49a67657b8008597ee17295e27839a6006b1385a2e79e6028275f5"
+        },
+        {
+          "resource": "repo://tests/test_citation_support.py",
+          "version": "repo-file-v1:sha256:2401ec1203ace283f9fdac1e439e796f8f79ecb82149339674c5179944fcfd59"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c3021da82604fd19dcf96ccc7e07623",
+      "statement": "Rust prepare (rust_tokenize_and_prepare) must reproduce the Python SimpleTokenizer vocabulary and candidate token IDs across all number/percent/currency normalization flag combinations, and prepared-corpus replay with reordered alias groups reproduces identical serialized spans; custom tokenizers bypass Rust prepare (rust_corpus is None), which selects the legacy builder instead of the prepared one.",
+      "evidence": [
+        {
+          "resource": "repo://src/cite_right/core/prepared_corpus.py",
+          "version": "repo-file-v1:sha256:eb9e77d4ea9198939fd0d802862ff750f627dcfd34c80eeff75bbecafe2fd5d7"
+        },
+        {
+          "resource": "repo://tests/test_term_aliases.py",
+          "version": "repo-file-v1:sha256:31a73e566eea2a57663ba2505d0d975a84eab7d2034ee4a6d7b9ef1cbe83235d"
+        },
+        {
+          "resource": "repo://tests/test_tokenizer_rust_parity.py",
+          "version": "repo-file-v1:sha256:94f524fe50584d7b4e4eb486ee9d0bac21aa3e4b77f1d9c0a1a321c087cb8b77"
+        }
+      ]
+    },
+    {
+      "id": "claim_3784c0cb1587470cb3af2e60764b24bc",
+      "statement": "With report_possible_source enabled, status_reason/contradiction_checks/possible_source are exactly equal across backends and entry points (and any possible_source score equals the citation lexical_score); with it disabled the result is unchanged and the diagnostic fields are absent from serialization.",
+      "evidence": [
+        {
+          "resource": "repo://tests/test_status_reasons.py",
+          "version": "repo-file-v1:sha256:37948f6543502af49bf21d4b44987562d21f6c228684fca96150fdf2b324ff8e"
+        }
+      ]
     }
   ],
   "verification": {
-    "by": "openwiki/0.4.0",
-    "at": "2026-08-26T03:32:47.432Z"
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-16T03:18:30.098Z"
   }
 }
